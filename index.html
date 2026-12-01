@@ -57,7 +57,7 @@ footer { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 32px; 
 <div class="wrap">
   <header class="top">
     <h1>📰 오늘의 뉴스</h1>
-    <div class="date" id="date">2026년 11월 30일 (월)</div>
+    <div class="date" id="date">2026년 12월 1일 (화)</div>
     <div class="sub">청소년 · AI · 과학 · 경제 · 국제 · 교육 — 매일 오전 7시 자동 업데이트</div>
   </header>
 
@@ -71,45 +71,45 @@ footer { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 32px; 
 const SECTORS = [
   { key:"youth", name:"청소년", en:"Youth", color:"#f59e0b",
     items:[
-      { h:"부평청소년성문화센터, 디지털 성범죄 등 여성폭력 근절 활동", b:"인천투데이 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMicEFVX3lxTFBIUlB3Uy0tdlA2aGp3MXBtVHJaak9xRjNNUTdUNm1UZjh6WjdCZHNRZmxhN0RaUTdrZWVsdXhwcGVwaTJfWlJsNnduOEh6Qk54aEVNRm1VSHI3M1A4VGFBd2gyUmJfVk1kOHJHQjZqWjI?oc=5", srcName:"인천투데이", yt:"https://www.youtube.com/results?search_query=%EB%B6%80%ED%8F%89%EC%B2%AD%EC%86%8C%EB%85%84%EC%84%B1%EB%AC%B8%ED%99%94%EC%84%BC%ED%84%B0%2C%20%EB%94%94%EC%A7%80%ED%84%B8%20%EC%84%B1%EB%B2%94%EC%A3%84%20%EB%93%B1%20%EC%97%AC%EC%84%B1%ED%8F%AD%EB%A0%A5%20%EA%B7%BC%EC%A0%88%20%ED%99%9C%EB%8F%99" },
-      { h:"삼성전자 '스마트 라이브러리' 조성으로 아동청소년의 꿈 응원", b:"데일리대구경북뉴스 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiZkFVX3lxTE5RS1lXMDRlWVJyTEQwVXdzX1cwUHVWYjJ5bnpIT1dfd18ybGQ0dm1Uemp6WFRSWDM4bF9HVGlLVDlGak9yUGVTVk9Pa0k3NjVVQW1lS2Nua2VpR3Q3cXhFOTdZTU1Edw?oc=5", srcName:"데일리대구경북뉴스", yt:"https://www.youtube.com/results?search_query=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%20%27%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EB%9D%BC%EC%9D%B4%EB%B8%8C%EB%9F%AC%EB%A6%AC%27%20%EC%A1%B0%EC%84%B1%EC%9C%BC%EB%A1%9C%20%EC%95%84%EB%8F%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%9D%98%20%EA%BF%88%20%EC%9D%91%EC%9B%90" }
+      { h:"대덕소방서, 한국119청소년단 대상 ‘화재생존 자가진단 프로그램’ 운영", b:"소방방재신문 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiRkFVX3lxTFBjYnNZdXVlNGY2RE5YRS1uV0I3c0liSlpDeHdVb2otVnN1VUVEbmZWTmJDdVhYSDBtUW1vVEtRcm9oc3duSmc?oc=5", srcName:"소방방재신문", yt:"https://www.youtube.com/results?search_query=%EB%8C%80%EB%8D%95%EC%86%8C%EB%B0%A9%EC%84%9C%2C%20%ED%95%9C%EA%B5%AD119%EC%B2%AD%EC%86%8C%EB%85%84%EB%8B%A8%20%EB%8C%80%EC%83%81%20%E2%80%98%ED%99%94%EC%9E%AC%EC%83%9D%EC%A1%B4%20%EC%9E%90%EA%B0%80%EC%A7%84%EB%8B%A8%20%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%E2%80%99%20%EC%9A%B4%EC%98%81" },
+      { h:"'AG 금' 기계체조 황서현, 한국청소년체육상 최우수선수상 수상", b:"연합뉴스 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiYEFVX3lxTFA3SUdCcnI4UEtHbldpeEtCaVprRi1saTI4Q3g3NHZ3NXd1YWFkSFctU2FKcVlqSEtlVFYyUENIRXl6TUFqWHVIR1NCdXBTWUdBbFdTVERVeVFRYWRKRlMybNIBYEFVX3lxTFA3SUdCcnI4UEtHbldpeEtCaVprRi1saTI4Q3g3NHZ3NXd1YWFkSFctU2FKcVlqSEtlVFYyUENIRXl6TUFqWHVIR1NCdXBTWUdBbFdTVERVeVFRYWRKRlMybA?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%27AG%20%EA%B8%88%27%20%EA%B8%B0%EA%B3%84%EC%B2%B4%EC%A1%B0%20%ED%99%A9%EC%84%9C%ED%98%84%2C%20%ED%95%9C%EA%B5%AD%EC%B2%AD%EC%86%8C%EB%85%84%EC%B2%B4%EC%9C%A1%EC%83%81%20%EC%B5%9C%EC%9A%B0%EC%88%98%EC%84%A0%EC%88%98%EC%83%81%20%EC%88%98%EC%83%81" }
     ]},
   { key:"ai", name:"AI", en:"인공지능", color:"#8b5cf6",
     items:[
-      { h:"우송대, 인공지능 산학협력 및 공동연구 포럼", b:"충청뉴스 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMibEFVX3lxTFBNZVlRWTl2Rk44RXhrOXNiVU9FLVY1S0w2bTRZLUIwZ09rOVdLS3lqNDI4RDZLX1loSElaTS1GODNnWncyRnNnWmxUWnhzaEs4WUc3TFRWMElocnNydmFNT2gzblE4d3Mxa2JFRg?oc=5", srcName:"충청뉴스", yt:"https://www.youtube.com/results?search_query=%EC%9A%B0%EC%86%A1%EB%8C%80%2C%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%20%EC%82%B0%ED%95%99%ED%98%91%EB%A0%A5%20%EB%B0%8F%20%EA%B3%B5%EB%8F%99%EC%97%B0%EA%B5%AC%20%ED%8F%AC%EB%9F%BC" },
-      { h:"개인정보전문가협회 · 한국인공지능법학회,고객초청 세미나", b:"법률신문 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMibkFVX3lxTE5HM19sMXpTWE8zWk90RHhIdHYzRG9HTzlaMi1vVnhCSlN5MzNma0xVZjAybE5NSjFDNDFvTXVBWWh2R0daam4zTmRSa3EwNlRQTmwwN3V2M1Q5TXhKRUZsNVczclBOX1NraXl2YXpB0gFyQVVfeXFMTzZDSlRhdzJ5NjZqalE1SFRWOE1FX2Exa1VGcXhYZnA4WmVabVh6MUtnOFVqcWIyNEZxUFl6YVVhTXo2N2lwdkFKSmtuSGR6ekFUaG11WHRyRlR5bldBZTRVajBQTFo0YXpZRTRrX1BfMlVB?oc=5", srcName:"법률신문", yt:"https://www.youtube.com/results?search_query=%EA%B0%9C%EC%9D%B8%EC%A0%95%EB%B3%B4%EC%A0%84%EB%AC%B8%EA%B0%80%ED%98%91%ED%9A%8C%20%C2%B7%20%ED%95%9C%EA%B5%AD%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EB%B2%95%ED%95%99%ED%9A%8C%2C%EA%B3%A0%EA%B0%9D%EC%B4%88%EC%B2%AD%20%EC%84%B8%EB%AF%B8%EB%82%98" }
+      { h:"“해외 유료 AI 90% 성능을 무료로”…정부, ‘모두의 AI’ 15일 출시", b:"한겨레 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMia0FVX3lxTE9weUQ5eWwtSXQ5bnNvUHR5OEhsbU9iMWp3Q3dBWnpmQkVIOXdLbm5UQ2FxMEJaQWVwbkpUOTJtUlA4VjhkYjhMcXZNSDZ4ckZwWk0yQktKa1llaVBjTF9XbFpMZ1JoM0wyUnBV?oc=5", srcName:"한겨레", yt:"https://www.youtube.com/results?search_query=%E2%80%9C%ED%95%B4%EC%99%B8%20%EC%9C%A0%EB%A3%8C%20AI%2090%25%20%EC%84%B1%EB%8A%A5%EC%9D%84%20%EB%AC%B4%EB%A3%8C%EB%A1%9C%E2%80%9D%E2%80%A6%EC%A0%95%EB%B6%80%2C%20%E2%80%98%EB%AA%A8%EB%91%90%EC%9D%98%20AI%E2%80%99%2015%EC%9D%BC%20%EC%B6%9C%EC%8B%9C" },
+      { h:"인공지능으로 식량안보 지키고 기후위기 맞선다 '책임운영기관 서비스 혁신 공유대회' 개최", b:"대한민국 정책브리핑 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMikgFBVV95cUxPeGYzODBOTHRyckk4TzdPMTN1cVgxS3k1VklCSFdjaW5SZVB3RWFzQVE0b0ZDMnFyeXgzWWZXb1VGazhkYkxoVHhSenA2NHVfeDI5aXBPZlJ1WVBFYTVtSXdRRVp1cXZsOGo1cXBTY2F5RGhJbWlFWDJRNWpJNjY3VUR5dm12NUM4ODdzZXNwNUhZUQ?oc=5", srcName:"대한민국 정책브리핑", yt:"https://www.youtube.com/results?search_query=%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%9C%BC%EB%A1%9C%20%EC%8B%9D%EB%9F%89%EC%95%88%EB%B3%B4%20%EC%A7%80%ED%82%A4%EA%B3%A0%20%EA%B8%B0%ED%9B%84%EC%9C%84%EA%B8%B0%20%EB%A7%9E%EC%84%A0%EB%8B%A4%20%22%EC%B1%85%EC%9E%84%EC%9A%B4%EC%98%81%EA%B8%B0%EA%B4%80%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%ED%98%81%EC%8B%A0%20%EA%B3%B5%EC%9C%A0%EB%8C%80%ED%9A%8C%22%20%EA%B0%9C%EC%B5%9C" }
     ]},
   { key:"science", name:"과학", en:"Science", color:"#0ea5e9",
     items:[
-      { h:"순위표 버린 中 기초연구 보고서, 등수에 갇힌 한국", b:"교수신문 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwcDF5dUZQMXFUcDlWNkxITjVSR0NGLUs1dElNTzRsTlBoWTloN1VKWm16S0V0VHg2cHJuTDFDVHVpS2RWaVdmRnljQmt6TC1CckFPMGNXWGdtekNLdzVydHBhSzltdEE?oc=5", srcName:"교수신문", yt:"https://www.youtube.com/results?search_query=%EC%88%9C%EC%9C%84%ED%91%9C%20%EB%B2%84%EB%A6%B0%20%E4%B8%AD%20%EA%B8%B0%EC%B4%88%EC%97%B0%EA%B5%AC%20%EB%B3%B4%EA%B3%A0%EC%84%9C%2C%20%EB%93%B1%EC%88%98%EC%97%90%20%EA%B0%87%ED%9E%8C%20%ED%95%9C%EA%B5%AD" },
-      { h:"전북대 G램프사업단, 뇌과학자 초청 연구·진로 세미나 개최", b:"투데이안 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiakFVX3lxTE1oS1FMeWhpTElwZlFuMmNSaGcyRnFQbUpPQmV4cTFKaUg2OFg1TFB0S250b015M1llUUk4cDk4SHFLMUZicUVkVlJIZl9NcWdqTXFIOXdlREtxS0M5anJCUkYteTVWaDNfMGc?oc=5", srcName:"투데이안", yt:"https://www.youtube.com/results?search_query=%EC%A0%84%EB%B6%81%EB%8C%80%20G%EB%9E%A8%ED%94%84%EC%82%AC%EC%97%85%EB%8B%A8%2C%20%EB%87%8C%EA%B3%BC%ED%95%99%EC%9E%90%20%EC%B4%88%EC%B2%AD%20%EC%97%B0%EA%B5%AC%C2%B7%EC%A7%84%EB%A1%9C%20%EC%84%B8%EB%AF%B8%EB%82%98%20%EA%B0%9C%EC%B5%9C" }
+      { h:"[인사] 한국기초과학지원연구원", b:"충청뉴스 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMia0FVX3lxTE5ZN1RpUEZDd0p3NmxFTGEzTUJicWd4c3JqUnhFdzRwb2lHVVJEcXRXRFhrU2R0U19CcHRlVmMxZ0xiM0pjYzhFRlZHYWN2WXZ5ejZHS28taGJWa0FyTmhBT1NPeWtkZFBla184?oc=5", srcName:"충청뉴스", yt:"https://www.youtube.com/results?search_query=%5B%EC%9D%B8%EC%82%AC%5D%20%ED%95%9C%EA%B5%AD%EA%B8%B0%EC%B4%88%EA%B3%BC%ED%95%99%EC%A7%80%EC%9B%90%EC%97%B0%EA%B5%AC%EC%9B%90" },
+      { h:"오늘의 인사-한국기초과학지원연구원 외", b:"경향신문 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiWkFVX3lxTE13X1VPWk5aZnA3TVJGT254ckg4cW5jN3NDMHh2M2JGYldMRTBPbDFsX2gybkY0RlF1NVZJYmpod2Yta21WX0NvZjRfX3Y0cmpmTjQ5YW56T3dnZ9IBX0FVX3lxTE44UExqWlBieGRqR0ZFRGJ0YXpiQkZoZXp1eERYTVZkVXhpNU9jSUtMTU9WUTY2NnI1NDY0LXl0VFlxOXo1cUtaQU5mNm5LMWdXdE5VT0FlSU5lTU5kQ3dr?oc=5", srcName:"경향신문", yt:"https://www.youtube.com/results?search_query=%EC%98%A4%EB%8A%98%EC%9D%98%20%EC%9D%B8%EC%82%AC-%ED%95%9C%EA%B5%AD%EA%B8%B0%EC%B4%88%EA%B3%BC%ED%95%99%EC%A7%80%EC%9B%90%EC%97%B0%EA%B5%AC%EC%9B%90%20%EC%99%B8" }
     ]},
   { key:"economy", name:"경제", en:"Economy", color:"#10b981",
     items:[
-      { h:"(설명) 매일경제, '정부 '연속 야간 근로는 3일 이하로만' 권고' 기사 등 관련", b:"대한민국 정책브리핑 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMib0FVX3lxTE14bjJjZy1mYlVKd2hGSVlvMWs5UHYwdkYxdU1tLTNnQTdVVEllLXdKa0g1aWstcnFNeDlzRzRxWFZnQXhVVE5jVEtlT0FXaEhDOF9NNkxkUzFpLTFyeFNlQlR6N2NJaDlBUjBpbTh2OA?oc=5", srcName:"대한민국 정책브리핑", yt:"https://www.youtube.com/results?search_query=%28%EC%84%A4%EB%AA%85%29%20%EB%A7%A4%EC%9D%BC%EA%B2%BD%EC%A0%9C%2C%20%22%EC%A0%95%EB%B6%80%20%22%EC%97%B0%EC%86%8D%20%EC%95%BC%EA%B0%84%20%EA%B7%BC%EB%A1%9C%EB%8A%94%203%EC%9D%BC%20%EC%9D%B4%ED%95%98%EB%A1%9C%EB%A7%8C%22%20%EA%B6%8C%EA%B3%A0%22%20%EA%B8%B0%EC%82%AC%20%EB%93%B1%20%EA%B4%80%EB%A0%A8" },
-      { h:"판 커진 한국 경제, 재계 서열 지각변동", b:"포브스코리아 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMickFVX3lxTE1fUXlTRGtmU3duZS16bmFCN3dUR2lqdjNGN0habFhQTWdqcm9DWmlQSElUdG44RUpJanRfWVBuUVZLVHY5Z2xSYVgyWmIzemgyZnE3aW8zSmIxLUZJVVN4UE1jZXk4MTFKRjBIX0xmaDVaZw?oc=5", srcName:"포브스코리아", yt:"https://www.youtube.com/results?search_query=%ED%8C%90%20%EC%BB%A4%EC%A7%84%20%ED%95%9C%EA%B5%AD%20%EA%B2%BD%EC%A0%9C%2C%20%EC%9E%AC%EA%B3%84%20%EC%84%9C%EC%97%B4%20%EC%A7%80%EA%B0%81%EB%B3%80%EB%8F%99" }
+      { h:"수소경제는 왜 필요할까?", b:"대한민국 정책브리핑 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiZEFVX3lxTE40azdfUGtlRXJ0MmJFZ09xb3NzSVZvSUNCNmdTNTNtZ005Y21leF82SnNlTk96am1aYW1Vclktd09UcWg4dUtQWGhnYmJQeFYybVJlNUR0ckFKTlZydEFyQlRZQno?oc=5", srcName:"대한민국 정책브리핑", yt:"https://www.youtube.com/results?search_query=%EC%88%98%EC%86%8C%EA%B2%BD%EC%A0%9C%EB%8A%94%20%EC%99%9C%20%ED%95%84%EC%9A%94%ED%95%A0%EA%B9%8C%3F" },
+      { h:"[인사] 에너지경제연구원", b:"에너지데일리 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMickFVX3lxTE9xNm11blRsSkk0UjNhcjRaN3Z5SWVJYlJRYTdXQ1lVX2tqdmNuODZxalV5bmhJMWtkV1gzRnNONFdBbzVYbEJiZ1RCLTNPV0U4U0pJN0szNzhxc0FrRm96Wmk1Z08yTXlzUHRPcTNGNVhaQQ?oc=5", srcName:"에너지데일리", yt:"https://www.youtube.com/results?search_query=%5B%EC%9D%B8%EC%82%AC%5D%20%EC%97%90%EB%84%88%EC%A7%80%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90" }
     ]},
   { key:"world", name:"국제", en:"World", color:"#ef4444",
     items:[
-      { h:"인천시, 내년 대한민국 해상풍력 대전 개최··· 국제 기업 전시 확대", b:"인천투데이 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMicEFVX3lxTE9vQXpHdWVqRTc4MnZGT3RQazVmMFZ2TGNpS0NwcFpSUUlXcjlmTUFDMW93bnlKNlJDcC1mOFYtbVNmUS1nRWxlS0YtOTd6M25oQjVTaHJvLWJoT1UwZUpQVWh4anJLSkZmLVpSRHM5YmI?oc=5", srcName:"인천투데이", yt:"https://www.youtube.com/results?search_query=%EC%9D%B8%EC%B2%9C%EC%8B%9C%2C%20%EB%82%B4%EB%85%84%20%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%20%ED%95%B4%EC%83%81%ED%92%8D%EB%A0%A5%20%EB%8C%80%EC%A0%84%20%EA%B0%9C%EC%B5%9C%C2%B7%C2%B7%C2%B7%20%EA%B5%AD%EC%A0%9C%20%EA%B8%B0%EC%97%85%20%EC%A0%84%EC%8B%9C%20%ED%99%95%EB%8C%80" },
-      { h:"고신대학교, KOICA ‘2027년도 대학교 국제개발협력 이해증진사업’ 선정", b:"국제신문 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMikwFBVV95cUxPVVVRS1FGVmFLemxKTmZ4YXJuSXVYVmlydDJhOGFMSUd2c3oxNWQxdlhBb3l1anUtMEVyVU9YNTBmemh3alJJeEVWR1Z2ZVpLWGp1czF3RWc4NDNNWk90cENLODEyVHB6UzlYcjFSR012T0JJS3hCZ1hUQ0daSzIwblNRZkpCdWpuZTVKZEtOazhMVEU?oc=5", srcName:"국제신문", yt:"https://www.youtube.com/results?search_query=%EA%B3%A0%EC%8B%A0%EB%8C%80%ED%95%99%EA%B5%90%2C%20KOICA%20%E2%80%982027%EB%85%84%EB%8F%84%20%EB%8C%80%ED%95%99%EA%B5%90%20%EA%B5%AD%EC%A0%9C%EA%B0%9C%EB%B0%9C%ED%98%91%EB%A0%A5%20%EC%9D%B4%ED%95%B4%EC%A6%9D%EC%A7%84%EC%82%AC%EC%97%85%E2%80%99%20%EC%84%A0%EC%A0%95" }
+      { h:"[후기] 웰빙도 지키고 싶은 활동가들의 인권 워크샵, 유스 휴게소", b:"국제앰네스티 한국지부 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMickFVX3lxTFBUeXd0c2Zhb0lxM3pyNXpvS2QwRWR5Z1h3bG5iMTItMG5wVVNldk82aFFXWmNpZ2ktUGdWVm5rZS0tZDJ2enJpU0RXTHduOE9NRVJ1M210LVI4Sk41cVFpTGJZenRqYkItUGpJU2xwREVjdw?oc=5", srcName:"국제앰네스티 한국지부", yt:"https://www.youtube.com/results?search_query=%5B%ED%9B%84%EA%B8%B0%5D%20%EC%9B%B0%EB%B9%99%EB%8F%84%20%EC%A7%80%ED%82%A4%EA%B3%A0%20%EC%8B%B6%EC%9D%80%20%ED%99%9C%EB%8F%99%EA%B0%80%EB%93%A4%EC%9D%98%20%EC%9D%B8%EA%B6%8C%20%EC%9B%8C%ED%81%AC%EC%83%B5%2C%20%EC%9C%A0%EC%8A%A4%20%ED%9C%B4%EA%B2%8C%EC%86%8C" },
+      { h:"외교부, 지자체 국제관계대사 회의…지방외교 활성화 논의", b:"연합뉴스 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1Zd2J3Z0dfelI4Q1BVeDF0WVlYY29ocmh5UDdDT0RYNDJXQjBfcDcyRWl3YjBRak9Kc0pURDhFc0FTNFRpc0lLaFhjWFViemZUV244Qk0xY2hfeGfSAWBBVV95cUxQemxyV3p1UGtHNWlHOW51WWlzVVZIbDN6MFU3ZUNuSkNTcWhFLWRBbUtzM0llc0U3U1FlQnpWRUxUN1RzeEFDVG51YlBoME1ib2NYRHk1dXFqbmYtQ3RjSjE?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%EC%99%B8%EA%B5%90%EB%B6%80%2C%20%EC%A7%80%EC%9E%90%EC%B2%B4%20%EA%B5%AD%EC%A0%9C%EA%B4%80%EA%B3%84%EB%8C%80%EC%82%AC%20%ED%9A%8C%EC%9D%98%E2%80%A6%EC%A7%80%EB%B0%A9%EC%99%B8%EA%B5%90%20%ED%99%9C%EC%84%B1%ED%99%94%20%EB%85%BC%EC%9D%98" }
     ]},
   { key:"education", name:"교육", en:"Education", color:"#ec4899",
     items:[
-      { h:"전북교육청, 지역·학생 특색 맞는 '도전학교 교육과정' 운영", b:"연합뉴스 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1sLWRFNkN1RHZQa2szeEZSa0xRRmZuNkFvaFhnV0ljZk8tRGluT0REZnFKTHRBTGhNSm0yeVRTWGNnRndfYU93N1hJQzZRQXc0Skd5c0E1bDVMd1nSAWBBVV95cUxPQzY2RXEwTnF5RXZJbmlhaXNwc1k3bjhlNnF1YzQ4VFdoQzh1YWZuVm4zRzJHWjJCX0lmZU55YWRRMmt1Rm1XdGpTRjctT2ZfOUVPcjFJMWpkY1BKNl9oTkQ?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%EC%A0%84%EB%B6%81%EA%B5%90%EC%9C%A1%EC%B2%AD%2C%20%EC%A7%80%EC%97%AD%C2%B7%ED%95%99%EC%83%9D%20%ED%8A%B9%EC%83%89%20%EB%A7%9E%EB%8A%94%20%27%EB%8F%84%EC%A0%84%ED%95%99%EA%B5%90%20%EA%B5%90%EC%9C%A1%EA%B3%BC%EC%A0%95%27%20%EC%9A%B4%EC%98%81" },
-      { h:"AI 교육 기회 넓어졌지만 중·고교 참여 낮아", b:"한국교육신문 · 11월 30일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiX0FVX3lxTE14ZDNoQ3YzZXpFMDNFZHpPNHY3eE54cVVONFd6OVZUYWhqMXhHX09kVjd5RHpnZW1kR09QMUZnbVBJTVRLRzh3R3pQbUNrczFmUkNnb3o4WTFBUVc1YXRZ?oc=5", srcName:"한국교육신문", yt:"https://www.youtube.com/results?search_query=AI%20%EA%B5%90%EC%9C%A1%20%EA%B8%B0%ED%9A%8C%20%EB%84%93%EC%96%B4%EC%A1%8C%EC%A7%80%EB%A7%8C%20%EC%A4%91%C2%B7%EA%B3%A0%EA%B5%90%20%EC%B0%B8%EC%97%AC%20%EB%82%AE%EC%95%84" }
+      { h:"경남교육청 '독서교육·도서관한마당' 참가…대전서 체험관 운영", b:"연합뉴스 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiYEFVX3lxTE0wSGVRNk96aDlrWkZWQ1B1RWthakhwWXY1LVFURzhvMFZVcjh0X1BESDZiYlhrWk0tOS1paDZ4WEVuZ0F6U3ZGbGthb3d0Nlk1SU5VNVhVSkZtX3dJb3hCY9IBYEFVX3lxTE0wSGVRNk96aDlrWkZWQ1B1RWthakhwWXY1LVFURzhvMFZVcjh0X1BESDZiYlhrWk0tOS1paDZ4WEVuZ0F6U3ZGbGthb3d0Nlk1SU5VNVhVSkZtX3dJb3hCYw?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%EA%B2%BD%EB%82%A8%EA%B5%90%EC%9C%A1%EC%B2%AD%20%27%EB%8F%85%EC%84%9C%EA%B5%90%EC%9C%A1%C2%B7%EB%8F%84%EC%84%9C%EA%B4%80%ED%95%9C%EB%A7%88%EB%8B%B9%27%20%EC%B0%B8%EA%B0%80%E2%80%A6%EB%8C%80%EC%A0%84%EC%84%9C%20%EC%B2%B4%ED%97%98%EA%B4%80%20%EC%9A%B4%EC%98%81" },
+      { h:"문경교육지원청, 2027년 교육계획 논의…소규모 학교 지원 과제", b:"경북일보 · 12월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMib0FVX3lxTE1yZlBXQnJmV1dZTlhwc1M5dWwwWDYzN3lXRkFrZGw0VXdSdVFqcHVFdy16aHBEOE9KQmdfYzlmVnhlQzJlVkcwQ3NpRTNMWG1aUDVjbXgycDAwWlNsdEFRV2Z3dGxnWU9qZlVqeFU0SQ?oc=5", srcName:"경북일보", yt:"https://www.youtube.com/results?search_query=%EB%AC%B8%EA%B2%BD%EA%B5%90%EC%9C%A1%EC%A7%80%EC%9B%90%EC%B2%AD%2C%202027%EB%85%84%20%EA%B5%90%EC%9C%A1%EA%B3%84%ED%9A%8D%20%EB%85%BC%EC%9D%98%E2%80%A6%EC%86%8C%EA%B7%9C%EB%AA%A8%20%ED%95%99%EA%B5%90%20%EC%A7%80%EC%9B%90%20%EA%B3%BC%EC%A0%9C" }
     ]}
 ];
 
@@ -166,6 +166,6 @@ function setFilter(key){
 
 render();
 </script>
-<!-- news-build: {"date": "2026-11-30", "at": "12:09", "ok": 6, "stale": []} -->
+<!-- news-build: {"date": "2026-12-01", "at": "19:24", "ok": 6, "stale": []} -->
 </body>
 </html>
