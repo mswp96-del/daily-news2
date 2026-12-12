@@ -13,6 +13,12 @@
 분야 안의 "세부 분야"(s)는 노션이 아니라 이 스크립트가 제목 키워드로 붙인다(CATS 의 subs).
 자동 분류가 틀린 영상은 youtube_videos.json 의 s 값을 직접 고치면 다음 갱신에도 유지된다.
 
+카드는 유튜브로 바로 연결된다. 영상 주소는 노션 목록이 아니라 각 노션 페이지 본문에 있으므로,
+새 영상을 넣을 때는 그 페이지를 읽어 유튜브 영상 id(11자)를 youtube_videos.json 의 y 값으로 적어 준다.
+  python build_youtube.py missing           # y 가 비어 있는 영상(노션 페이지 id) 목록
+  python build_youtube.py sety <노션id> <유튜브 주소 또는 id>
+y 가 없는 영상은 예전처럼 노션 페이지로 연결된다.
+
 merge 입력(notion.md)은 Notion MCP fetch 결과 <content> 중 '## ' 분야 제목부터
 마지막 분야의 목록까지를 그대로 저장한 파일이다. 아래 두 형식을 모두 읽는다.
   - [제목](https://app.notion.com/p/<id>) (13:44)
@@ -220,6 +226,8 @@ def cmd_merge(md_path):
             merged.append(nv)
         else:
             v["a"] = today
+            if v.get("u") and YT_RE.search(v["u"]):
+                v["y"] = YT_RE.search(v["u"]).group(1)
             if sub_of(v):
                 v["s"] = sub_of(v)
             merged.append(v)
@@ -257,7 +265,7 @@ def cmd_render():
               f'subs:{json.dumps([n for n, _ in c.get("subs", [])], ensure_ascii=False)}}},' for c in cats]
     lines[-1] = lines[-1].rstrip(",")
     lines.append("];")
-    lines.append("// t=제목, i=노션 페이지 id(또는 u=외부 링크), c=분야, s=세부 분야, d=길이(모르면 \"\"), n=비고, a=목록에 들어온 날짜")
+    lines.append("// t=제목, i=노션 페이지 id(또는 u=외부 링크), c=분야, s=세부 분야, y=유튜브 영상 id(있으면 카드가 유튜브로 바로 열림), d=길이(모르면 \"\"), n=비고, a=목록에 들어온 날짜")
     lines.append("const VIDEOS = [")
     body = []
     for c in cats:
@@ -270,6 +278,8 @@ def cmd_render():
             fields += [f"c:{js_str(v['c'])}"]
             if valid_sub(v):
                 fields.append(f"s:{js_str(valid_sub(v))}")
+            if v.get("y"):
+                fields.append(f"y:{js_str(v['y'])}")
             fields.append(f"d:{js_str(v.get('d', ''))}")
             if v.get("n"):
                 fields.append(f"n:{js_str(v['n'])}")
@@ -320,6 +330,35 @@ def cmd_check():
     print("[check]", r.stdout.strip())
 
 
+YT_RE = re.compile(r"(?:youtu\.be/|[?&]v=|/shorts/|/live/|/embed/)([\w-]{11})")
+
+
+def yt_id(s):
+    m = YT_RE.search(s)
+    if m:
+        return m.group(1)
+    return s if re.fullmatch(r"[\w-]{11}", s) else ""
+
+
+def cmd_missing():
+    for v in load_json()["videos"]:
+        if v.get("i") and not v.get("y"):
+            print(v["i"], v["t"])
+
+
+def cmd_sety(nid, url):
+    y = yt_id(url)
+    if not y:
+        sys.exit("[sety] 유튜브 영상 id를 찾지 못했습니다: " + url)
+    data = load_json()
+    hit = [v for v in data["videos"] if v.get("i") == nid.replace("-", "")]
+    if not hit:
+        sys.exit("[sety] 그런 노션 페이지 id가 없습니다: " + nid)
+    hit[0]["y"] = y
+    save_json(data)
+    print("[sety]", hit[0]["t"], "→", y)
+
+
 if __name__ == "__main__":
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -328,6 +367,10 @@ if __name__ == "__main__":
         cmd_merge(sys.argv[2])
     elif cmd == "render":
         sys.exit(cmd_render())
+    elif cmd == "missing":
+        cmd_missing()
+    elif cmd == "sety":
+        cmd_sety(sys.argv[2], sys.argv[3])
     elif cmd == "check":
         cmd_check()
     else:
