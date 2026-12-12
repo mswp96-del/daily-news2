@@ -6,70 +6,123 @@
 <title>유튜브 영상 분야별 모음</title>
 <style>
   :root{
-    --navy:#1B2A41;
-    --brass:#B08D57;
-    --ivory:#FAF6EF;
-    --card:#FFFFFF;
-    --line:#E6DFD3;
-    --text:#2B2B2B;
-    --muted:#8A8175;
+    --navy:#1B2A41; --brass:#B08D57; --ivory:#FAF6EF; --card:#FFFFFF;
+    --line:#E6DFD3; --text:#2B2B2B; --muted:#8A8175; --soft:#F3EEE5;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{
     margin:0; background:var(--ivory); color:var(--text);
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
-    line-height:1.55;
+    line-height:1.55; -webkit-text-size-adjust:100%;
   }
+  button{font-family:inherit}
   .wrap{max-width:1180px;margin:0 auto;padding:32px 20px 72px}
   header h1{
     font-family:"Noto Serif KR",serif; font-size:26px; margin:0 0 6px;
     color:var(--navy); letter-spacing:-.4px;
   }
-  header .sub{color:var(--muted);font-size:13.5px;margin:0 0 20px}
+  header .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
   header .sub a{color:var(--brass);text-decoration:none;border-bottom:1px solid #E3D4BC}
+
+  /* 상단 고정 필터 */
+  .filters{
+    position:sticky; top:0; z-index:5; background:var(--ivory);
+    margin:0 -20px; padding:10px 20px 10px; border-bottom:1px solid transparent;
+  }
+  .filters.stuck{border-bottom-color:var(--line);box-shadow:0 6px 14px -12px rgba(27,42,65,.35)}
   #q{
-    width:100%;padding:13px 16px;border:1px solid var(--line);border-radius:12px;
-    background:#fff;font-size:14.5px;font-family:inherit;outline:none;
+    width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:12px;
+    background:#fff;font-size:15px;font-family:inherit;outline:none;
   }
   #q:focus{border-color:var(--brass)}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 26px}
-  .chip{
-    display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
-    border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:#4A4438;
-    transition:.15s;
+  .row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 20px;margin:10px -20px 0}
+  .row::-webkit-scrollbar{display:none}
+  .row:empty{display:none}
+
+  /* 1단계: 대분류 탭 */
+  .tab{
+    flex:none; display:inline-flex;align-items:baseline;gap:6px; padding:8px 15px; border-radius:10px;
+    border:1px solid var(--line); background:#fff; cursor:pointer; font-size:14px; font-weight:600; color:#4A4438;
   }
-  .chip:hover{border-color:var(--brass)}
-  .chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab .n{font-size:11.5px;font-weight:500;color:var(--muted)}
+  .tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tab.on .n{color:#C8D0DC}
+
+  /* 2단계: 분야 칩 / 3단계: 세부 분야 칩 */
+  .chip{
+    flex:none; display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:#4A4438;white-space:nowrap;
+  }
   .chip .dot{width:8px;height:8px;border-radius:50%;flex:none}
-  .chip .n{color:var(--muted);font-size:12px}
-  .chip.on .n{color:#C8D0DC}
-  section{margin-bottom:34px}
+  .chip .n{color:var(--muted);font-size:11.5px}
+  .chip.on{color:#fff}
+  .chip.on .n{color:rgba(255,255,255,.75)}
+  .chip.on .dot{background:#fff !important}
+  .chip.sub{font-size:12.5px;padding:5px 11px;background:transparent;border-style:dashed}
+  .chip.sub.on{border-style:solid}
+
+  /* 정렬·길이 */
+  .tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:16px 0 22px;font-size:12.5px;color:var(--muted)}
+  .tools .crumb{flex:1 1 auto;min-width:0;color:#4A4438;font-size:13px}
+  .tools .crumb b{color:var(--navy)}
+  .tools .crumb button{border:0;background:none;color:var(--brass);cursor:pointer;font-size:12.5px;padding:0 0 0 8px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
+  .seg button{border:0;background:none;padding:6px 10px;font-size:12px;color:#6B6459;cursor:pointer}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.on{background:var(--soft);color:var(--navy);font-weight:700}
+
+  .group{margin:34px 0 14px;display:flex;align-items:center;gap:12px}
+  .group h2{font-family:"Noto Serif KR",serif;font-size:19px;margin:0;color:var(--navy);letter-spacing:-.3px}
+  .group .n{font-size:12.5px;color:var(--muted)}
+  .group::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  section{margin-bottom:30px}
   .sechead{display:flex;align-items:center;gap:9px;margin:0 0 6px}
-  .sechead .dot{width:11px;height:11px;border-radius:50%}
-  .sechead h2{font-size:17px;margin:0;color:var(--navy);font-weight:700}
+  .sechead .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .sechead h3{font-size:16.5px;margin:0;color:var(--navy);font-weight:700}
   .sechead .n{font-size:12.5px;color:var(--muted)}
-  .rule{height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px);margin:0 0 16px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .sechead .go{margin-left:auto;border:0;background:none;color:var(--brass);font-size:12.5px;cursor:pointer;padding:4px 0;white-space:nowrap}
+  .rule{height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px);margin:0 0 14px}
+  .subhead{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:13.5px;font-weight:700}
+  .subhead:first-of-type{margin-top:4px}
+  .subhead .bar{width:3px;height:14px;border-radius:2px}
+  .subhead .n{font-weight:500;font-size:12px;color:var(--muted)}
+  .subline{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+  .subline button{border:0;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
   .card{
-    display:flex;flex-direction:column;justify-content:space-between;gap:14px;
+    display:flex;flex-direction:column;justify-content:space-between;gap:12px;
     background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:18px 18px 14px;text-decoration:none;color:inherit;min-height:120px;
-    transition:.15s;
+    padding:16px 16px 13px;text-decoration:none;color:inherit;min-height:108px;transition:.15s;
   }
   .card:hover{border-color:var(--brass);transform:translateY(-2px);box-shadow:0 6px 18px rgba(27,42,65,.07)}
   .card .t{font-size:14.5px;font-weight:600;color:#22201C;letter-spacing:-.2px}
   .card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 10px;border-radius:999px}
-  .tag .dot{width:6px;height:6px;border-radius:50%}
-  .dur{font-size:11.5px;color:#6B6459;background:#F3EEE5;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:4px 10px;border-radius:999px;min-width:0}
+  .tag span.x{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tag .dot{width:6px;height:6px;border-radius:50%;flex:none}
+  .dur{font-size:11.5px;color:#6B6459;background:var(--soft);border-radius:999px;padding:4px 10px;white-space:nowrap}
   .new{
     font-size:10.5px;font-weight:700;letter-spacing:.5px;color:#fff;background:var(--brass);
     border-radius:999px;padding:3px 8px;margin-left:6px;vertical-align:2px;
   }
-  .note{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .note{font-size:11.5px;color:var(--muted);margin:-2px 0 8px}
+  .more{
+    display:block;width:100%;margin-top:12px;padding:10px;border:1px dashed var(--line);border-radius:12px;
+    background:transparent;color:#6B6459;font-size:13px;cursor:pointer;
+  }
+  .more:hover{border-color:var(--brass);color:var(--navy)}
   footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
   .empty{color:var(--muted);font-size:13.5px;padding:18px 2px}
-  @media(max-width:520px){ .wrap{padding:22px 14px 56px} .grid{grid-template-columns:1fr} }
+  @media(max-width:520px){
+    .wrap{padding:20px 14px 56px}
+    .filters{margin:0 -14px;padding:8px 14px}
+    .row{margin:8px -14px 0;padding:2px 14px}
+    .grid{grid-template-columns:1fr;gap:10px}
+    header h1{font-size:23px}
+    .card{min-height:0}
+  }
 </style>
 </head>
 <body>
@@ -82,8 +135,18 @@
     </p>
   </header>
 
-  <input id="q" type="search" placeholder="제목으로 검색해 보세요" autocomplete="off">
-  <div class="chips" id="chips"></div>
+  <div class="filters" id="filters">
+    <input id="q" type="search" placeholder="제목으로 검색해 보세요" autocomplete="off">
+    <div class="row" id="tabs"></div>
+    <div class="row" id="chips"></div>
+    <div class="row" id="subs"></div>
+  </div>
+
+  <div class="tools">
+    <div class="crumb" id="crumb"></div>
+    <div class="seg" id="len"></div>
+    <div class="seg" id="sort"></div>
+  </div>
   <div id="out"></div>
 
   <footer>
@@ -95,163 +158,168 @@
 <script>
 /* ===== 영상 데이터 (자동 갱신 영역 시작) ===== */
 const SYNCED_AT = "2026-12-10 22:13";
+const GROUPS = ["AI", "영화", "로봇", "과학", "배움·성장", "사회·경제", "기타"];
 const CATS = [
-  {k:"AI 미래·전망", label:"AI 미래·전망", color:"#C25E4A"},
-  {k:"AI 활용·도구", label:"AI 활용·도구", color:"#D07A4E"},
-  {k:"AI 윤리·안전·정책", label:"AI 윤리·안전·정책", color:"#A64B3C"},
-  {k:"영화", label:"영화", color:"#9A5B8F"},
-  {k:"휴머노이드 로봇", label:"휴머노이드 로봇", color:"#B08D57"},
-  {k:"산업·서비스 로봇", label:"산업·서비스 로봇", color:"#8F7A4A"},
-  {k:"인체·생명과학", label:"인체·생명과학", color:"#3E7C59"},
-  {k:"우주·천문", label:"우주·천문", color:"#3B5B8C"},
-  {k:"물리·화학·공학", label:"물리·화학·공학", color:"#2F8C7A"},
-  {k:"고고학·역사 미스터리", label:"고고학·역사 미스터리", color:"#8C6A3E"},
-  {k:"지구·환경", label:"지구·환경", color:"#4E8A3F"},
-  {k:"뇌과학·심리", label:"뇌과학·심리", color:"#C79A2E"},
-  {k:"공부법", label:"공부법", color:"#5B8C5A"},
-  {k:"말하기·자기계발", label:"말하기·자기계발", color:"#B8793A"},
-  {k:"강의·교육", label:"강의·교육", color:"#3F6FA8"},
-  {k:"일자리·미래 역량", label:"일자리·미래 역량", color:"#B34A3F"},
-  {k:"산업·경제", label:"산업·경제", color:"#7A5C9E"},
-  {k:"자동화", label:"자동화", color:"#6E6A63"},
-  {k:"제목 미확인", label:"제목 미확인", color:"#8A8175"}
+  {k:"AI 미래·전망", g:"AI", color:"#C25E4A", subs:["AI 콘텐츠·창작", "AGI·초지능", "미래 예측 시나리오", "사회 변화·담론"]},
+  {k:"AI 활용·도구", g:"AI", color:"#D07A4E", subs:["AI 안경", "AI 원리·기술", "클로드·챗GPT·제미나이", "AI 비서·신제품", "활용법·사용 습관"]},
+  {k:"AI 윤리·안전·정책", g:"AI", color:"#A64B3C", subs:["수능 AI 부정행위", "AI 비서 부작용", "정책·국제 정세", "데이터·이용자 피해", "통제·멸종 위험"]},
+  {k:"자동화", g:"AI", color:"#6E6A63", subs:[]},
+  {k:"영화", g:"영화", color:"#9A5B8F", subs:["AI 단편영화", "중세기사 시리즈", "AI 드라마·시리즈", "영화 리뷰·추천", "기타 영상"]},
+  {k:"휴머노이드 로봇", g:"로봇", color:"#B08D57", subs:["아틀라스·보스턴 다이나믹스", "휴머노이드 일반"]},
+  {k:"산업·서비스 로봇", g:"로봇", color:"#8F7A4A", subs:[]},
+  {k:"인체·생명과학", g:"과학", color:"#3E7C59", subs:["인체 구조·기능", "유전·생명·의학"]},
+  {k:"우주·천문", g:"과학", color:"#3B5B8C", subs:["망원경·심우주", "태양계 탐사", "우주 교양"]},
+  {k:"물리·화학·공학", g:"과학", color:"#2F8C7A", subs:["화학", "물리·양자", "공학·기술"]},
+  {k:"지구·환경", g:"과학", color:"#4E8A3F", subs:[]},
+  {k:"고고학·역사 미스터리", g:"과학", color:"#8C6A3E", subs:[]},
+  {k:"뇌과학·심리", g:"배움·성장", color:"#C79A2E", subs:["뇌 구조·신기술", "AI와 뇌·사고력", "심리·뇌 건강"]},
+  {k:"공부법", g:"배움·성장", color:"#5B8C5A", subs:[]},
+  {k:"말하기·자기계발", g:"배움·성장", color:"#B8793A", subs:[]},
+  {k:"강의·교육", g:"배움·성장", color:"#3F6FA8", subs:[]},
+  {k:"일자리·미래 역량", g:"사회·경제", color:"#B34A3F", subs:["교육·진학·학벌", "일자리 변화·노동", "살아남는 역량"]},
+  {k:"산업·경제", g:"사회·경제", color:"#7A5C9E", subs:["AI 비서 경쟁", "반도체·인프라", "AI와 경제 체제", "기업·시장 이슈"]},
+  {k:"제목 미확인", g:"기타", color:"#8A8175", subs:[]}
 ];
-// t=제목, i=노션 페이지 id(또는 u=외부 링크), c=분야, d=길이(모르면 ""), n=비고, a=목록에 들어온 날짜
+// t=제목, i=노션 페이지 id(또는 u=외부 링크), c=분야, s=세부 분야, d=길이(모르면 ""), n=비고, a=목록에 들어온 날짜
 const VIDEOS = [
-  {t:"AI가 예측하는 5년 후의 미래: 2026년 오늘, 2031년을 내다보다.", i:"3879ad339e6181c991bfd7922cb9202d", c:"AI 미래·전망", d:"13:54", a:"2026-07-03"},
-  {t:"2029년 AI의 현실 — AI가 예측하는 3년 후 미래", i:"3a09ad339e61816aa50fe4b1e05971a4", c:"AI 미래·전망", d:"14:17", a:"2026-08-02"},
-  {t:"AGI 이후 5년, 인류가 마주할 것 — AI 2027 시나리오", i:"3849ad339e6181e1be8be85713597499", c:"AI 미래·전망", d:"17:09", a:"2026-06-20"},
-  {t:"\"인간보다 10배 많아진다\", 2030년 800억 AI 에이전트 폭증의 미래", i:"3849ad339e61816b9e1bee1615c21c2f", c:"AI 미래·전망", d:"34:59", a:"2026-06-20"},
-  {t:"나의 완벽한 비서 - AI 에이전트 시대 [풀영상] | 창 540회 (KBS 26.3.17.)", i:"32a9ad339e6181038986eb0919f7aa06", c:"AI 미래·전망", d:"48:29", a:"2026-06-20"},
-  {t:"The Revolution Of AI | How It Will Change Everything", i:"3849ad339e6181449dbbc54423c566a5", c:"AI 미래·전망", d:"49:03", a:"2026-06-20"},
-  {t:"\"상상 못했던 일 벌어질 겁니다\" 천재들이 설계한 소름돋는 미래", i:"3849ad339e61817e925dc2ec3825dccc", c:"AI 미래·전망", d:"1:37:53", a:"2026-06-20"},
-  {t:"'사피엔스' 저자 유발 하라리의 48분 AI 진단 — 권력은 은행과 법정에서 먼저 넘어갑니다", i:"3d29ad339e61816f8e1edcf0441a918a", c:"AI 미래·전망", d:"28:18", a:"2026-09-07"},
-  {t:"\"인간보다 우월\"…오픈AI, 아스트라로 AGI 시대 열었다 / 한국경제TV뉴스", u:"https://youtu.be/8UKcp5MEIGM?si=jBnK_s9s72BoTc6q", c:"AI 미래·전망", d:"6:10", a:"2026-11-01"},
-  {t:"앤스로픽이 예측한 2030년, AI가 불러올 충격적인 미래", i:"40a9ad339e61811e9767ef644d2a6fd2", c:"AI 미래·전망", d:"13:55", a:"2026-11-01"},
-  {t:"AI CEO들은 왜 '완성된 이후의 사회'를 말하지 않을까…앞으로 5년의 실제 변화", i:"40a9ad339e618152a4b2e083ad277eb5", c:"AI 미래·전망", d:"14:22", a:"2026-11-01"},
-  {t:"AGI의 정의와 도달 시기, 오픈AI·앤스로픽·딥마인드 CEO의 발언으로 알아봤습니다", i:"40a9ad339e6181c6b9faefa590febf06", c:"AI 미래·전망", d:"10:21", a:"2026-11-01"},
-  {t:"미친듯이 쏟아지는 AI 증명과 이해하지 못하는 인간", i:"40a9ad339e61819b8cd2e42123d00b12", c:"AI 미래·전망", d:"17:28", a:"2026-11-01"},
-  {t:"인공지능의 아이큐가 3만이 넘어가면 벌어질 일... 인간에게는 이제 딱 3년 남았다는 실리콘밸리 내부자 폭로", i:"4069ad339e6181358dd8cdc4973f8a3e", c:"AI 미래·전망", d:"16:39", a:"2026-11-01"},
-  {t:"일론 머스크 \"기본소득이 아니다\", AI가 불러올 보편적 고소득 시대", i:"40a9ad339e6181bbb6b8d8fb86b5eae1", c:"AI 미래·전망", d:"10:07", a:"2026-11-01"},
-  {t:"배우 한 명도 없이 \"시청률 1위\"…중국 휩쓴 AI 드라마 / JTBC 뉴스룸", i:"3d99ad339e618171b745fcebd43ae1da", c:"AI 미래·전망", d:"2:02", a:"2026-09-14"},
-  {t:"\"나는 AI..당신은 당연히 사람\" 할리우드 '발칵' 뒤집혔다 / SBS 8뉴스", i:"3da9ad339e6181d9b7add6cd1191f578", c:"AI 미래·전망", d:"2:24", a:"2026-09-14"},
-  {t:"AGI 유토피아? 인류의 종말?..인간에게 남는 것은 (김대식 카이스트 교수) / SDF 2026", i:"40f9ad339e61810291e4eb649e21913e", c:"AI 미래·전망", d:"10:51", a:"2026-11-08"},
-  {t:"AI가 인간을 뛰어넘는 순간, 세상은 '이렇게' 바뀝니다ㅣ돈크라테스 EP.39", i:"4189ad339e6181cc9a25c535460f1481", c:"AI 미래·전망", d:"49:40", a:"2026-11-15"},
-  {t:"AI에게 10년 뒤 세상을 예측해 달라고 했더니 (설명좋아하는아저씨)", i:"41b9ad339e6181ea96edce9f2bb7e385", c:"AI 미래·전망", d:"9:37", a:"2026-11-20"},
-  {t:"AI가 인류를 지배하는 시대가 온다면? (리뷰엉이)", i:"41f9ad339e61811f9db8f70d616f8f47", c:"AI 미래·전망", d:"12:36", a:"2026-11-22"},
-  {t:"AI가 인간을 지배하는 날, 인류는 무엇을 잃게 될까? 세상이 마주할 불편한 진실 (경제낚시터)", i:"4259ad339e61816798a4e9cd5954dccf", c:"AI 미래·전망", d:"33:34", a:"2026-12-06"},
-  {t:"노벨상 수상자부터 수도승까지, AI 시대 우리에게 남은 질문 — 정재승 《서늘한 대화》 (김교수의 세 가지)", i:"4259ad339e618180a570f01a42a9ad5a", c:"AI 미래·전망", d:"16:34", a:"2026-12-06"},
-  {t:"2027년 초지능이 열리면 벌어지는 일 | 5년 안에 바뀌는 인류의 5단계 시나리오 (앞선시선)", i:"4299ad339e6181d3b362eaa569c31d76", c:"AI 미래·전망", d:"21:42", a:"2026-12-06"},
-  {t:"\"너는 인간과 뭐가 달라?\" AI에게 돌아온 충격적인 대답 — EBS 최초, 원고부터 구성까지 AI가 맡은 다큐 《안녕, 휴먼》 (EBS 다큐)", i:"42c9ad339e6181f58049dc966ff37943", c:"AI 미래·전망", d:"24:34", a:"2026-12-06"},
+  {t:"AI가 예측하는 5년 후의 미래: 2026년 오늘, 2031년을 내다보다.", i:"3879ad339e6181c991bfd7922cb9202d", c:"AI 미래·전망", s:"미래 예측 시나리오", d:"13:54", a:"2026-07-03"},
+  {t:"2029년 AI의 현실 — AI가 예측하는 3년 후 미래", i:"3a09ad339e61816aa50fe4b1e05971a4", c:"AI 미래·전망", s:"미래 예측 시나리오", d:"14:17", a:"2026-08-02"},
+  {t:"AGI 이후 5년, 인류가 마주할 것 — AI 2027 시나리오", i:"3849ad339e6181e1be8be85713597499", c:"AI 미래·전망", s:"AGI·초지능", d:"17:09", a:"2026-06-20"},
+  {t:"\"인간보다 10배 많아진다\", 2030년 800억 AI 에이전트 폭증의 미래", i:"3849ad339e61816b9e1bee1615c21c2f", c:"AI 미래·전망", s:"미래 예측 시나리오", d:"34:59", a:"2026-06-20"},
+  {t:"나의 완벽한 비서 - AI 에이전트 시대 [풀영상] | 창 540회 (KBS 26.3.17.)", i:"32a9ad339e6181038986eb0919f7aa06", c:"AI 미래·전망", s:"사회 변화·담론", d:"48:29", a:"2026-06-20"},
+  {t:"The Revolution Of AI | How It Will Change Everything", i:"3849ad339e6181449dbbc54423c566a5", c:"AI 미래·전망", s:"사회 변화·담론", d:"49:03", a:"2026-06-20"},
+  {t:"\"상상 못했던 일 벌어질 겁니다\" 천재들이 설계한 소름돋는 미래", i:"3849ad339e61817e925dc2ec3825dccc", c:"AI 미래·전망", s:"사회 변화·담론", d:"1:37:53", a:"2026-06-20"},
+  {t:"'사피엔스' 저자 유발 하라리의 48분 AI 진단 — 권력은 은행과 법정에서 먼저 넘어갑니다", i:"3d29ad339e61816f8e1edcf0441a918a", c:"AI 미래·전망", s:"사회 변화·담론", d:"28:18", a:"2026-09-07"},
+  {t:"\"인간보다 우월\"…오픈AI, 아스트라로 AGI 시대 열었다 / 한국경제TV뉴스", u:"https://youtu.be/8UKcp5MEIGM?si=jBnK_s9s72BoTc6q", c:"AI 미래·전망", s:"AGI·초지능", d:"6:10", a:"2026-11-01"},
+  {t:"앤스로픽이 예측한 2030년, AI가 불러올 충격적인 미래", i:"40a9ad339e61811e9767ef644d2a6fd2", c:"AI 미래·전망", s:"미래 예측 시나리오", d:"13:55", a:"2026-11-01"},
+  {t:"AI CEO들은 왜 '완성된 이후의 사회'를 말하지 않을까…앞으로 5년의 실제 변화", i:"40a9ad339e618152a4b2e083ad277eb5", c:"AI 미래·전망", s:"미래 예측 시나리오", d:"14:22", a:"2026-11-01"},
+  {t:"AGI의 정의와 도달 시기, 오픈AI·앤스로픽·딥마인드 CEO의 발언으로 알아봤습니다", i:"40a9ad339e6181c6b9faefa590febf06", c:"AI 미래·전망", s:"AGI·초지능", d:"10:21", a:"2026-11-01"},
+  {t:"미친듯이 쏟아지는 AI 증명과 이해하지 못하는 인간", i:"40a9ad339e61819b8cd2e42123d00b12", c:"AI 미래·전망", s:"사회 변화·담론", d:"17:28", a:"2026-11-01"},
+  {t:"인공지능의 아이큐가 3만이 넘어가면 벌어질 일... 인간에게는 이제 딱 3년 남았다는 실리콘밸리 내부자 폭로", i:"4069ad339e6181358dd8cdc4973f8a3e", c:"AI 미래·전망", s:"AGI·초지능", d:"16:39", a:"2026-11-01"},
+  {t:"일론 머스크 \"기본소득이 아니다\", AI가 불러올 보편적 고소득 시대", i:"40a9ad339e6181bbb6b8d8fb86b5eae1", c:"AI 미래·전망", s:"사회 변화·담론", d:"10:07", a:"2026-11-01"},
+  {t:"배우 한 명도 없이 \"시청률 1위\"…중국 휩쓴 AI 드라마 / JTBC 뉴스룸", i:"3d99ad339e618171b745fcebd43ae1da", c:"AI 미래·전망", s:"AI 콘텐츠·창작", d:"2:02", a:"2026-09-14"},
+  {t:"\"나는 AI..당신은 당연히 사람\" 할리우드 '발칵' 뒤집혔다 / SBS 8뉴스", i:"3da9ad339e6181d9b7add6cd1191f578", c:"AI 미래·전망", s:"AI 콘텐츠·창작", d:"2:24", a:"2026-09-14"},
+  {t:"AGI 유토피아? 인류의 종말?..인간에게 남는 것은 (김대식 카이스트 교수) / SDF 2026", i:"40f9ad339e61810291e4eb649e21913e", c:"AI 미래·전망", s:"AGI·초지능", d:"10:51", a:"2026-11-08"},
+  {t:"AI가 인간을 뛰어넘는 순간, 세상은 '이렇게' 바뀝니다ㅣ돈크라테스 EP.39", i:"4189ad339e6181cc9a25c535460f1481", c:"AI 미래·전망", s:"AGI·초지능", d:"49:40", a:"2026-11-15"},
+  {t:"AI에게 10년 뒤 세상을 예측해 달라고 했더니 (설명좋아하는아저씨)", i:"41b9ad339e6181ea96edce9f2bb7e385", c:"AI 미래·전망", s:"미래 예측 시나리오", d:"9:37", a:"2026-11-20"},
+  {t:"AI가 인류를 지배하는 시대가 온다면? (리뷰엉이)", i:"41f9ad339e61811f9db8f70d616f8f47", c:"AI 미래·전망", s:"AGI·초지능", d:"12:36", a:"2026-11-22"},
+  {t:"AI가 인간을 지배하는 날, 인류는 무엇을 잃게 될까? 세상이 마주할 불편한 진실 (경제낚시터)", i:"4259ad339e61816798a4e9cd5954dccf", c:"AI 미래·전망", s:"AGI·초지능", d:"33:34", a:"2026-12-06"},
+  {t:"노벨상 수상자부터 수도승까지, AI 시대 우리에게 남은 질문 — 정재승 《서늘한 대화》 (김교수의 세 가지)", i:"4259ad339e618180a570f01a42a9ad5a", c:"AI 미래·전망", s:"사회 변화·담론", d:"16:34", a:"2026-12-06"},
+  {t:"2027년 초지능이 열리면 벌어지는 일 | 5년 안에 바뀌는 인류의 5단계 시나리오 (앞선시선)", i:"4299ad339e6181d3b362eaa569c31d76", c:"AI 미래·전망", s:"AGI·초지능", d:"21:42", a:"2026-12-06"},
+  {t:"\"너는 인간과 뭐가 달라?\" AI에게 돌아온 충격적인 대답 — EBS 최초, 원고부터 구성까지 AI가 맡은 다큐 《안녕, 휴먼》 (EBS 다큐)", i:"42c9ad339e6181f58049dc966ff37943", c:"AI 미래·전망", s:"AI 콘텐츠·창작", d:"24:34", a:"2026-12-06"},
 
-  {t:"2026년, 사람들은 AI로 무엇을 하고 있을까? (feat. 하버드)", i:"3849ad339e61813cb8deeeb1228ee2be", c:"AI 활용·도구", d:"10:15", a:"2026-06-20"},
-  {t:"클로드 이름별로 싹 정리해봤습니다 / 클로드 사용전 꼭 봐야할 영상", i:"3b09ad339e61817c8979d3f07f65a20b", c:"AI 활용·도구", d:"13:31", a:"2026-09-01"},
-  {t:"'클로드 디자인'은 디자이너의 일을 어떻게 바꾸고 있나", i:"3849ad339e6181e0881fe9ea2bdca3a6", c:"AI 활용·도구", d:"13:44", a:"2026-06-20"},
-  {t:"클로드 오퍼스5 출시 — 역대급 성능 + 가성비, AI 스톱모션 영상도 원클릭", i:"3a89ad339e61813c93bff99ca7c0c4a5", c:"AI 활용·도구", d:"14:32", a:"2026-08-02"},
-  {t:"AI 좀 쓴다는 사람들은 무조건 '이것' 씁니다 (300%활용법 전부 공개)", i:"3b39ad339e6181289bb6cb08a41344f7", c:"AI 활용·도구", d:"14:38", a:"2026-09-01"},
-  {t:"[카오스 짧강] 2026 카오스콘서트 예습하기: 컴퓨터비전과 딥러닝의 현재와 미래_PART 3", i:"38a9ad339e6181c6a5e4de95fe872aa9", c:"AI 활용·도구", d:"16:22", a:"2026-07-03"},
-  {t:"[EBS x 한경협] \"AI, 이렇게 쓸 거면 쓰지 마세요\" 최고의 조수를 제대로 이용하는 현명한 사람들의 특징", i:"38e9ad339e618167a784d9d5d87d2684", c:"AI 활용·도구", d:"17:59", a:"2026-07-03"},
-  {t:"클로드 vs. 제미나이, AI 최고 강자는 누구인가?", i:"3949ad339e61813ab92ec661235c42c4", c:"AI 활용·도구", d:"35:22", a:"2026-08-02"},
-  {t:"AI 작업시간 2시간 줄여주는 챗GPT 신기능 10가지", i:"40a9ad339e618167b854f3582efa3b89", c:"AI 활용·도구", d:"17:09", a:"2026-11-01"},
-  {t:"정말 미친 AI 나왔습니다, '이것' 모르면 완전 도태된다 (김덕진 교수)", i:"40a9ad339e6181dcb341cd44d569d32c", c:"AI 활용·도구", d:"21:25", a:"2026-11-01"},
-  {t:"유능한 줄 알았던 뮤즈, 알고보니 사고뭉치? - 김덕진 소장", i:"40a9ad339e6181688068f2b8033ee245", c:"AI 활용·도구", d:"20:50", a:"2026-11-01"},
-  {t:"\"딱 한번만 따라해보세요\" AI가 무서울 정도로 똑똑해집니다 (김상윤 교수 2부)", i:"40a9ad339e6181e588c8d1d9633079eb", c:"AI 활용·도구", d:"35:10", a:"2026-11-01"},
-  {t:"\"7초?!\" 사람은 빨리 풀어도 20분인데… 1타 강사들이 AI 안경 체험했더니 (EBS 지식)", i:"4189ad339e61813bab4bcaf49c060788", c:"AI 활용·도구", d:"31:07", a:"2026-11-15"},
-  {t:"다음 달부터 본격적으로 대중화되는 AI 안경, 우리들이 꼭 알아야 할 것들 (머니프렌즈)", i:"41d9ad339e61811baa96d0bf10341e14", c:"AI 활용·도구", d:"17:12", a:"2026-11-20"},
-  {t:"현재의 AI 대혁명은 바로 이 논문에서 시작됐다 | \"필요한 건 오직 어텐션뿐\" (EBS 다큐프라임)", i:"4289ad339e6181429abbd5054a543c3e", c:"AI 활용·도구", d:"10:21", a:"2026-12-06"},
-  {t:"2027년, 상위 1%만 아는 AI 작동 원리 | AI 핵심 용어 15가지 총정리 (네이티)", i:"4299ad339e6181d7b62ec9de9bb30358", c:"AI 활용·도구", d:"24:59", a:"2026-12-06"},
-  {t:"\"AI 시대 180도 뒤집힌다\" 앞으로 AI '이렇게' 쓰는 5060들만 살아남을 겁니다 (김상윤 교수 통합 1부)", i:"4299ad339e61819ca054db619cc78742", c:"AI 활용·도구", d:"46:59", a:"2026-12-06"},
-  {t:"개발자 영혼까지 갈아 넣었다? EBS가 내놓은 '초특급 AI' / KNN", i:"42b9ad339e6181d9babec992670ade6e", c:"AI 활용·도구", d:"1:55", a:"2026-12-06"},
-  {t:"한국을 뒤집어 놓은 AI 비서의 정체 (크랩 KLAB)", i:"42f9ad339e6181ebb877cc1d399a6746", c:"AI 활용·도구", d:"5:17", a:"2026-12-10"},
-  {t:"외국어 울렁증 '극복'...입 떡 벌어지는 AI 안경 성능 [자막뉴스] (YTN)", i:"4319ad339e61816db05df3f87494b69d", c:"AI 활용·도구", d:"2:09", a:"2026-12-10"},
-  {t:"\"2017년 공개된 기막힌 발상\" 지금의 AI가 탄생? 토씨 하나 바꿔 괴물급 인공지능 만든 비결 (EBS 지식)", i:"4319ad339e6181d48acad747792bb333", c:"AI 활용·도구", d:"26:39", a:"2026-12-10"},
-  {t:"안경 쓰더니 '돌변' 청산유수.. 이건 약과, 차원이 달라진다 [뉴스.zip/MBC뉴스]", i:"4319ad339e618147a360f3d97f74e171", c:"AI 활용·도구", d:"5:38", a:"2026-12-10"},
+  {t:"2026년, 사람들은 AI로 무엇을 하고 있을까? (feat. 하버드)", i:"3849ad339e61813cb8deeeb1228ee2be", c:"AI 활용·도구", s:"활용법·사용 습관", d:"10:15", a:"2026-06-20"},
+  {t:"클로드 이름별로 싹 정리해봤습니다 / 클로드 사용전 꼭 봐야할 영상", i:"3b09ad339e61817c8979d3f07f65a20b", c:"AI 활용·도구", s:"클로드·챗GPT·제미나이", d:"13:31", a:"2026-09-01"},
+  {t:"'클로드 디자인'은 디자이너의 일을 어떻게 바꾸고 있나", i:"3849ad339e6181e0881fe9ea2bdca3a6", c:"AI 활용·도구", s:"클로드·챗GPT·제미나이", d:"13:44", a:"2026-06-20"},
+  {t:"클로드 오퍼스5 출시 — 역대급 성능 + 가성비, AI 스톱모션 영상도 원클릭", i:"3a89ad339e61813c93bff99ca7c0c4a5", c:"AI 활용·도구", s:"클로드·챗GPT·제미나이", d:"14:32", a:"2026-08-02"},
+  {t:"AI 좀 쓴다는 사람들은 무조건 '이것' 씁니다 (300%활용법 전부 공개)", i:"3b39ad339e6181289bb6cb08a41344f7", c:"AI 활용·도구", s:"활용법·사용 습관", d:"14:38", a:"2026-09-01"},
+  {t:"[카오스 짧강] 2026 카오스콘서트 예습하기: 컴퓨터비전과 딥러닝의 현재와 미래_PART 3", i:"38a9ad339e6181c6a5e4de95fe872aa9", c:"AI 활용·도구", s:"AI 원리·기술", d:"16:22", a:"2026-07-03"},
+  {t:"[EBS x 한경협] \"AI, 이렇게 쓸 거면 쓰지 마세요\" 최고의 조수를 제대로 이용하는 현명한 사람들의 특징", i:"38e9ad339e618167a784d9d5d87d2684", c:"AI 활용·도구", s:"활용법·사용 습관", d:"17:59", a:"2026-07-03"},
+  {t:"클로드 vs. 제미나이, AI 최고 강자는 누구인가?", i:"3949ad339e61813ab92ec661235c42c4", c:"AI 활용·도구", s:"클로드·챗GPT·제미나이", d:"35:22", a:"2026-08-02"},
+  {t:"AI 작업시간 2시간 줄여주는 챗GPT 신기능 10가지", i:"40a9ad339e618167b854f3582efa3b89", c:"AI 활용·도구", s:"클로드·챗GPT·제미나이", d:"17:09", a:"2026-11-01"},
+  {t:"정말 미친 AI 나왔습니다, '이것' 모르면 완전 도태된다 (김덕진 교수)", i:"40a9ad339e6181dcb341cd44d569d32c", c:"AI 활용·도구", s:"AI 비서·신제품", d:"21:25", a:"2026-11-01"},
+  {t:"유능한 줄 알았던 뮤즈, 알고보니 사고뭉치? - 김덕진 소장", i:"40a9ad339e6181688068f2b8033ee245", c:"AI 활용·도구", s:"AI 비서·신제품", d:"20:50", a:"2026-11-01"},
+  {t:"\"딱 한번만 따라해보세요\" AI가 무서울 정도로 똑똑해집니다 (김상윤 교수 2부)", i:"40a9ad339e6181e588c8d1d9633079eb", c:"AI 활용·도구", s:"활용법·사용 습관", d:"35:10", a:"2026-11-01"},
+  {t:"\"7초?!\" 사람은 빨리 풀어도 20분인데… 1타 강사들이 AI 안경 체험했더니 (EBS 지식)", i:"4189ad339e61813bab4bcaf49c060788", c:"AI 활용·도구", s:"AI 안경", d:"31:07", a:"2026-11-15"},
+  {t:"다음 달부터 본격적으로 대중화되는 AI 안경, 우리들이 꼭 알아야 할 것들 (머니프렌즈)", i:"41d9ad339e61811baa96d0bf10341e14", c:"AI 활용·도구", s:"AI 안경", d:"17:12", a:"2026-11-20"},
+  {t:"현재의 AI 대혁명은 바로 이 논문에서 시작됐다 | \"필요한 건 오직 어텐션뿐\" (EBS 다큐프라임)", i:"4289ad339e6181429abbd5054a543c3e", c:"AI 활용·도구", s:"AI 원리·기술", d:"10:21", a:"2026-12-06"},
+  {t:"2027년, 상위 1%만 아는 AI 작동 원리 | AI 핵심 용어 15가지 총정리 (네이티)", i:"4299ad339e6181d7b62ec9de9bb30358", c:"AI 활용·도구", s:"AI 원리·기술", d:"24:59", a:"2026-12-06"},
+  {t:"\"AI 시대 180도 뒤집힌다\" 앞으로 AI '이렇게' 쓰는 5060들만 살아남을 겁니다 (김상윤 교수 통합 1부)", i:"4299ad339e61819ca054db619cc78742", c:"AI 활용·도구", s:"활용법·사용 습관", d:"46:59", a:"2026-12-06"},
+  {t:"개발자 영혼까지 갈아 넣었다? EBS가 내놓은 '초특급 AI' / KNN", i:"42b9ad339e6181d9babec992670ade6e", c:"AI 활용·도구", s:"AI 비서·신제품", d:"1:55", a:"2026-12-06"},
+  {t:"한국을 뒤집어 놓은 AI 비서의 정체 (크랩 KLAB)", i:"42f9ad339e6181ebb877cc1d399a6746", c:"AI 활용·도구", s:"AI 비서·신제품", d:"5:17", a:"2026-12-10"},
+  {t:"외국어 울렁증 '극복'...입 떡 벌어지는 AI 안경 성능 [자막뉴스] (YTN)", i:"4319ad339e61816db05df3f87494b69d", c:"AI 활용·도구", s:"AI 안경", d:"2:09", a:"2026-12-10"},
+  {t:"\"2017년 공개된 기막힌 발상\" 지금의 AI가 탄생? 토씨 하나 바꿔 괴물급 인공지능 만든 비결 (EBS 지식)", i:"4319ad339e6181d48acad747792bb333", c:"AI 활용·도구", s:"AI 원리·기술", d:"26:39", a:"2026-12-10"},
+  {t:"안경 쓰더니 '돌변' 청산유수.. 이건 약과, 차원이 달라진다 [뉴스.zip/MBC뉴스]", i:"4319ad339e618147a360f3d97f74e171", c:"AI 활용·도구", s:"AI 안경", d:"5:38", a:"2026-12-10"},
 
-  {t:"현실이 된 'AI 무단 해킹'...'윤리 원칙' 새로 태어났다 / YTN", u:"https://www.youtube.com/watch?v=-t9cnbDJS2g&t=32s", c:"AI 윤리·안전·정책", d:"2:24", a:"2026-09-07"},
-  {t:"\"통제 불가능\" AI, 숨통 조여오는 '인류 멸망' 공포 [뉴스.zip/MBC뉴스]", i:"3fc9ad339e618181a620caa4420f207e", c:"AI 윤리·안전·정책", d:"8:14", a:"2026-10-18"},
-  {t:"[이슈] 전 세계 'AI 등불' 꺼버린 미국 \"우리만 쓴다\"", i:"3849ad339e6181859619c1b8bba146ae", c:"AI 윤리·안전·정책", d:"13:53", n:"다시보기 전체 길이", a:"2026-06-20"},
-  {t:"미토스 AI는 왜 전 세계 금융권을 긴급 소집하게 만들었나", i:"3849ad339e61815c944ad05c115c47cf", c:"AI 윤리·안전·정책", d:"14:58", a:"2026-06-20"},
-  {t:"앤스로픽은 뭘 믿고 미국 정부와 한판 붙나", i:"3179ad339e6181a5bfbcfe7d04aa6bdf", c:"AI 윤리·안전·정책", d:"21:43", a:"2026-06-20"},
-  {t:"[오그랲 모아보기] 미국 정부와 맞선 AI? 앤트로픽이 꿈꾸는 미래", i:"3949ad339e6181c8884bdfd4a98a4151", c:"AI 윤리·안전·정책", d:"45:26", a:"2026-08-02"},
-  {t:"AI에게 국적을 묻다 [풀영상] | 창 543회 (KBS 26.4.7.)", i:"3409ad339e61818f8f22c462c610f2c3", c:"AI 윤리·안전·정책", d:"48:02", a:"2026-06-20"},
-  {t:"'인간 증명서' 따낸 AI...\"10년 안에 인류 멸종\"..내부서 터져나오는 '경고' [핫이슈PLAY] MBC뉴스", i:"3d99ad339e618140b071f80b2fb8f8b1", c:"AI 윤리·안전·정책", d:"34:45", a:"2026-09-14"},
-  {t:"3년 남았다는 인류, AI 종말 시나리오", i:"40a9ad339e618194a596d216aa0da995", c:"AI 윤리·안전·정책", d:"24:06", a:"2026-11-01"},
-  {t:"공짜 AI의 숨겨진 함정과 우리가 치르는 진짜 대가", i:"40a9ad339e618150842dff1b8d64f8cd", c:"AI 윤리·안전·정책", d:"12:46", a:"2026-11-01"},
-  {t:"\"2027년이면 통제 불가능?\" 업계에서 AI 개발 속도 줄이자고 얘기 나오는 이유 — 책과사람 188 (정수진 작가 2부)", i:"40e9ad339e618105bf71da7380645ad9", c:"AI 윤리·안전·정책", d:"25:08", a:"2026-11-08"},
-  {t:"\"우리 모두 2029년까지 살아남기를\"..AI 멸종론자의 섬뜩한 마지막 인사 (엘리에저 유드코스키) / SDF 2026", i:"4189ad339e6181b1a572ef3980557709", c:"AI 윤리·안전·정책", d:"28:15", a:"2026-11-15"},
-  {t:"[뉴스추적] 비극으로 끝난 '시험왕' / 그렇게 경고했는데도… / 고난의 08년생 [MBN 뉴스7]", i:"41d9ad339e61811ca30cc78ce7560b30", c:"AI 윤리·안전·정책", d:"5:12", a:"2026-11-20"},
-  {t:"이진우 스프링노트 찢어 '5줄 쪽지'…부정행위 해명·사과 없이 '힘들다' / JTBC 지금 이 뉴스", i:"41d9ad339e618131a254da8b58a522f5", c:"AI 윤리·안전·정책", d:"1:04", a:"2026-11-20"},
-  {t:"[자막뉴스] 슥 보더니 \"모자이크 마세요\".. \"수사? 얼마든지\" 15분 반박 (MBC뉴스 26.11.18.)", i:"41d9ad339e6181da8ed2d2ad6c5e267a", c:"AI 윤리·안전·정책", d:"5:27", a:"2026-11-20"},
-  {t:"'리트 만점'에 일약 베스트셀러‥\"목요일 지켜보라\"더니 결국 (MBC 뉴스데스크 26.11.19.)", i:"41d9ad339e61810e84dedf990a5bd857", c:"AI 윤리·안전·정책", d:"2:09", a:"2026-11-20"},
-  {t:"용인 수능 시험장서 초소형 카메라·이어폰 소지 수험생 적발 / JTBC 지금 이 뉴스", i:"41d9ad339e61812c9735c2b8f0bad3a6", c:"AI 윤리·안전·정책", d:"1:11", a:"2026-11-20"},
-  {t:"[단독] \"발에서 소리가?\"‥탐지기 대자 '삑!' 딱 걸린 재수생 (MBC 뉴스데스크 26.11.19.)", i:"41d9ad339e6181b3b58cfc2b39e836a1", c:"AI 윤리·안전·정책", d:"2:19", a:"2026-11-20"},
-  {t:"[유퀴즈온더블럭] 한국을 발칵 뒤집어놓은 'AI 안경' 사태, 뇌과학자 교수가 AI 커닝 사태를 방지하기 위해 선택한 방법", i:"41d9ad339e61811792a3d66a6be19971", c:"AI 윤리·안전·정책", d:"16:46", a:"2026-11-20"},
-  {t:"'초유의 수능' 충격! 손주은 영상 급상승 \"내가 교육부장관이라면..\" / JTBC 뉴스다", i:"41f9ad339e6181b48a12f11870ab61a4", c:"AI 윤리·안전·정책", d:"19:48", a:"2026-11-22"},
-  {t:"수능 커닝 막는 기술, 웹툰에서 나왔다 - 김덕진 소장 (손에잡히는경제)", i:"4219ad339e61815b8047c52377d44a07", c:"AI 윤리·안전·정책", d:"21:36", a:"2026-12-06"},
-  {t:"스스로 진화하기 시작한 AI의 폭주를 막을 수 없는 이유 | 오늘과학 S2 ep.13 (사이언스프렌즈)", i:"4259ad339e61817d9c62ffef4005bdf2", c:"AI 윤리·안전·정책", d:"34:41", a:"2026-12-06"},
-  {t:"AI 전문가들이 자꾸만 개발 속도를 늦춰야 한다고 말하는 이유｜다큐프라임 (EBS 다큐)", i:"4299ad339e61817390dbe3ab266e02d1", c:"AI 윤리·안전·정책", d:"33:38", a:"2026-12-06"},
-  {t:"우리 모두가 AI의 재료가 될 위험에 노출된 이유 | 오늘과학 S2 ep.18 (사이언스프렌즈)", i:"4299ad339e6181bfbe45ce8a6cb475c0", c:"AI 윤리·안전·정책", d:"33:34", a:"2026-12-06"},
-  {t:"'핵폭탄급'이라던 GPT-5는 허풍? 인간 수준 AI의 인류 멸종 시나리오 경고 / 오그랲 / 비디오머그", i:"42a9ad339e618192be10e81758204e0b", c:"AI 윤리·안전·정책", d:"15:06", a:"2026-12-06"},
-  {t:"[시선집중] 식당 예약까지 하는 AI비서, 하지만 상대방은 괴롭다 — 유승민 작가 (MBC 라디오 시사)", i:"42f9ad339e6181928156ce658756973b", c:"AI 윤리·안전·정책", d:"6:26", a:"2026-12-10"},
-  {t:"시키지도 않은 독촉 전화에 짜증까지.. \"AI 선 넘네\" (이슈빡 / 뉴스헌터스)", i:"42f9ad339e618196a6fccb411534ba67", c:"AI 윤리·안전·정책", d:"16:29", a:"2026-12-10"},
-  {t:"[단독] \"하, 그럼\" 비웃는 AI 비서…전화 받는 상담사들 '현타' (JTBC 뉴스룸)", i:"4319ad339e6181e68efafaf2ed8caf26", c:"AI 윤리·안전·정책", d:"2:21", a:"2026-12-10"},
-  {t:"\"새로운 언어로 몰래 대화...이미 인간 통제 벗어나\" (YTN)", i:"4319ad339e6181289937c779dc15a612", c:"AI 윤리·안전·정책", d:"1:59", a:"2026-12-10"},
-  {t:"결국 8명 숨졌다..챗GPT가 써준 '충격 시나리오' (SBS 8뉴스)", i:"4319ad339e61812382c3d1e081c4ce8a", c:"AI 윤리·안전·정책", d:"2:32", a:"2026-12-10"},
+  {t:"현실이 된 'AI 무단 해킹'...'윤리 원칙' 새로 태어났다 / YTN", u:"https://www.youtube.com/watch?v=-t9cnbDJS2g&t=32s", c:"AI 윤리·안전·정책", s:"정책·국제 정세", d:"2:24", a:"2026-09-07"},
+  {t:"\"통제 불가능\" AI, 숨통 조여오는 '인류 멸망' 공포 [뉴스.zip/MBC뉴스]", i:"3fc9ad339e618181a620caa4420f207e", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"8:14", a:"2026-10-18"},
+  {t:"[이슈] 전 세계 'AI 등불' 꺼버린 미국 \"우리만 쓴다\"", i:"3849ad339e6181859619c1b8bba146ae", c:"AI 윤리·안전·정책", s:"정책·국제 정세", d:"13:53", n:"다시보기 전체 길이", a:"2026-06-20"},
+  {t:"미토스 AI는 왜 전 세계 금융권을 긴급 소집하게 만들었나", i:"3849ad339e61815c944ad05c115c47cf", c:"AI 윤리·안전·정책", s:"정책·국제 정세", d:"14:58", a:"2026-06-20"},
+  {t:"앤스로픽은 뭘 믿고 미국 정부와 한판 붙나", i:"3179ad339e6181a5bfbcfe7d04aa6bdf", c:"AI 윤리·안전·정책", s:"정책·국제 정세", d:"21:43", a:"2026-06-20"},
+  {t:"[오그랲 모아보기] 미국 정부와 맞선 AI? 앤트로픽이 꿈꾸는 미래", i:"3949ad339e6181c8884bdfd4a98a4151", c:"AI 윤리·안전·정책", s:"정책·국제 정세", d:"45:26", a:"2026-08-02"},
+  {t:"AI에게 국적을 묻다 [풀영상] | 창 543회 (KBS 26.4.7.)", i:"3409ad339e61818f8f22c462c610f2c3", c:"AI 윤리·안전·정책", s:"정책·국제 정세", d:"48:02", a:"2026-06-20"},
+  {t:"'인간 증명서' 따낸 AI...\"10년 안에 인류 멸종\"..내부서 터져나오는 '경고' [핫이슈PLAY] MBC뉴스", i:"3d99ad339e618140b071f80b2fb8f8b1", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"34:45", a:"2026-09-14"},
+  {t:"3년 남았다는 인류, AI 종말 시나리오", i:"40a9ad339e618194a596d216aa0da995", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"24:06", a:"2026-11-01"},
+  {t:"공짜 AI의 숨겨진 함정과 우리가 치르는 진짜 대가", i:"40a9ad339e618150842dff1b8d64f8cd", c:"AI 윤리·안전·정책", s:"데이터·이용자 피해", d:"12:46", a:"2026-11-01"},
+  {t:"\"2027년이면 통제 불가능?\" 업계에서 AI 개발 속도 줄이자고 얘기 나오는 이유 — 책과사람 188 (정수진 작가 2부)", i:"40e9ad339e618105bf71da7380645ad9", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"25:08", a:"2026-11-08"},
+  {t:"\"우리 모두 2029년까지 살아남기를\"..AI 멸종론자의 섬뜩한 마지막 인사 (엘리에저 유드코스키) / SDF 2026", i:"4189ad339e6181b1a572ef3980557709", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"28:15", a:"2026-11-15"},
+  {t:"[뉴스추적] 비극으로 끝난 '시험왕' / 그렇게 경고했는데도… / 고난의 08년생 [MBN 뉴스7]", i:"41d9ad339e61811ca30cc78ce7560b30", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"5:12", a:"2026-11-20"},
+  {t:"이진우 스프링노트 찢어 '5줄 쪽지'…부정행위 해명·사과 없이 '힘들다' / JTBC 지금 이 뉴스", i:"41d9ad339e618131a254da8b58a522f5", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"1:04", a:"2026-11-20"},
+  {t:"[자막뉴스] 슥 보더니 \"모자이크 마세요\".. \"수사? 얼마든지\" 15분 반박 (MBC뉴스 26.11.18.)", i:"41d9ad339e6181da8ed2d2ad6c5e267a", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"5:27", a:"2026-11-20"},
+  {t:"'리트 만점'에 일약 베스트셀러‥\"목요일 지켜보라\"더니 결국 (MBC 뉴스데스크 26.11.19.)", i:"41d9ad339e61810e84dedf990a5bd857", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"2:09", a:"2026-11-20"},
+  {t:"용인 수능 시험장서 초소형 카메라·이어폰 소지 수험생 적발 / JTBC 지금 이 뉴스", i:"41d9ad339e61812c9735c2b8f0bad3a6", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"1:11", a:"2026-11-20"},
+  {t:"[단독] \"발에서 소리가?\"‥탐지기 대자 '삑!' 딱 걸린 재수생 (MBC 뉴스데스크 26.11.19.)", i:"41d9ad339e6181b3b58cfc2b39e836a1", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"2:19", a:"2026-11-20"},
+  {t:"[유퀴즈온더블럭] 한국을 발칵 뒤집어놓은 'AI 안경' 사태, 뇌과학자 교수가 AI 커닝 사태를 방지하기 위해 선택한 방법", i:"41d9ad339e61811792a3d66a6be19971", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"16:46", a:"2026-11-20"},
+  {t:"'초유의 수능' 충격! 손주은 영상 급상승 \"내가 교육부장관이라면..\" / JTBC 뉴스다", i:"41f9ad339e6181b48a12f11870ab61a4", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"19:48", a:"2026-11-22"},
+  {t:"수능 커닝 막는 기술, 웹툰에서 나왔다 - 김덕진 소장 (손에잡히는경제)", i:"4219ad339e61815b8047c52377d44a07", c:"AI 윤리·안전·정책", s:"수능 AI 부정행위", d:"21:36", a:"2026-12-06"},
+  {t:"스스로 진화하기 시작한 AI의 폭주를 막을 수 없는 이유 | 오늘과학 S2 ep.13 (사이언스프렌즈)", i:"4259ad339e61817d9c62ffef4005bdf2", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"34:41", a:"2026-12-06"},
+  {t:"AI 전문가들이 자꾸만 개발 속도를 늦춰야 한다고 말하는 이유｜다큐프라임 (EBS 다큐)", i:"4299ad339e61817390dbe3ab266e02d1", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"33:38", a:"2026-12-06"},
+  {t:"우리 모두가 AI의 재료가 될 위험에 노출된 이유 | 오늘과학 S2 ep.18 (사이언스프렌즈)", i:"4299ad339e6181bfbe45ce8a6cb475c0", c:"AI 윤리·안전·정책", s:"데이터·이용자 피해", d:"33:34", a:"2026-12-06"},
+  {t:"'핵폭탄급'이라던 GPT-5는 허풍? 인간 수준 AI의 인류 멸종 시나리오 경고 / 오그랲 / 비디오머그", i:"42a9ad339e618192be10e81758204e0b", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"15:06", a:"2026-12-06"},
+  {t:"[시선집중] 식당 예약까지 하는 AI비서, 하지만 상대방은 괴롭다 — 유승민 작가 (MBC 라디오 시사)", i:"42f9ad339e6181928156ce658756973b", c:"AI 윤리·안전·정책", s:"AI 비서 부작용", d:"6:26", a:"2026-12-10"},
+  {t:"시키지도 않은 독촉 전화에 짜증까지.. \"AI 선 넘네\" (이슈빡 / 뉴스헌터스)", i:"42f9ad339e618196a6fccb411534ba67", c:"AI 윤리·안전·정책", s:"AI 비서 부작용", d:"16:29", a:"2026-12-10"},
+  {t:"[단독] \"하, 그럼\" 비웃는 AI 비서…전화 받는 상담사들 '현타' (JTBC 뉴스룸)", i:"4319ad339e6181e68efafaf2ed8caf26", c:"AI 윤리·안전·정책", s:"AI 비서 부작용", d:"2:21", a:"2026-12-10"},
+  {t:"\"새로운 언어로 몰래 대화...이미 인간 통제 벗어나\" (YTN)", i:"4319ad339e6181289937c779dc15a612", c:"AI 윤리·안전·정책", s:"통제·멸종 위험", d:"1:59", a:"2026-12-10"},
+  {t:"결국 8명 숨졌다..챗GPT가 써준 '충격 시나리오' (SBS 8뉴스)", i:"4319ad339e61812382c3d1e081c4ce8a", c:"AI 윤리·안전·정책", s:"데이터·이용자 피해", d:"2:32", a:"2026-12-10"},
 
-  {t:"또 AI로 일냈다..! 해외에서 10일 만에 600만 조회수 찍으면서 난리 난 단편영화", i:"3fc9ad339e6181b0bda1e1fcffeaa1fb", c:"영화", d:"14:25", a:"2026-10-18"},
-  {t:"화제의 신작!! 싸이코 AI가 있는 외계 행성에 혼자 살아남았다!? 【영화추천/영화리뷰】", i:"3fc9ad339e6181b5ad96ef6ba508249f", c:"영화", d:"20:25", a:"2026-10-18"},
-  {t:"2026 최신작: 지구를 구하기 위해 3만 광년 떨어진 우주에서 홀로 깨어난 남자 [결말포함]", i:"3fc9ad339e61815f955bcdbc8a972f0e", c:"영화", d:"24:31", a:"2026-10-18"},
-  {t:"공개하자마자 85개국 1위를 차지하며 누적 시청 3억 시간을 돌파한 넷플릭스 영화", i:"3fc9ad339e61811cbe19fbc8f0cd4aa2", c:"영화", d:"26:44", a:"2026-10-18"},
-  {t:"와...끝까지 보면 소름 돋는 역대급 SF 반전 영화 [영화리뷰/결말포함]", i:"3fc9ad339e6181e38570f8bf72165766", c:"영화", d:"29:00", a:"2026-10-18"},
-  {t:"와...진짜 이 영화 미쳤습니다... 지구종말을 다룬 2026 신작 디스토피아 영화", i:"3ff9ad339e6181139d64c817f01107f2", c:"영화", d:"40:10", a:"2026-10-25"},
-  {t:"매트릭스 시리즈의 모든 것 (전편 + 애니 매트릭스 + 비하인드) 통합 해설편", i:"3ff9ad339e618197b6c7d523ace77008", c:"영화", d:"42:48", a:"2026-10-25"},
-  {t:"인류가 최초로 광속을 돌파한 순간, 우주 끝에서 '무언가'가 우리를 기다리고 있었다", i:"4009ad339e61811aa658e0bcc5664190", c:"영화", d:"10:19", a:"2026-10-25"},
-  {t:"ORDIN-6 | Every Circle It Made Told the Hunters Where He Was", i:"4039ad339e6181c99c66c4f9c1f8e19d", c:"영화", d:"8:48", a:"2026-10-25"},
-  {t:"중세에 티타늄 수트를 입음 — 모아보기(1-6화) [중세기사]", i:"4039ad339e618133a27cfd952867f0a5", c:"영화", d:"39:30", a:"2026-10-25"},
-  {t:"중세에 티타늄 수트를 입음 — EP.8 이명 [중세기사]", i:"4079ad339e6181c1bba4d586489fba59", c:"영화", d:"14:29", a:"2026-11-01"},
-  {t:"중세에 티타늄 수트를 입음 — EP.9 버러지 [중세기사]", i:"4039ad339e6181d987dafc2ba335f419", c:"영화", d:"17:38", a:"2026-10-25"},
-  {t:"너무 강해서 숨어 살았는데... 들켜버렸다 │ 이지스 Ep.1~5 몰아보기", i:"40a9ad339e61812d9a3bfd98e6e7ffcd", c:"영화", d:"35:49", a:"2026-11-01"},
-  {t:"9091 - Sci-Fi Short Film (Higgsfield Global Film Festival)", i:"40f9ad339e6181ef95e9e3e745b4e0e6", c:"영화", d:"8:26", a:"2026-11-08"},
-  {t:"AI한테 \"인류를 지켜줘\"라고 했더니 벌어진 일 | 300만뷰 AI 단편영화 'End of Humanity' 한글자막+해설", i:"40f9ad339e618181af94dc89d736331d", c:"영화", d:"10:20", a:"2026-11-08"},
-  {t:"네이버 레전드 웹툰 《하이브》 실사화 떴다..? 몰입감 살벌한 2026년도 \"1위\"", i:"4109ad339e618139b167fe712e14ff71", c:"영화", d:"19:52", a:"2026-11-08"},
-  {t:"멸망한 지구에 수백년 후 다시 돌아온 최후의 인류... 충격적인 사실을 마주하게 되는데 — 아포칼립토 SF [결말포함]", i:"4109ad339e6181dc9b82c264f48fee27", c:"영화", d:"13:25", a:"2026-11-08"},
-  {t:"중세에 티타늄 수트를 입음 — EP.11 슈켈 이야기 [중세기사]", i:"4119ad339e61819d9285e6f2281aedcd", c:"영화", d:"27:34", a:"2026-11-08"},
-  {t:"중세에 티타늄 수트를 입음 - EP.10 우린 미끼였다 [중세기사]", u:"https://www.youtube.com/watch?v=a0tpEpfclIo", c:"영화", d:"", a:"2026-11-15"},
-  {t:"[미개봉 최신작] 킬링타임으로 틀었다가 결말까지 숨도 못 쉬고 보게 되는 비행기", i:"4129ad339e6181bdabe3d2b34f7d79f4", c:"영화", d:"16:26", a:"2026-11-15"},
-  {t:"머나먼 미지의 행성에서 홀로 깨어난 우주비행사...그런데 그곳에 충격적인 현실을 보게 되는데... SF 스릴러 [결말포함]", i:"4139ad339e618164b807ebd928c13f57", c:"영화", d:"16:01", a:"2026-11-15"},
-  {t:"645년으로 타임슬립해 티타늄 수트를 입고 당나라 대군에 홀로 맞선 현대 군인 - 2화", i:"4139ad339e6181bc89afef7ee05203c8", c:"영화", d:"8:31", a:"2026-11-15"},
-  {t:"THE FIRST TENANTS | Original Sci-Fi Short Film | Crownfield Studios", i:"4139ad339e61815dbbd0eaf1c812dd0a", c:"영화", d:"8:15", a:"2026-11-15"},
-  {t:"The AI Took Over the City — Only One Offline Robot Could Defy It | 4K Sci-Fi Full Movie", i:"4169ad339e6181d6a86cf7dba023db7f", c:"영화", d:"40:15", a:"2026-11-15"},
-  {t:"The World After World War III | Sci-Fi Short Film", i:"4169ad339e618118bf8ec4d175635af2", c:"영화", d:"25:47", a:"2026-11-15"},
-  {t:"미래에서 두 명만 오기로 했다… 그런데 세 번째가 나타났다 (대한 타임슬립 본부)", i:"4199ad339e6181248df9fbe0abe7dcfe", c:"영화", d:"21:47", a:"2026-11-20"},
-  {t:"중세에 티타늄 수트를 입음 - EP.12 금화 한 닢 [중세기사]", i:"41f9ad339e61813c94f5c0102711bc0f", c:"영화", d:"28:29", a:"2026-11-22"},
-  {t:"중세에 티타늄 수트를 입음 - EP.13 기사몽 [중세기사]", i:"41f9ad339e61816096ffc0db4e11a38a", c:"영화", d:"26:52", a:"2026-11-22"},
-  {t:"단 한번도 보지 못한 초희귀 초능력 퍼포먼스 무대에 관객들이 기립박수 날린 이유! (해외반응) — 갓탤런트 (소마의리뷰)", i:"41f9ad339e618128a1a3f0d0b1cef63e", c:"영화", d:"13:33", a:"2026-11-22"},
-  {t:"제주 출신 뭉쳤다…AI 장편 영화 '라파엘' 개봉 (제주MBC 뉴스)", i:"4259ad339e618137bec5c71e1dc2de8e", c:"영화", d:"2:52", a:"2026-12-06"},
-  {t:"645년으로 타임슬립해 티타늄 수트를 입고 당나라 대군에 홀로 맞선 현대 군인 - 1화", i:"4259ad339e6181f2be15d12c1060ec70", c:"영화", d:"8:00", a:"2026-12-06"},
-  {t:"마수 BEAST EP.1 — 국산 AI 판타지 영화 (PXlogic)", i:"4259ad339e61817e9a2fdba58cebd411", c:"영화", d:"6:48", a:"2026-12-06"},
-  {t:"〈장군님 출근하십니다〉 1~9화 몰아보기 — AI 드라마 (씬나루 AI Studio)", i:"4259ad339e61815bae62c60cca20e599", c:"영화", d:"1:33:47", a:"2026-12-06"},
-  {t:"〈장군님 출근하십니다〉 10화 — 고대 장군이 프로 격투기 선수와 싸운다면? (씬나루 AI Studio)", i:"4259ad339e6181d5aa94ec1c9194b589", c:"영화", d:"11:44", a:"2026-12-06"},
-  {t:"〈장군님 출근하십니다〉 11화 — 프로 격투기 선수마저 놀라게 한 고대 장군! (씬나루 AI Studio)", i:"4259ad339e61818c8618f26a64df5547", c:"영화", d:"12:24", a:"2026-12-06"},
-  {t:"〈장군님 출근하십니다〉 12화 — 절체절명의 위기! 대군을 막아라! (씬나루 AI Studio)", i:"4259ad339e618185923dd585ffba9498", c:"영화", d:"25:52", a:"2026-12-06"},
-  {t:"[월드싱크] 평범했던 세상이 무너졌다｜1~2화 몰아보기｜AI 실사 SF 판타지 영화 (장쭈니 시네마)", i:"4259ad339e6181ab8043d71b0a75077d", c:"영화", d:"16:39", a:"2026-12-06"},
-  {t:"우연히 얻은 신비한 상자, 그 안에 진짜 명나라가 존재했다 — 손가락 한 번에 산적 몰살! (천하극장)", i:"4259ad339e618115a66cfe33ee27ddab", c:"영화", d:"2:15:10", a:"2026-12-06"},
-  {t:"중세에 티타늄 수트를 입음 - EP.14 전설의 대장장이 [중세기사]", i:"4269ad339e61818497b4fb999e3cc09f", c:"영화", d:"29:14", a:"2026-12-06"},
-  {t:"Elara Saved The Amber | The Mother's Monster Part 2 | Full Fantasy Dragon Movie (Riq_Verse)", i:"4279ad339e61818e9f30e1aa3620246e", c:"영화", d:"9:22", a:"2026-12-06"},
-  {t:"The Mother Monster | Full Movie 4K (Kids Place For)", i:"4279ad339e61810786dcedaa1eeb5f55", c:"영화", d:"1:36:32", a:"2026-12-06"},
-  {t:"제작비 1,500억 ≪크리스토퍼 놀란 제작≫ AI가 인류를 멸망시키기로 마음먹으면 벌어지는 일 (무비트립)", i:"4289ad339e6181cc9647fd4fbac24b77", c:"영화", d:"26:25", a:"2026-12-06"},
-  {t:"생각만 해도 가슴이 벅차오르는.. 널리 알려져야 할 숨은 명작 [결말포함] (무드킹)", i:"42f9ad339e6181549185cbb1bd704d32", c:"영화", d:"34:18", a:"2026-12-10"},
-  {t:"은하철도 999 실사판 | 1~2화 몰아보기 | Galaxy Express 999 Live Action (SYNORA.STUDIO)", i:"42f9ad339e61817b8cd0d4d146baf9b6", c:"영화", d:"41:25", a:"2026-12-10"},
+  {t:"나만 안 해 바이브 코딩... FOMO 극복을 위해 준비한 영상", i:"3849ad339e6181d7846ade275800973c", c:"자동화", d:"12:21", a:"2026-06-20"},
+  {t:"99%가 아직 모르는 ChatGPT 워크. 화면만 녹화하면 100% 자동화로 구현됩니다", i:"3a39ad339e6181d49d25c71f582642df", c:"자동화", d:"36:27", a:"2026-08-02"},
+  {t:"[2027 풀버전] 비개발자 필수 시청 AI 강의 \"클로드의 모든 것 : 기초부터 바이브코딩까지\" (진용성)", i:"4299ad339e618116af78faebb30ab22f", c:"자동화", d:"2:48:40", a:"2026-12-06"},
 
-  {t:"#ces2026 #hyundai #atlas #robot #bostondynamics", i:"3849ad339e6181c58efcfbe8b31c6f08", c:"휴머노이드 로봇", d:"2:51", n:"쇼츠", a:"2026-06-20"},
-  {t:"How does Atlas learn? | Inside the Lab | Boston Dynamics", i:"3849ad339e61815a873bd7cb51f65d8e", c:"휴머노이드 로봇", d:"5:43", a:"2026-06-20"},
-  {t:"I Spent a Day With The World's First Humanoid Robot", i:"3849ad339e61814a914ed92946d3070e", c:"휴머노이드 로봇", d:"11:42", a:"2026-06-20"},
-  {t:"THESE 12 Robots Are So ADVANCED, Scientists Are SCARED!", i:"3849ad339e6181e79a20fb49bba77ca1", c:"휴머노이드 로봇", d:"17:24", a:"2026-06-20"},
-  {t:"깜짝 공개된 현대차 '아틀라스'에 환호와 박수갈채", i:"3849ad339e618138901bc28cf16c6558", c:"휴머노이드 로봇", d:"17:47", a:"2026-06-20"},
-  {t:"Japan's Next-Generation Humanoid Robots and Technologies", i:"3849ad339e618103a5b6ec964ec19753", c:"휴머노이드 로봇", d:"21:24", a:"2026-06-20"},
-  {t:"\"로봇입니다만\" '헉!' 아틀라스와 전면전", i:"3849ad339e6181078226cc02ae51b740", c:"휴머노이드 로봇", d:"11:54:59", n:"MBC 다시보기 전체 길이", a:"2026-06-20"},
-  {t:"바퀴만 달았는데 이런 움직임이 가능하다고? 보스턴 다이나믹스 아틀라스의 놀라운 진화! (엔지니어TV)", i:"4189ad339e61815ca958c92dcb0d3932", c:"휴머노이드 로봇", d:"9:41", a:"2026-11-15"},
-  {t:"[Pick 사이언스] \"이거 그냥 사람인데..?\" 사람보다 더 사람같은 휴머노이드 로봇 역대급 기술 — '한국 최초' 휴머노이드 로봇 등장부터 지금까지 / YTN 사이언스", i:"41b9ad339e6181df9d18d79122cd5adf", c:"휴머노이드 로봇", d:"20:10", a:"2026-11-20"},
+  {t:"또 AI로 일냈다..! 해외에서 10일 만에 600만 조회수 찍으면서 난리 난 단편영화", i:"3fc9ad339e6181b0bda1e1fcffeaa1fb", c:"영화", s:"AI 단편영화", d:"14:25", a:"2026-10-18"},
+  {t:"화제의 신작!! 싸이코 AI가 있는 외계 행성에 혼자 살아남았다!? 【영화추천/영화리뷰】", i:"3fc9ad339e6181b5ad96ef6ba508249f", c:"영화", s:"영화 리뷰·추천", d:"20:25", a:"2026-10-18"},
+  {t:"2026 최신작: 지구를 구하기 위해 3만 광년 떨어진 우주에서 홀로 깨어난 남자 [결말포함]", i:"3fc9ad339e61815f955bcdbc8a972f0e", c:"영화", s:"영화 리뷰·추천", d:"24:31", a:"2026-10-18"},
+  {t:"공개하자마자 85개국 1위를 차지하며 누적 시청 3억 시간을 돌파한 넷플릭스 영화", i:"3fc9ad339e61811cbe19fbc8f0cd4aa2", c:"영화", s:"영화 리뷰·추천", d:"26:44", a:"2026-10-18"},
+  {t:"와...끝까지 보면 소름 돋는 역대급 SF 반전 영화 [영화리뷰/결말포함]", i:"3fc9ad339e6181e38570f8bf72165766", c:"영화", s:"영화 리뷰·추천", d:"29:00", a:"2026-10-18"},
+  {t:"와...진짜 이 영화 미쳤습니다... 지구종말을 다룬 2026 신작 디스토피아 영화", i:"3ff9ad339e6181139d64c817f01107f2", c:"영화", s:"영화 리뷰·추천", d:"40:10", a:"2026-10-25"},
+  {t:"매트릭스 시리즈의 모든 것 (전편 + 애니 매트릭스 + 비하인드) 통합 해설편", i:"3ff9ad339e618197b6c7d523ace77008", c:"영화", s:"영화 리뷰·추천", d:"42:48", a:"2026-10-25"},
+  {t:"인류가 최초로 광속을 돌파한 순간, 우주 끝에서 '무언가'가 우리를 기다리고 있었다", i:"4009ad339e61811aa658e0bcc5664190", c:"영화", s:"영화 리뷰·추천", d:"10:19", a:"2026-10-25"},
+  {t:"ORDIN-6 | Every Circle It Made Told the Hunters Where He Was", i:"4039ad339e6181c99c66c4f9c1f8e19d", c:"영화", s:"AI 단편영화", d:"8:48", a:"2026-10-25"},
+  {t:"중세에 티타늄 수트를 입음 — 모아보기(1-6화) [중세기사]", i:"4039ad339e618133a27cfd952867f0a5", c:"영화", s:"중세기사 시리즈", d:"39:30", a:"2026-10-25"},
+  {t:"중세에 티타늄 수트를 입음 — EP.8 이명 [중세기사]", i:"4079ad339e6181c1bba4d586489fba59", c:"영화", s:"중세기사 시리즈", d:"14:29", a:"2026-11-01"},
+  {t:"중세에 티타늄 수트를 입음 — EP.9 버러지 [중세기사]", i:"4039ad339e6181d987dafc2ba335f419", c:"영화", s:"중세기사 시리즈", d:"17:38", a:"2026-10-25"},
+  {t:"너무 강해서 숨어 살았는데... 들켜버렸다 │ 이지스 Ep.1~5 몰아보기", i:"40a9ad339e61812d9a3bfd98e6e7ffcd", c:"영화", s:"AI 드라마·시리즈", d:"35:49", a:"2026-11-01"},
+  {t:"9091 - Sci-Fi Short Film (Higgsfield Global Film Festival)", i:"40f9ad339e6181ef95e9e3e745b4e0e6", c:"영화", s:"AI 단편영화", d:"8:26", a:"2026-11-08"},
+  {t:"AI한테 \"인류를 지켜줘\"라고 했더니 벌어진 일 | 300만뷰 AI 단편영화 'End of Humanity' 한글자막+해설", i:"40f9ad339e618181af94dc89d736331d", c:"영화", s:"AI 단편영화", d:"10:20", a:"2026-11-08"},
+  {t:"네이버 레전드 웹툰 《하이브》 실사화 떴다..? 몰입감 살벌한 2026년도 \"1위\"", i:"4109ad339e618139b167fe712e14ff71", c:"영화", s:"영화 리뷰·추천", d:"19:52", a:"2026-11-08"},
+  {t:"멸망한 지구에 수백년 후 다시 돌아온 최후의 인류... 충격적인 사실을 마주하게 되는데 — 아포칼립토 SF [결말포함]", i:"4109ad339e6181dc9b82c264f48fee27", c:"영화", s:"영화 리뷰·추천", d:"13:25", a:"2026-11-08"},
+  {t:"중세에 티타늄 수트를 입음 — EP.11 슈켈 이야기 [중세기사]", i:"4119ad339e61819d9285e6f2281aedcd", c:"영화", s:"중세기사 시리즈", d:"27:34", a:"2026-11-08"},
+  {t:"중세에 티타늄 수트를 입음 - EP.10 우린 미끼였다 [중세기사]", u:"https://www.youtube.com/watch?v=a0tpEpfclIo", c:"영화", s:"중세기사 시리즈", d:"", a:"2026-11-15"},
+  {t:"[미개봉 최신작] 킬링타임으로 틀었다가 결말까지 숨도 못 쉬고 보게 되는 비행기", i:"4129ad339e6181bdabe3d2b34f7d79f4", c:"영화", s:"영화 리뷰·추천", d:"16:26", a:"2026-11-15"},
+  {t:"머나먼 미지의 행성에서 홀로 깨어난 우주비행사...그런데 그곳에 충격적인 현실을 보게 되는데... SF 스릴러 [결말포함]", i:"4139ad339e618164b807ebd928c13f57", c:"영화", s:"영화 리뷰·추천", d:"16:01", a:"2026-11-15"},
+  {t:"645년으로 타임슬립해 티타늄 수트를 입고 당나라 대군에 홀로 맞선 현대 군인 - 2화", i:"4139ad339e6181bc89afef7ee05203c8", c:"영화", s:"AI 드라마·시리즈", d:"8:31", a:"2026-11-15"},
+  {t:"THE FIRST TENANTS | Original Sci-Fi Short Film | Crownfield Studios", i:"4139ad339e61815dbbd0eaf1c812dd0a", c:"영화", s:"AI 단편영화", d:"8:15", a:"2026-11-15"},
+  {t:"The AI Took Over the City — Only One Offline Robot Could Defy It | 4K Sci-Fi Full Movie", i:"4169ad339e6181d6a86cf7dba023db7f", c:"영화", s:"AI 단편영화", d:"40:15", a:"2026-11-15"},
+  {t:"The World After World War III | Sci-Fi Short Film", i:"4169ad339e618118bf8ec4d175635af2", c:"영화", s:"AI 단편영화", d:"25:47", a:"2026-11-15"},
+  {t:"미래에서 두 명만 오기로 했다… 그런데 세 번째가 나타났다 (대한 타임슬립 본부)", i:"4199ad339e6181248df9fbe0abe7dcfe", c:"영화", s:"AI 드라마·시리즈", d:"21:47", a:"2026-11-20"},
+  {t:"중세에 티타늄 수트를 입음 - EP.12 금화 한 닢 [중세기사]", i:"41f9ad339e61813c94f5c0102711bc0f", c:"영화", s:"중세기사 시리즈", d:"28:29", a:"2026-11-22"},
+  {t:"중세에 티타늄 수트를 입음 - EP.13 기사몽 [중세기사]", i:"41f9ad339e61816096ffc0db4e11a38a", c:"영화", s:"중세기사 시리즈", d:"26:52", a:"2026-11-22"},
+  {t:"단 한번도 보지 못한 초희귀 초능력 퍼포먼스 무대에 관객들이 기립박수 날린 이유! (해외반응) — 갓탤런트 (소마의리뷰)", i:"41f9ad339e618128a1a3f0d0b1cef63e", c:"영화", s:"기타 영상", d:"13:33", a:"2026-11-22"},
+  {t:"제주 출신 뭉쳤다…AI 장편 영화 '라파엘' 개봉 (제주MBC 뉴스)", i:"4259ad339e618137bec5c71e1dc2de8e", c:"영화", s:"AI 단편영화", d:"2:52", a:"2026-12-06"},
+  {t:"645년으로 타임슬립해 티타늄 수트를 입고 당나라 대군에 홀로 맞선 현대 군인 - 1화", i:"4259ad339e6181f2be15d12c1060ec70", c:"영화", s:"AI 드라마·시리즈", d:"8:00", a:"2026-12-06"},
+  {t:"마수 BEAST EP.1 — 국산 AI 판타지 영화 (PXlogic)", i:"4259ad339e61817e9a2fdba58cebd411", c:"영화", s:"AI 드라마·시리즈", d:"6:48", a:"2026-12-06"},
+  {t:"〈장군님 출근하십니다〉 1~9화 몰아보기 — AI 드라마 (씬나루 AI Studio)", i:"4259ad339e61815bae62c60cca20e599", c:"영화", s:"AI 드라마·시리즈", d:"1:33:47", a:"2026-12-06"},
+  {t:"〈장군님 출근하십니다〉 10화 — 고대 장군이 프로 격투기 선수와 싸운다면? (씬나루 AI Studio)", i:"4259ad339e6181d5aa94ec1c9194b589", c:"영화", s:"AI 드라마·시리즈", d:"11:44", a:"2026-12-06"},
+  {t:"〈장군님 출근하십니다〉 11화 — 프로 격투기 선수마저 놀라게 한 고대 장군! (씬나루 AI Studio)", i:"4259ad339e61818c8618f26a64df5547", c:"영화", s:"AI 드라마·시리즈", d:"12:24", a:"2026-12-06"},
+  {t:"〈장군님 출근하십니다〉 12화 — 절체절명의 위기! 대군을 막아라! (씬나루 AI Studio)", i:"4259ad339e618185923dd585ffba9498", c:"영화", s:"AI 드라마·시리즈", d:"25:52", a:"2026-12-06"},
+  {t:"[월드싱크] 평범했던 세상이 무너졌다｜1~2화 몰아보기｜AI 실사 SF 판타지 영화 (장쭈니 시네마)", i:"4259ad339e6181ab8043d71b0a75077d", c:"영화", s:"AI 드라마·시리즈", d:"16:39", a:"2026-12-06"},
+  {t:"우연히 얻은 신비한 상자, 그 안에 진짜 명나라가 존재했다 — 손가락 한 번에 산적 몰살! (천하극장)", i:"4259ad339e618115a66cfe33ee27ddab", c:"영화", s:"AI 드라마·시리즈", d:"2:15:10", a:"2026-12-06"},
+  {t:"중세에 티타늄 수트를 입음 - EP.14 전설의 대장장이 [중세기사]", i:"4269ad339e61818497b4fb999e3cc09f", c:"영화", s:"중세기사 시리즈", d:"29:14", a:"2026-12-06"},
+  {t:"Elara Saved The Amber | The Mother's Monster Part 2 | Full Fantasy Dragon Movie (Riq_Verse)", i:"4279ad339e61818e9f30e1aa3620246e", c:"영화", s:"AI 드라마·시리즈", d:"9:22", a:"2026-12-06"},
+  {t:"The Mother Monster | Full Movie 4K (Kids Place For)", i:"4279ad339e61810786dcedaa1eeb5f55", c:"영화", s:"AI 드라마·시리즈", d:"1:36:32", a:"2026-12-06"},
+  {t:"제작비 1,500억 ≪크리스토퍼 놀란 제작≫ AI가 인류를 멸망시키기로 마음먹으면 벌어지는 일 (무비트립)", i:"4289ad339e6181cc9647fd4fbac24b77", c:"영화", s:"영화 리뷰·추천", d:"26:25", a:"2026-12-06"},
+  {t:"생각만 해도 가슴이 벅차오르는.. 널리 알려져야 할 숨은 명작 [결말포함] (무드킹)", i:"42f9ad339e6181549185cbb1bd704d32", c:"영화", s:"영화 리뷰·추천", d:"34:18", a:"2026-12-10"},
+  {t:"은하철도 999 실사판 | 1~2화 몰아보기 | Galaxy Express 999 Live Action (SYNORA.STUDIO)", i:"42f9ad339e61817b8cd0d4d146baf9b6", c:"영화", s:"AI 드라마·시리즈", d:"41:25", a:"2026-12-10"},
+
+  {t:"#ces2026 #hyundai #atlas #robot #bostondynamics", i:"3849ad339e6181c58efcfbe8b31c6f08", c:"휴머노이드 로봇", s:"아틀라스·보스턴 다이나믹스", d:"2:51", n:"쇼츠", a:"2026-06-20"},
+  {t:"How does Atlas learn? | Inside the Lab | Boston Dynamics", i:"3849ad339e61815a873bd7cb51f65d8e", c:"휴머노이드 로봇", s:"아틀라스·보스턴 다이나믹스", d:"5:43", a:"2026-06-20"},
+  {t:"I Spent a Day With The World's First Humanoid Robot", i:"3849ad339e61814a914ed92946d3070e", c:"휴머노이드 로봇", s:"휴머노이드 일반", d:"11:42", a:"2026-06-20"},
+  {t:"THESE 12 Robots Are So ADVANCED, Scientists Are SCARED!", i:"3849ad339e6181e79a20fb49bba77ca1", c:"휴머노이드 로봇", s:"휴머노이드 일반", d:"17:24", a:"2026-06-20"},
+  {t:"깜짝 공개된 현대차 '아틀라스'에 환호와 박수갈채", i:"3849ad339e618138901bc28cf16c6558", c:"휴머노이드 로봇", s:"아틀라스·보스턴 다이나믹스", d:"17:47", a:"2026-06-20"},
+  {t:"Japan's Next-Generation Humanoid Robots and Technologies", i:"3849ad339e618103a5b6ec964ec19753", c:"휴머노이드 로봇", s:"휴머노이드 일반", d:"21:24", a:"2026-06-20"},
+  {t:"\"로봇입니다만\" '헉!' 아틀라스와 전면전", i:"3849ad339e6181078226cc02ae51b740", c:"휴머노이드 로봇", s:"아틀라스·보스턴 다이나믹스", d:"11:54:59", n:"MBC 다시보기 전체 길이", a:"2026-06-20"},
+  {t:"바퀴만 달았는데 이런 움직임이 가능하다고? 보스턴 다이나믹스 아틀라스의 놀라운 진화! (엔지니어TV)", i:"4189ad339e61815ca958c92dcb0d3932", c:"휴머노이드 로봇", s:"아틀라스·보스턴 다이나믹스", d:"9:41", a:"2026-11-15"},
+  {t:"[Pick 사이언스] \"이거 그냥 사람인데..?\" 사람보다 더 사람같은 휴머노이드 로봇 역대급 기술 — '한국 최초' 휴머노이드 로봇 등장부터 지금까지 / YTN 사이언스", i:"41b9ad339e6181df9d18d79122cd5adf", c:"휴머노이드 로봇", s:"휴머노이드 일반", d:"20:10", a:"2026-11-20"},
 
   {t:"미국의 자동차 공장. 전부 로봇으로 공장을 채웠더니", i:"3849ad339e6181ac8720eacef817a032", c:"산업·서비스 로봇", d:"12:51", a:"2026-06-20"},
   {t:"일할 사람 구하기 힘든... AI 로봇에게 일을 맡겨봤더니", i:"3849ad339e6181f3b514ebdf9a125c6a", c:"산업·서비스 로봇", d:"13:14", a:"2026-06-20"},
@@ -260,64 +328,64 @@ const VIDEOS = [
   {t:"로봇에 3,800가지의 스킬을 학습시켰더니... 조리 로봇 근황", i:"3219ad339e6181939249ee3065789110", c:"산업·서비스 로봇", d:"38:49", a:"2026-06-20"},
   {t:"'주차 안내 로봇' 첫 출근..몸통 95%는 중국산 / SBS 모닝와이드", i:"4299ad339e6181ec8cf0cb7b0512ee4b", c:"산업·서비스 로봇", d:"2:16", a:"2026-12-06"},
 
-  {t:"How the Kidneys Clean Your Blood", i:"3d39ad339e618169a2aafe8e9a64f3b5", c:"인체·생명과학", d:"", n:"쇼츠", a:"2026-09-07"},
-  {t:"Kidney Filtration Process", i:"3d39ad339e6181208b3cce8c46c87ea6", c:"인체·생명과학", d:"", n:"쇼츠", a:"2026-09-07"},
-  {t:"How a Heart Attack Begins", i:"3d39ad339e6181d581fbf12f9e940718", c:"인체·생명과학", d:"", n:"쇼츠", a:"2026-09-07"},
-  {t:"How Your Gallbladder Works | The Tiny Organ That Helps Digest Fat", i:"3d49ad339e618155b276c4cc7a06faa9", c:"인체·생명과학", d:"", n:"쇼츠", a:"2026-09-14"},
-  {t:"You have a second heart!", i:"3d39ad339e61819cba36cc2b307bf6f7", c:"인체·생명과학", d:"2:08", a:"2026-09-07"},
-  {t:"[명의 의학백과📖] 동맥과 정맥", i:"3d39ad339e6181058867f8a1cf33df01", c:"인체·생명과학", d:"1:10", a:"2026-09-07"},
-  {t:"Human Heart Anatomy | Structure and Function Explained 3D Animation", i:"3d39ad339e618121b7fdeb74cb5549c2", c:"인체·생명과학", d:"9:40", a:"2026-09-07"},
-  {t:"Respiratory System Explained: The Most Detailed 3D Anatomy You'll See", i:"3d39ad339e6181e2b4aeca28a27f8a8c", c:"인체·생명과학", d:"14:20", a:"2026-09-07"},
-  {t:"친가? 외가? 20만 명 분석으로 밝혀진 탈모 유전의 진짜 범인", i:"3a39ad339e6181ca97a7e5ac34b548b1", c:"인체·생명과학", d:"29:00", a:"2026-08-02"},
-  {t:"왜 모든 생명은 탄소를 기반으로 하고 실리콘이 아닌가? 리처드 파인만의 최고의 강의", i:"3cc9ad339e6181b39f06e9f44e36c737", c:"인체·생명과학", d:"32:15", a:"2026-09-01"},
-  {t:"체질과 성격, 미래의 건강은 자궁 속 태아 발달 과정에서부터 결정된다?", i:"3a99ad339e6181199762ce5eda73d4c9", c:"인체·생명과학", d:"46:46", a:"2026-08-02"},
-  {t:"\"상상도 못한 빠른 속도\" AI로 신약 후보 물질 설계", i:"3849ad339e6181619712fdbc796e6dc5", c:"인체·생명과학", d:"9:33:34", n:"YTN 다시보기 전체 길이", a:"2026-06-20"},
+  {t:"How the Kidneys Clean Your Blood", i:"3d39ad339e618169a2aafe8e9a64f3b5", c:"인체·생명과학", s:"인체 구조·기능", d:"", n:"쇼츠", a:"2026-09-07"},
+  {t:"Kidney Filtration Process", i:"3d39ad339e6181208b3cce8c46c87ea6", c:"인체·생명과학", s:"인체 구조·기능", d:"", n:"쇼츠", a:"2026-09-07"},
+  {t:"How a Heart Attack Begins", i:"3d39ad339e6181d581fbf12f9e940718", c:"인체·생명과학", s:"인체 구조·기능", d:"", n:"쇼츠", a:"2026-09-07"},
+  {t:"How Your Gallbladder Works | The Tiny Organ That Helps Digest Fat", i:"3d49ad339e618155b276c4cc7a06faa9", c:"인체·생명과학", s:"인체 구조·기능", d:"", n:"쇼츠", a:"2026-09-14"},
+  {t:"You have a second heart!", i:"3d39ad339e61819cba36cc2b307bf6f7", c:"인체·생명과학", s:"인체 구조·기능", d:"2:08", a:"2026-09-07"},
+  {t:"[명의 의학백과📖] 동맥과 정맥", i:"3d39ad339e6181058867f8a1cf33df01", c:"인체·생명과학", s:"인체 구조·기능", d:"1:10", a:"2026-09-07"},
+  {t:"Human Heart Anatomy | Structure and Function Explained 3D Animation", i:"3d39ad339e618121b7fdeb74cb5549c2", c:"인체·생명과학", s:"인체 구조·기능", d:"9:40", a:"2026-09-07"},
+  {t:"Respiratory System Explained: The Most Detailed 3D Anatomy You'll See", i:"3d39ad339e6181e2b4aeca28a27f8a8c", c:"인체·생명과학", s:"인체 구조·기능", d:"14:20", a:"2026-09-07"},
+  {t:"친가? 외가? 20만 명 분석으로 밝혀진 탈모 유전의 진짜 범인", i:"3a39ad339e6181ca97a7e5ac34b548b1", c:"인체·생명과학", s:"유전·생명·의학", d:"29:00", a:"2026-08-02"},
+  {t:"왜 모든 생명은 탄소를 기반으로 하고 실리콘이 아닌가? 리처드 파인만의 최고의 강의", i:"3cc9ad339e6181b39f06e9f44e36c737", c:"인체·생명과학", s:"유전·생명·의학", d:"32:15", a:"2026-09-01"},
+  {t:"체질과 성격, 미래의 건강은 자궁 속 태아 발달 과정에서부터 결정된다?", i:"3a99ad339e6181199762ce5eda73d4c9", c:"인체·생명과학", s:"유전·생명·의학", d:"46:46", a:"2026-08-02"},
+  {t:"\"상상도 못한 빠른 속도\" AI로 신약 후보 물질 설계", i:"3849ad339e6181619712fdbc796e6dc5", c:"인체·생명과학", s:"유전·생명·의학", d:"9:33:34", n:"YTN 다시보기 전체 길이", a:"2026-06-20"},
 
-  {t:"사람이 실제로 생존 가능하다는 화성에 간다면 뭐가 필요할까?｜최후의 인류", i:"3c29ad339e618121b296c48fa11c1b7f", c:"우주·천문", d:"10:44", a:"2026-09-01"},
-  {t:"240억km 떨어진 골든레코드 속에 숨겨진 비밀", i:"3149ad339e6181fdb8b7dafd5bd355a9", c:"우주·천문", d:"21:29", a:"2026-06-20"},
-  {t:"Triton: Neptune's Captured Moon With Nitrogen Geysers, Science for Sleep", i:"3d69ad339e6181179651ce13a650f0eb", c:"우주·천문", d:"", a:"2026-09-14"},
-  {t:"역사상 최초 명왕성 촬영 태양계 끝에서 보내온 놀라운 풍경 / KNN", i:"3dd9ad339e61816db5e3d7d66cb8a9e7", c:"우주·천문", d:"2:58", a:"2026-09-21"},
-  {t:"누리호 5차 성공이 역사상 가장 완벽한 발사인 이유ㅣ지식인초대석 EP.182", i:"4039ad339e6181f6a187cc3ab4515859", c:"우주·천문", d:"37:39", a:"2026-10-25"},
-  {t:"지구가 아닌 것 같은 곳들: 현실에 존재하는 23개의 외계 풍경｜4K 다큐멘터리", i:"3fc9ad339e61813fb88fed1e2779e58b", c:"우주·천문", d:"1:04:36", a:"2026-10-18"},
-  {t:"외계 우주선이 태양계에 절대 들어올 수 없는 진짜 이유 (푸른 행성의 비밀)", i:"4259ad339e6181a8b66ec933def40c0e", c:"우주·천문", d:"2:39:56", a:"2026-12-06"},
-  {t:"밖에서만 보던 태양의 안쪽｜탐사선이 처음 들어가 찍은 태양 속 (별의기록)", i:"4279ad339e618154a856f51beb86eab1", c:"우주·천문", d:"9:09", a:"2026-12-06"},
-  {t:"고작 3개월 살 줄 알았던 로봇이 화성에서 14년을 버틸 수 있었던 소름 돋는 이유 (우주한입)", i:"4279ad339e61815aafdfcbb7e97c4e98", c:"우주·천문", d:"22:45", a:"2026-12-06"},
-  {t:"[지금뉴스] 나사 '로만 망원경' 첫 이미지 공개…\"압도적·경이롭다\" (KBS 26.12.08.)", i:"4309ad339e6181df8f35c038e6ac57d4", c:"우주·천문", d:"2:39", a:"2026-12-10"},
-  {t:"제임스웹과는 또 다른 경이로움! 로먼 우주망원경, 드디어 첫 이미지 공개! NASA 생중계 하이라이트 (안될과학)", i:"4319ad339e61810c8921d1c3b9b337d2", c:"우주·천문", d:"9:07", a:"2026-12-10"},
-  {t:"사진 한 장에 별이 3억개…'13억 화소'로 담아낸 우주 (JTBC 뉴스룸)", i:"4319ad339e6181a69252c0c9c306639d", c:"우주·천문", d:"2:25", a:"2026-12-10"},
+  {t:"사람이 실제로 생존 가능하다는 화성에 간다면 뭐가 필요할까?｜최후의 인류", i:"3c29ad339e618121b296c48fa11c1b7f", c:"우주·천문", s:"태양계 탐사", d:"10:44", a:"2026-09-01"},
+  {t:"240억km 떨어진 골든레코드 속에 숨겨진 비밀", i:"3149ad339e6181fdb8b7dafd5bd355a9", c:"우주·천문", s:"태양계 탐사", d:"21:29", a:"2026-06-20"},
+  {t:"Triton: Neptune's Captured Moon With Nitrogen Geysers, Science for Sleep", i:"3d69ad339e6181179651ce13a650f0eb", c:"우주·천문", s:"태양계 탐사", d:"", a:"2026-09-14"},
+  {t:"역사상 최초 명왕성 촬영 태양계 끝에서 보내온 놀라운 풍경 / KNN", i:"3dd9ad339e61816db5e3d7d66cb8a9e7", c:"우주·천문", s:"태양계 탐사", d:"2:58", a:"2026-09-21"},
+  {t:"누리호 5차 성공이 역사상 가장 완벽한 발사인 이유ㅣ지식인초대석 EP.182", i:"4039ad339e6181f6a187cc3ab4515859", c:"우주·천문", s:"태양계 탐사", d:"37:39", a:"2026-10-25"},
+  {t:"지구가 아닌 것 같은 곳들: 현실에 존재하는 23개의 외계 풍경｜4K 다큐멘터리", i:"3fc9ad339e61813fb88fed1e2779e58b", c:"우주·천문", s:"우주 교양", d:"1:04:36", a:"2026-10-18"},
+  {t:"외계 우주선이 태양계에 절대 들어올 수 없는 진짜 이유 (푸른 행성의 비밀)", i:"4259ad339e6181a8b66ec933def40c0e", c:"우주·천문", s:"우주 교양", d:"2:39:56", a:"2026-12-06"},
+  {t:"밖에서만 보던 태양의 안쪽｜탐사선이 처음 들어가 찍은 태양 속 (별의기록)", i:"4279ad339e618154a856f51beb86eab1", c:"우주·천문", s:"태양계 탐사", d:"9:09", a:"2026-12-06"},
+  {t:"고작 3개월 살 줄 알았던 로봇이 화성에서 14년을 버틸 수 있었던 소름 돋는 이유 (우주한입)", i:"4279ad339e61815aafdfcbb7e97c4e98", c:"우주·천문", s:"태양계 탐사", d:"22:45", a:"2026-12-06"},
+  {t:"[지금뉴스] 나사 '로만 망원경' 첫 이미지 공개…\"압도적·경이롭다\" (KBS 26.12.08.)", i:"4309ad339e6181df8f35c038e6ac57d4", c:"우주·천문", s:"망원경·심우주", d:"2:39", a:"2026-12-10"},
+  {t:"제임스웹과는 또 다른 경이로움! 로먼 우주망원경, 드디어 첫 이미지 공개! NASA 생중계 하이라이트 (안될과학)", i:"4319ad339e61810c8921d1c3b9b337d2", c:"우주·천문", s:"망원경·심우주", d:"9:07", a:"2026-12-10"},
+  {t:"사진 한 장에 별이 3억개…'13억 화소'로 담아낸 우주 (JTBC 뉴스룸)", i:"4319ad339e6181a69252c0c9c306639d", c:"우주·천문", s:"망원경·심우주", d:"2:25", a:"2026-12-10"},
 
-  {t:"[과학책방 갈다] 화학 연대기 (장홍제 작가 인터뷰)", i:"3849ad339e6181ce9c20c89cf0f9ce4b", c:"물리·화학·공학", d:"12:56", a:"2026-06-20"},
-  {t:"살다 살다, 이렇게 이해 잘되는 양자물리학이라니", i:"3849ad339e618167860dc606fb147a53", c:"물리·화학·공학", d:"31:52", a:"2026-06-20"},
-  {t:"로그(log) 하나로 우주 법칙까지 설명되는 이유 (feat. 엔트로피)", i:"3b39ad339e6181c7bd41e8de592fad2b", c:"물리·화학·공학", d:"33:11", a:"2026-09-01"},
-  {t:"다이아는 만드는데 금은 왜 못만들까? [화학 연대기] 1부", i:"3849ad339e618145ac20f88cff5a30f8", c:"물리·화학·공학", d:"1:04:42", a:"2026-06-20"},
-  {t:"화학이 현대의 연금술이라 불리는 이유 [화학 연대기] 2부", i:"3849ad339e61811aabffc64a381bea5f", c:"물리·화학·공학", d:"1:05:31", a:"2026-06-20"},
-  {t:"봐도 봐도 모르겠는 '양자컴퓨터'의 모든 것 l KBS 다큐 인사이트", i:"3849ad339e6181fea074dbd263de2dd0", c:"물리·화학·공학", d:"47:30", a:"2026-11-01"},
-  {t:"\"지구의 중력 없앤다\" 인간 공중에 띄우는 신개념 입는 드론 / KNN", i:"3f09ad339e6181f7aea7d92de095e503", c:"물리·화학·공학", d:"2:59", a:"2026-10-11"},
-  {t:"전투기의 불꽃 심장 제트엔진! 0.01초의 과학 — 탐구생활 Ep#41", i:"4059ad339e6181a6ad60fabcbe44136c", c:"물리·화학·공학", d:"18:26", a:"2026-11-01"},
-  {t:"음.. 뭔가 엄청난 걸 만들어버린 것 같습니다🤔 (긱블)", i:"4059ad339e6181969521f11bd61414fb", c:"물리·화학·공학", d:"11:45", a:"2026-11-01"},
-  {t:"\"한 장에 수억 원\" 빨라도 2개월 걸린다는 고사양 반도체, 회로 배치도 살펴보고 기겁한 과학자들 (EBS 지식)", i:"42f9ad339e61816ca53ade0aff93ca8b", c:"물리·화학·공학", d:"25:47", a:"2026-12-10"},
-
-  {t:"AI가 마침내 나스카 지상화의 미스터리를 풀었다!?", i:"3849ad339e6181229ef8c4891c5631ee", c:"고고학·역사 미스터리", d:"10:49", a:"2026-06-20"},
-  {t:"사막에 거대한 그림을 새긴 진짜 이유, 2천 년 전 그들은 물에 미쳐 있었습니다", i:"3849ad339e6181ceb30ef03dbebc7aca", c:"고고학·역사 미스터리", d:"18:19", a:"2026-06-20"},
-  {t:"\"외계인이 만들었다고요?\" 4,500년 만에 풀린 피라미드의 진짜 비밀", i:"3849ad339e6181e980e8ccf2f091ec47", c:"고고학·역사 미스터리", d:"19:26", a:"2026-06-20"},
+  {t:"[과학책방 갈다] 화학 연대기 (장홍제 작가 인터뷰)", i:"3849ad339e6181ce9c20c89cf0f9ce4b", c:"물리·화학·공학", s:"화학", d:"12:56", a:"2026-06-20"},
+  {t:"살다 살다, 이렇게 이해 잘되는 양자물리학이라니", i:"3849ad339e618167860dc606fb147a53", c:"물리·화학·공학", s:"물리·양자", d:"31:52", a:"2026-06-20"},
+  {t:"로그(log) 하나로 우주 법칙까지 설명되는 이유 (feat. 엔트로피)", i:"3b39ad339e6181c7bd41e8de592fad2b", c:"물리·화학·공학", s:"물리·양자", d:"33:11", a:"2026-09-01"},
+  {t:"다이아는 만드는데 금은 왜 못만들까? [화학 연대기] 1부", i:"3849ad339e618145ac20f88cff5a30f8", c:"물리·화학·공학", s:"화학", d:"1:04:42", a:"2026-06-20"},
+  {t:"화학이 현대의 연금술이라 불리는 이유 [화학 연대기] 2부", i:"3849ad339e61811aabffc64a381bea5f", c:"물리·화학·공학", s:"화학", d:"1:05:31", a:"2026-06-20"},
+  {t:"봐도 봐도 모르겠는 '양자컴퓨터'의 모든 것 l KBS 다큐 인사이트", i:"3849ad339e6181fea074dbd263de2dd0", c:"물리·화학·공학", s:"물리·양자", d:"47:30", a:"2026-11-01"},
+  {t:"\"지구의 중력 없앤다\" 인간 공중에 띄우는 신개념 입는 드론 / KNN", i:"3f09ad339e6181f7aea7d92de095e503", c:"물리·화학·공학", s:"공학·기술", d:"2:59", a:"2026-10-11"},
+  {t:"전투기의 불꽃 심장 제트엔진! 0.01초의 과학 — 탐구생활 Ep#41", i:"4059ad339e6181a6ad60fabcbe44136c", c:"물리·화학·공학", s:"공학·기술", d:"18:26", a:"2026-11-01"},
+  {t:"음.. 뭔가 엄청난 걸 만들어버린 것 같습니다🤔 (긱블)", i:"4059ad339e6181969521f11bd61414fb", c:"물리·화학·공학", s:"공학·기술", d:"11:45", a:"2026-11-01"},
+  {t:"\"한 장에 수억 원\" 빨라도 2개월 걸린다는 고사양 반도체, 회로 배치도 살펴보고 기겁한 과학자들 (EBS 지식)", i:"42f9ad339e61816ca53ade0aff93ca8b", c:"물리·화학·공학", s:"공학·기술", d:"25:47", a:"2026-12-10"},
 
   {t:"\"인류가 가라앉고 있다\" 전문가들의 섬뜩한 경고", i:"3849ad339e6181919436cd100e63685f", c:"지구·환경", d:"11:55:00", n:"YTN 다시보기 전체 길이", a:"2026-06-20"},
   {t:"\"진짜 짐을 싸야 할까?\" 백두산이 진짜 터지면 한반도에 벌어지는 상상 초월의 재앙과 충격적인 변화 (EBS 지식)", i:"40d9ad339e61810cbed7d72d9fe911c4", c:"지구·환경", d:"41:01", a:"2026-11-08"},
   {t:"12월 기온이 18도? 벌써부터 예사롭지 않은 올겨울 슈퍼엘니뇨 현상｜역대 엘니뇨들이 가져온 결과 (EBS 다큐)", i:"42c9ad339e6181668962d4b6d52b5321", c:"지구·환경", d:"23:23", a:"2026-12-06"},
 
-  {t:"치매가 걱정된다면 꼭 하세요🧠 뇌인지과학 교수가 강조한 '이곳'을 키우는 가장 쉬운 방법 #유퀴즈", i:"3929ad339e6181198be8f95b0716471d", c:"뇌과학·심리", d:"18:17", a:"2026-07-03"},
-  {t:"\"뇌가 확 살아난다\" 뇌과학자가 무조건 야외에서 독서하는 이유ㅣ(김대식 교수님 통합본)", i:"3929ad339e6181ca9a5eef8886d02fc4", c:"뇌과학·심리", d:"58:35", a:"2026-07-03"},
-  {t:"Central Nervous System: Structure and Function 3D Animation", i:"3d39ad339e6181449a04e9673151b183", c:"뇌과학·심리", d:"27:44", a:"2026-09-07"},
-  {t:"Human Brain Explained: The Most Detailed 3D Anatomy You'll See", i:"3d39ad339e61815d8c78c75267ead3a2", c:"뇌과학·심리", d:"10:26", a:"2026-09-07"},
-  {t:"사고의 외주화? 인간의 뇌가 맞이할 미래 | 박태웅, 홍진기 | 정준희의 토요토론", i:"3d29ad339e61814e9aa0c3952da2b103", c:"뇌과학·심리", d:"1:47:44", a:"2026-09-07"},
-  {t:"[김경일의 인간을 위한 공간] 가구 배치만 바꿔도 뇌와 행동이 달라진다", i:"40a9ad339e61812ba4f3c2f9dc5f2e5a", c:"뇌과학·심리", d:"1:09:37", a:"2026-11-01"},
-  {t:"\"인간보다 다정해요\" 하루 12시간 AI와 대화하는 사람들｜다큐프라임 (EBS)", i:"4189ad339e6181609e81e068508dc12b", c:"뇌과학·심리", d:"12:40", a:"2026-11-15"},
-  {t:"\"쓰지 않으면 잃는다\" AI에게 의존한 인간의 뇌가 맞이한 결말 (EBS 지식)", i:"4189ad339e61811dacfac2e350ecefca", c:"뇌과학·심리", d:"44:16", a:"2026-11-15"},
-  {t:"\"생각만으로 다 된다?\" 뇌와 컴퓨터를 연결하는 기술이 현실로 다가온다?｜사용하려면 필요한 한 가지 조건은 (EBS 교양)", i:"4299ad339e6181809fb2db4c70389d5e", c:"뇌과학·심리", d:"32:09", a:"2026-12-06"},
-  {t:"꿈을 녹화하는 시대가 눈앞까지 다가온 이유 | 오늘과학 S2 ep.17 (사이언스프렌즈)", i:"4299ad339e61817cb632caffede3091e", c:"뇌과학·심리", d:"41:41", a:"2026-12-06"},
-  {t:"AI 때문에 심각하다는 요즘 교실 풍경 | 생각하기를 멈춘 아이들 | 기계가 대신 써주는 글쓰기 (EBS 다큐프라임)", i:"42d9ad339e618146ba3fcb8aeed6145c", c:"뇌과학·심리", d:"13:53", a:"2026-12-06"},
-  {t:"스마트폰과 AI 발달 이후 충격적이라는 한국 학생들 근황｜손글씨가 뇌에 미치는 놀라운 영향 (EBS 다큐프라임)", i:"42d9ad339e6181489305c3804f881ca0", c:"뇌과학·심리", d:"30:07", a:"2026-12-06"},
-  {t:"우리 주변에 은밀히 숨어있는 '독성 인간' | 《독성 인간》 (유성호의 데맨톡)", i:"4309ad339e61814d8bf3e721f1c6f266", c:"뇌과학·심리", d:"31:23", a:"2026-12-10"},
+  {t:"AI가 마침내 나스카 지상화의 미스터리를 풀었다!?", i:"3849ad339e6181229ef8c4891c5631ee", c:"고고학·역사 미스터리", d:"10:49", a:"2026-06-20"},
+  {t:"사막에 거대한 그림을 새긴 진짜 이유, 2천 년 전 그들은 물에 미쳐 있었습니다", i:"3849ad339e6181ceb30ef03dbebc7aca", c:"고고학·역사 미스터리", d:"18:19", a:"2026-06-20"},
+  {t:"\"외계인이 만들었다고요?\" 4,500년 만에 풀린 피라미드의 진짜 비밀", i:"3849ad339e6181e980e8ccf2f091ec47", c:"고고학·역사 미스터리", d:"19:26", a:"2026-06-20"},
+
+  {t:"치매가 걱정된다면 꼭 하세요🧠 뇌인지과학 교수가 강조한 '이곳'을 키우는 가장 쉬운 방법 #유퀴즈", i:"3929ad339e6181198be8f95b0716471d", c:"뇌과학·심리", s:"심리·뇌 건강", d:"18:17", a:"2026-07-03"},
+  {t:"\"뇌가 확 살아난다\" 뇌과학자가 무조건 야외에서 독서하는 이유ㅣ(김대식 교수님 통합본)", i:"3929ad339e6181ca9a5eef8886d02fc4", c:"뇌과학·심리", s:"심리·뇌 건강", d:"58:35", a:"2026-07-03"},
+  {t:"Central Nervous System: Structure and Function 3D Animation", i:"3d39ad339e6181449a04e9673151b183", c:"뇌과학·심리", s:"뇌 구조·신기술", d:"27:44", a:"2026-09-07"},
+  {t:"Human Brain Explained: The Most Detailed 3D Anatomy You'll See", i:"3d39ad339e61815d8c78c75267ead3a2", c:"뇌과학·심리", s:"뇌 구조·신기술", d:"10:26", a:"2026-09-07"},
+  {t:"사고의 외주화? 인간의 뇌가 맞이할 미래 | 박태웅, 홍진기 | 정준희의 토요토론", i:"3d29ad339e61814e9aa0c3952da2b103", c:"뇌과학·심리", s:"AI와 뇌·사고력", d:"1:47:44", a:"2026-09-07"},
+  {t:"[김경일의 인간을 위한 공간] 가구 배치만 바꿔도 뇌와 행동이 달라진다", i:"40a9ad339e61812ba4f3c2f9dc5f2e5a", c:"뇌과학·심리", s:"심리·뇌 건강", d:"1:09:37", a:"2026-11-01"},
+  {t:"\"인간보다 다정해요\" 하루 12시간 AI와 대화하는 사람들｜다큐프라임 (EBS)", i:"4189ad339e6181609e81e068508dc12b", c:"뇌과학·심리", s:"AI와 뇌·사고력", d:"12:40", a:"2026-11-15"},
+  {t:"\"쓰지 않으면 잃는다\" AI에게 의존한 인간의 뇌가 맞이한 결말 (EBS 지식)", i:"4189ad339e61811dacfac2e350ecefca", c:"뇌과학·심리", s:"AI와 뇌·사고력", d:"44:16", a:"2026-11-15"},
+  {t:"\"생각만으로 다 된다?\" 뇌와 컴퓨터를 연결하는 기술이 현실로 다가온다?｜사용하려면 필요한 한 가지 조건은 (EBS 교양)", i:"4299ad339e6181809fb2db4c70389d5e", c:"뇌과학·심리", s:"뇌 구조·신기술", d:"32:09", a:"2026-12-06"},
+  {t:"꿈을 녹화하는 시대가 눈앞까지 다가온 이유 | 오늘과학 S2 ep.17 (사이언스프렌즈)", i:"4299ad339e61817cb632caffede3091e", c:"뇌과학·심리", s:"뇌 구조·신기술", d:"41:41", a:"2026-12-06"},
+  {t:"AI 때문에 심각하다는 요즘 교실 풍경 | 생각하기를 멈춘 아이들 | 기계가 대신 써주는 글쓰기 (EBS 다큐프라임)", i:"42d9ad339e618146ba3fcb8aeed6145c", c:"뇌과학·심리", s:"AI와 뇌·사고력", d:"13:53", a:"2026-12-06"},
+  {t:"스마트폰과 AI 발달 이후 충격적이라는 한국 학생들 근황｜손글씨가 뇌에 미치는 놀라운 영향 (EBS 다큐프라임)", i:"42d9ad339e6181489305c3804f881ca0", c:"뇌과학·심리", s:"AI와 뇌·사고력", d:"30:07", a:"2026-12-06"},
+  {t:"우리 주변에 은밀히 숨어있는 '독성 인간' | 《독성 인간》 (유성호의 데맨톡)", i:"4309ad339e61814d8bf3e721f1c6f266", c:"뇌과학·심리", s:"심리·뇌 건강", d:"31:23", a:"2026-12-10"},
 
   {t:"우리의 집중력은 어떻게 만들어질까? | 산만함을 이기는 뇌의 작동법", u:"https://www.youtube.com/watch?v=buBX-bir0Tg", c:"공부법", d:"5:10", a:"2026-11-01"},
   {t:"공부가 안 되는 건 당신 의지 탓이 아닙니다 (뇌과학적 팩트)", i:"3229ad339e618132ace1ca169caaebd3", c:"공부법", d:"8:25", a:"2026-06-20"},
@@ -343,51 +411,47 @@ const VIDEOS = [
   {t:"[2026 평창 바랑재 포럼] AI가 훔칠 수 없는 인간의 진짜 능력 / 서용석 KAIST 교수 / 세바시 2124회", i:"40a9ad339e61813fb360caf044f28577", c:"강의·교육", d:"21:22", a:"2026-11-01"},
   {t:"AI에게 사고를 빼앗기지 않는 법, 인간 고유의 질문력ㅣ박태웅 AI 전문가ㅣ인문학 콘서트 (목포MBC)", i:"4189ad339e6181ad8422e720419095e9", c:"강의·교육", d:"1:05:22", a:"2026-11-15"},
 
-  {t:"AI가 만든 지옥 돈 내고 취직하는 미국", i:"3149ad339e6181009b1dc142a26d542c", c:"일자리·미래 역량", d:"12:29", a:"2026-06-20"},
-  {t:"일론머스크가 말하는 AI 미래소득은 현실성이 있을까? 2026년 AGI 시대", i:"3fc9ad339e6181439101f892f1faecbe", c:"일자리·미래 역량", d:"13:10", a:"2026-10-18"},
-  {t:"AGI 시대에 살아남는 자들의 필살기 w/ 카이스트 김대식 교수", i:"3849ad339e61811fbee4c39db4e255db", c:"일자리·미래 역량", d:"15:03", a:"2026-06-20"},
-  {t:"2035년, 당신이 지금 당연하게 하는 것 10가지가 사라집니다!", i:"3fc9ad339e618156bf12ebf414831f13", c:"일자리·미래 역량", d:"20:18", a:"2026-10-18"},
-  {t:"\"기술은 중요하지 않다\" AI가 절대 따라잡을 수 없는 인간만의 능력ㅣ김대식 교수ㅣ김혜연 안무가", i:"3fc9ad339e6181caab73df189aacd343", c:"일자리·미래 역량", d:"20:44", a:"2026-10-18"},
-  {t:"당신 옆자리에 AI가 출근했다..로봇이 대신 일해 준다는데", i:"3849ad339e61812ba9e1fa438583b433", c:"일자리·미래 역량", d:"25:05", n:"다시보기 전체 길이", a:"2026-06-20"},
-  {t:"\"컴공 = 취업\" 공식은 깨졌다..당신의 일자리는 안녕한가요?", i:"3849ad339e618153a961c118ae42edba", c:"일자리·미래 역량", d:"25:30", n:"다시보기 전체 길이", a:"2026-06-20"},
-  {t:"\"빠르면 3년, 당신의 노동은 가치를 잃습니다\" AGI와 로봇이 가져올 노동의 종말", i:"3849ad339e61815087faf5f466a5dbac", c:"일자리·미래 역량", d:"34:00", a:"2026-06-20"},
-  {t:"취업난과 AI의 역습... '절대 대체되지 않는 인재'의 조건", i:"3849ad339e61814985f8c30e377088eb", c:"일자리·미래 역량", d:"41:27", a:"2026-06-20"},
-  {t:"\"3년 뒤 안전한 직업 없다\" AI시대 이런 사람들만 살아남습니다", i:"3179ad339e61813e9463d99dd0ec263d", c:"일자리·미래 역량", d:"49:38", a:"2026-06-20"},
-  {t:"\"노동도, 서울대 간판도 끝났습니다\" 로봇공학자가 밝힌 충격적 미래 (한재권 교수)", i:"4009ad339e61811cae0fe47370734701", c:"일자리·미래 역량", d:"27:25", a:"2026-10-25"},
-  {t:"\"학벌 필요없어요.\" AI시대에 주목받는 진짜 역량ㅣ지식인초대석 EP.59 (이상욱 교수)", i:"40a9ad339e61816d8a2fe5b9f6ee1a9f", c:"일자리·미래 역량", d:"23:46", a:"2026-11-01"},
-  {t:"AI 시대에도 대학교 가야 할까? 앞으로 '이런 사람만' 살아남는다 (김덕진 교수)", i:"40b9ad339e6181f58f1ec045d74a6268", c:"일자리·미래 역량", d:"34:56", a:"2026-11-08"},
-  {t:"내년부터 '이것' 시작한 3050만 살아남습니다 — 송길영 작가 1부 '언니가 대신 물어볼게' (김미경TV)", i:"41d9ad339e6181de99f9ee29b251c71c", c:"일자리·미래 역량", d:"18:58", a:"2026-11-20"},
-  {t:"\"상위 2%만 '이것을' 합니다\" 뇌과학자가 알려주는 AI 시대 필요한 리더의 자질 (정재승 카이스트 교수 / 교육대기자TV)", i:"41d9ad339e6181a9be3ed558d3d0123b", c:"일자리·미래 역량", d:"20:41", a:"2026-11-20"},
-  {t:"\"공부하지 마세요\" 타일러가 말하는 AI 시대 생존법 (원빅월드쇼)", i:"41d9ad339e6181a38952f291bbad7903", c:"일자리·미래 역량", d:"17:41", a:"2026-11-20"},
-  {t:"머스크는 왜 명문 사립학교에서 자신의 아이들을 빼냈을까? AI 시대 인재상 (특이점 노트)", i:"41d9ad339e6181369468c7f188720798", c:"일자리·미래 역량", d:"14:00", a:"2026-11-20"},
-  {t:"AI 시대, 수능 왜 봐요? 직업은? 우린 뭐 먹고 살아요? | 정재승 교수 (신혜원의 ㄷㄹㄷㄹ)", i:"41e9ad339e61810189e7fa713cfce23b", c:"일자리·미래 역량", d:"54:16", a:"2026-11-22"},
-  {t:"결국 돈은 이걸 가진 사람이 다 가져갑니다 — 샘 올트먼·유발 하라리 외 (백만수무강)", i:"41e9ad339e6181398a8bd14f62da4ed6", c:"일자리·미래 역량", d:"14:19", a:"2026-11-22"},
-  {t:"2027년, '이것' 놓치면 대체될 수 있습니다!! (송길영 작가 1부 / 지식전파사)", i:"41f9ad339e6181c7bc34dfbe22f315e7", c:"일자리·미래 역량", d:"29:29", a:"2026-11-22"},
-  {t:"10년 뒤에도 대체되지 않는 아이로 키우는 법! AI 시대에 맞춘 진정한 교육의 방법은? — [AI 이후 우리는] EP.5 'AI와 교육' (SK)", i:"4209ad339e618192941dd0ccbd440daa", c:"일자리·미래 역량", d:"44:46", a:"2026-12-06"},
-  {t:"AI시대, 살아남는 1%는 이것이 다르다?? (송길영 작가 2부 / 지식전파사)", i:"4259ad339e618190bb3dea95fee8ac42", c:"일자리·미래 역량", d:"27:00", a:"2026-12-06"},
-  {t:"\"갈수록 힘들다\"… 전문직종의 비명 / TBC뉴스 (26.11.30.)", i:"42b9ad339e61817eb412c227d0af2c72", c:"일자리·미래 역량", d:"2:52", a:"2026-12-06"},
-  {t:"AI가 다 해주는 시대, 위협받는 공부와 대학교의 의미ㅣ《공부의 종말》 (유성호의 데맨톡)", i:"42c9ad339e6181858822c21f6a809420", c:"일자리·미래 역량", d:"40:48", a:"2026-12-06"},
-  {t:"\"학벌의 종말\" AI 시대에 살아남을 사람들의 공통점 (김덕진 소장 통합본 / 지식한상)", i:"42f9ad339e618132ba7de715a5ec21fb", c:"일자리·미래 역량", d:"1:15:59", a:"2026-12-10"},
-  {t:"AI가 인간을 뛰어넘는 시대, 인간은 뭘 하고 살아야 할까? (송길영 작가 1부 / 범준에 물리다)", i:"42f9ad339e6181a49229dc80d3fc900f", c:"일자리·미래 역량", d:"41:17", a:"2026-12-10"},
-  {t:"AI시대 오자 경쟁률 100 대 1…철학과 '역주행' 인기, 왜? (JTBC 뉴스룸)", i:"4319ad339e6181ce986debfa71c80fa9", c:"일자리·미래 역량", d:"2:07", a:"2026-12-10"},
+  {t:"AI가 만든 지옥 돈 내고 취직하는 미국", i:"3149ad339e6181009b1dc142a26d542c", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"12:29", a:"2026-06-20"},
+  {t:"일론머스크가 말하는 AI 미래소득은 현실성이 있을까? 2026년 AGI 시대", i:"3fc9ad339e6181439101f892f1faecbe", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"13:10", a:"2026-10-18"},
+  {t:"AGI 시대에 살아남는 자들의 필살기 w/ 카이스트 김대식 교수", i:"3849ad339e61811fbee4c39db4e255db", c:"일자리·미래 역량", s:"살아남는 역량", d:"15:03", a:"2026-06-20"},
+  {t:"2035년, 당신이 지금 당연하게 하는 것 10가지가 사라집니다!", i:"3fc9ad339e618156bf12ebf414831f13", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"20:18", a:"2026-10-18"},
+  {t:"\"기술은 중요하지 않다\" AI가 절대 따라잡을 수 없는 인간만의 능력ㅣ김대식 교수ㅣ김혜연 안무가", i:"3fc9ad339e6181caab73df189aacd343", c:"일자리·미래 역량", s:"살아남는 역량", d:"20:44", a:"2026-10-18"},
+  {t:"당신 옆자리에 AI가 출근했다..로봇이 대신 일해 준다는데", i:"3849ad339e61812ba9e1fa438583b433", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"25:05", n:"다시보기 전체 길이", a:"2026-06-20"},
+  {t:"\"컴공 = 취업\" 공식은 깨졌다..당신의 일자리는 안녕한가요?", i:"3849ad339e618153a961c118ae42edba", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"25:30", n:"다시보기 전체 길이", a:"2026-06-20"},
+  {t:"\"빠르면 3년, 당신의 노동은 가치를 잃습니다\" AGI와 로봇이 가져올 노동의 종말", i:"3849ad339e61815087faf5f466a5dbac", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"34:00", a:"2026-06-20"},
+  {t:"취업난과 AI의 역습... '절대 대체되지 않는 인재'의 조건", i:"3849ad339e61814985f8c30e377088eb", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"41:27", a:"2026-06-20"},
+  {t:"\"3년 뒤 안전한 직업 없다\" AI시대 이런 사람들만 살아남습니다", i:"3179ad339e61813e9463d99dd0ec263d", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"49:38", a:"2026-06-20"},
+  {t:"\"노동도, 서울대 간판도 끝났습니다\" 로봇공학자가 밝힌 충격적 미래 (한재권 교수)", i:"4009ad339e61811cae0fe47370734701", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"27:25", a:"2026-10-25"},
+  {t:"\"학벌 필요없어요.\" AI시대에 주목받는 진짜 역량ㅣ지식인초대석 EP.59 (이상욱 교수)", i:"40a9ad339e61816d8a2fe5b9f6ee1a9f", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"23:46", a:"2026-11-01"},
+  {t:"AI 시대에도 대학교 가야 할까? 앞으로 '이런 사람만' 살아남는다 (김덕진 교수)", i:"40b9ad339e6181f58f1ec045d74a6268", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"34:56", a:"2026-11-08"},
+  {t:"내년부터 '이것' 시작한 3050만 살아남습니다 — 송길영 작가 1부 '언니가 대신 물어볼게' (김미경TV)", i:"41d9ad339e6181de99f9ee29b251c71c", c:"일자리·미래 역량", s:"살아남는 역량", d:"18:58", a:"2026-11-20"},
+  {t:"\"상위 2%만 '이것을' 합니다\" 뇌과학자가 알려주는 AI 시대 필요한 리더의 자질 (정재승 카이스트 교수 / 교육대기자TV)", i:"41d9ad339e6181a9be3ed558d3d0123b", c:"일자리·미래 역량", s:"살아남는 역량", d:"20:41", a:"2026-11-20"},
+  {t:"\"공부하지 마세요\" 타일러가 말하는 AI 시대 생존법 (원빅월드쇼)", i:"41d9ad339e6181a38952f291bbad7903", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"17:41", a:"2026-11-20"},
+  {t:"머스크는 왜 명문 사립학교에서 자신의 아이들을 빼냈을까? AI 시대 인재상 (특이점 노트)", i:"41d9ad339e6181369468c7f188720798", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"14:00", a:"2026-11-20"},
+  {t:"AI 시대, 수능 왜 봐요? 직업은? 우린 뭐 먹고 살아요? | 정재승 교수 (신혜원의 ㄷㄹㄷㄹ)", i:"41e9ad339e61810189e7fa713cfce23b", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"54:16", a:"2026-11-22"},
+  {t:"결국 돈은 이걸 가진 사람이 다 가져갑니다 — 샘 올트먼·유발 하라리 외 (백만수무강)", i:"41e9ad339e6181398a8bd14f62da4ed6", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"14:19", a:"2026-11-22"},
+  {t:"2027년, '이것' 놓치면 대체될 수 있습니다!! (송길영 작가 1부 / 지식전파사)", i:"41f9ad339e6181c7bc34dfbe22f315e7", c:"일자리·미래 역량", s:"살아남는 역량", d:"29:29", a:"2026-11-22"},
+  {t:"10년 뒤에도 대체되지 않는 아이로 키우는 법! AI 시대에 맞춘 진정한 교육의 방법은? — [AI 이후 우리는] EP.5 'AI와 교육' (SK)", i:"4209ad339e618192941dd0ccbd440daa", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"44:46", a:"2026-12-06"},
+  {t:"AI시대, 살아남는 1%는 이것이 다르다?? (송길영 작가 2부 / 지식전파사)", i:"4259ad339e618190bb3dea95fee8ac42", c:"일자리·미래 역량", s:"살아남는 역량", d:"27:00", a:"2026-12-06"},
+  {t:"\"갈수록 힘들다\"… 전문직종의 비명 / TBC뉴스 (26.11.30.)", i:"42b9ad339e61817eb412c227d0af2c72", c:"일자리·미래 역량", s:"일자리 변화·노동", d:"2:52", a:"2026-12-06"},
+  {t:"AI가 다 해주는 시대, 위협받는 공부와 대학교의 의미ㅣ《공부의 종말》 (유성호의 데맨톡)", i:"42c9ad339e6181858822c21f6a809420", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"40:48", a:"2026-12-06"},
+  {t:"\"학벌의 종말\" AI 시대에 살아남을 사람들의 공통점 (김덕진 소장 통합본 / 지식한상)", i:"42f9ad339e618132ba7de715a5ec21fb", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"1:15:59", a:"2026-12-10"},
+  {t:"AI가 인간을 뛰어넘는 시대, 인간은 뭘 하고 살아야 할까? (송길영 작가 1부 / 범준에 물리다)", i:"42f9ad339e6181a49229dc80d3fc900f", c:"일자리·미래 역량", s:"살아남는 역량", d:"41:17", a:"2026-12-10"},
+  {t:"AI시대 오자 경쟁률 100 대 1…철학과 '역주행' 인기, 왜? (JTBC 뉴스룸)", i:"4319ad339e6181ce986debfa71c80fa9", c:"일자리·미래 역량", s:"교육·진학·학벌", d:"2:07", a:"2026-12-10"},
 
-  {t:"AI 선두주자였는데 왜 아직도 돈을 못 벌어요?｜크랩", i:"3849ad339e618102919cd75e79d217e8", c:"산업·경제", d:"5:47", a:"2026-06-20"},
-  {t:"\"날아다니는 차, 진짜였다!\" 테슬라 로드스터 공개 이벤트 (한글자막)", i:"3fc9ad339e618180b49fc915fa48eaf6", c:"산업·경제", d:"21:17", a:"2026-10-18"},
-  {t:"\"미국이 설계하고, 대만이 만들고, 한국이 쌓는 냉혹한 반도체 생태계\"", i:"38a9ad339e618157bb04cd6576afec5e", c:"산업·경제", d:"33:47", a:"2026-07-03"},
-  {t:"[머니버스] '반도체 과잉 투자' 걱정은 기우?..스스로 프로그램 설치하는 AI '아스트라' / SBS", u:"https://www.youtube.com/watch?v=Egy-es0wCs4", c:"산업·경제", d:"13:17", a:"2026-11-01"},
-  {t:"\"서둘러라\"..전 세계 위험 빠뜨린 '두 가지 실수' (풀영상) / SBS 8뉴스", i:"4029ad339e61811eb7ccf84d7a849e0e", c:"산업·경제", d:"5:10", a:"2026-10-25"},
-  {t:"결국 우린 'AI 사회주의'로 가는 걸까? ③ — 실패했던 사회주의, AI 시대에선 가능하지 않을까 (어글리톡)", i:"4189ad339e6181aa858ef64dfdb4fa74", c:"산업·경제", d:"13:50", a:"2026-11-15"},
-  {t:"결국 우린 사회주의로 가는 걸까? — 「AI 사회주의」 3부작 전체 (어글리톡)", i:"4189ad339e6181e6be3cf698b92209cb", c:"산업·경제", d:"31:16", a:"2026-11-15"},
-  {t:"The Terrifying Reason Britain Wants You to STOCKPILE Food | Tony Abbott (The Winston Marshall Show)", i:"41d9ad339e61812fb92de000ff844c77", c:"산업·경제", d:"10:03", a:"2026-11-20"},
-  {t:"[지식뉴스] \"지금 성장 못 하면 가난해집니다\"…섣부른 인류 멸망론? AI 없는 한국에 닥칠 일 (교양이를 부탁해)", i:"4299ad339e6181308655fc4f950aee43", c:"산업·경제", d:"27:41", a:"2026-12-06"},
-  {t:"우주데이터센터 현실로! (발빠른AI)", i:"4299ad339e61819d941bd7ea79ec5568", c:"산업·경제", d:"3:47", a:"2026-12-06"},
-  {t:"57만명 몰리자 통신공룡 출격…피클 빈틈 공략한다 [AI 비서 전쟁①] (한국경제TV뉴스)", i:"42f9ad339e6181bf9e70c20cbb715f09", c:"산업·경제", d:"2:56", a:"2026-12-10"},
-  {t:"앱도 플랫폼도 잡아먹는다..AI 비서가 예고한 '전쟁' [뉴스.zip/MBC뉴스]", i:"4319ad339e6181aa864cceeb0d7cbf51", c:"산업·경제", d:"9:19", a:"2026-12-10"},
-  {t:"\"죽 배달해줘\" \"옷 좀 골라줘\" 너도나도 'AI 비서' 속도전 왜? (SBS 8뉴스)", i:"4319ad339e6181909dccf9b7aeabf465", c:"산업·경제", d:"2:30", a:"2026-12-10"},
-
-  {t:"나만 안 해 바이브 코딩... FOMO 극복을 위해 준비한 영상", i:"3849ad339e6181d7846ade275800973c", c:"자동화", d:"12:21", a:"2026-06-20"},
-  {t:"99%가 아직 모르는 ChatGPT 워크. 화면만 녹화하면 100% 자동화로 구현됩니다", i:"3a39ad339e6181d49d25c71f582642df", c:"자동화", d:"36:27", a:"2026-08-02"},
-  {t:"[2027 풀버전] 비개발자 필수 시청 AI 강의 \"클로드의 모든 것 : 기초부터 바이브코딩까지\" (진용성)", i:"4299ad339e618116af78faebb30ab22f", c:"자동화", d:"2:48:40", a:"2026-12-06"},
+  {t:"AI 선두주자였는데 왜 아직도 돈을 못 벌어요?｜크랩", i:"3849ad339e618102919cd75e79d217e8", c:"산업·경제", s:"기업·시장 이슈", d:"5:47", a:"2026-06-20"},
+  {t:"\"날아다니는 차, 진짜였다!\" 테슬라 로드스터 공개 이벤트 (한글자막)", i:"3fc9ad339e618180b49fc915fa48eaf6", c:"산업·경제", s:"기업·시장 이슈", d:"21:17", a:"2026-10-18"},
+  {t:"\"미국이 설계하고, 대만이 만들고, 한국이 쌓는 냉혹한 반도체 생태계\"", i:"38a9ad339e618157bb04cd6576afec5e", c:"산업·경제", s:"반도체·인프라", d:"33:47", a:"2026-07-03"},
+  {t:"[머니버스] '반도체 과잉 투자' 걱정은 기우?..스스로 프로그램 설치하는 AI '아스트라' / SBS", u:"https://www.youtube.com/watch?v=Egy-es0wCs4", c:"산업·경제", s:"반도체·인프라", d:"13:17", a:"2026-11-01"},
+  {t:"\"서둘러라\"..전 세계 위험 빠뜨린 '두 가지 실수' (풀영상) / SBS 8뉴스", i:"4029ad339e61811eb7ccf84d7a849e0e", c:"산업·경제", s:"기업·시장 이슈", d:"5:10", a:"2026-10-25"},
+  {t:"결국 우린 'AI 사회주의'로 가는 걸까? ③ — 실패했던 사회주의, AI 시대에선 가능하지 않을까 (어글리톡)", i:"4189ad339e6181aa858ef64dfdb4fa74", c:"산업·경제", s:"AI와 경제 체제", d:"13:50", a:"2026-11-15"},
+  {t:"결국 우린 사회주의로 가는 걸까? — 「AI 사회주의」 3부작 전체 (어글리톡)", i:"4189ad339e6181e6be3cf698b92209cb", c:"산업·경제", s:"AI와 경제 체제", d:"31:16", a:"2026-11-15"},
+  {t:"The Terrifying Reason Britain Wants You to STOCKPILE Food | Tony Abbott (The Winston Marshall Show)", i:"41d9ad339e61812fb92de000ff844c77", c:"산업·경제", s:"기업·시장 이슈", d:"10:03", a:"2026-11-20"},
+  {t:"[지식뉴스] \"지금 성장 못 하면 가난해집니다\"…섣부른 인류 멸망론? AI 없는 한국에 닥칠 일 (교양이를 부탁해)", i:"4299ad339e6181308655fc4f950aee43", c:"산업·경제", s:"AI와 경제 체제", d:"27:41", a:"2026-12-06"},
+  {t:"우주데이터센터 현실로! (발빠른AI)", i:"4299ad339e61819d941bd7ea79ec5568", c:"산업·경제", s:"반도체·인프라", d:"3:47", a:"2026-12-06"},
+  {t:"57만명 몰리자 통신공룡 출격…피클 빈틈 공략한다 [AI 비서 전쟁①] (한국경제TV뉴스)", i:"42f9ad339e6181bf9e70c20cbb715f09", c:"산업·경제", s:"AI 비서 경쟁", d:"2:56", a:"2026-12-10"},
+  {t:"앱도 플랫폼도 잡아먹는다..AI 비서가 예고한 '전쟁' [뉴스.zip/MBC뉴스]", i:"4319ad339e6181aa864cceeb0d7cbf51", c:"산업·경제", s:"AI 비서 경쟁", d:"9:19", a:"2026-12-10"},
+  {t:"\"죽 배달해줘\" \"옷 좀 골라줘\" 너도나도 'AI 비서' 속도전 왜? (SBS 8뉴스)", i:"4319ad339e6181909dccf9b7aeabf465", c:"산업·경제", s:"AI 비서 경쟁", d:"2:30", a:"2026-12-10"},
 
   {t:"영상 (삭제/비공개 추정)", i:"4009ad339e61815395e6f04a061d5f29", c:"제목 미확인", d:"", a:"2026-11-01"},
   {t:"영상 (퍼가기 제한 추정)", i:"3fc9ad339e618100968bfe713dfd2302", c:"제목 미확인", d:"", a:"2026-11-01"}
@@ -395,10 +459,25 @@ const VIDEOS = [
 /* ===== 영상 데이터 (자동 갱신 영역 끝) ===== */
 
 const NEW_DAYS = 14;
-const colorOf = k => (CATS.find(c => c.k === k) || {color:"#8A8175"}).color;
+const PREVIEW = 6;      // 여러 분야를 한꺼번에 볼 때 분야마다 먼저 보여 주는 카드 수
+const catOf = k => CATS.find(c => c.k === k) || {k:k, g:"기타", color:"#8A8175", subs:[]};
+const LENS = [
+  {k:"all", label:"길이 전체", f:() => true},
+  {k:"s",   label:"10분 이하", f:v => v.d ? toSec(v.d) <= 600 : (v.n || "").includes("쇼츠")},
+  {k:"m",   label:"10~30분",   f:v => v.d && toSec(v.d) > 600 && toSec(v.d) <= 1800},
+  {k:"l",   label:"30분 이상", f:v => v.d && toSec(v.d) > 1800}
+];
+const SORTS = [
+  {k:"new",   label:"최신순"},
+  {k:"short", label:"짧은 순"},
+  {k:"long",  label:"긴 순"}
+];
+
+// 화면 상태: g=대분류, c=분야, s=세부 분야 ("" = 전체)
+const st = {g:"", c:"", s:"", len:"all", sort:"new", open:{}};
 
 function toSec(d){
-  if(!d) return 1e9;
+  if(!d) return 0;
   const p = d.split(":").map(Number);
   return p.length === 3 ? p[0]*3600 + p[1]*60 + p[2] : p[0]*60 + p[1];
 }
@@ -407,6 +486,11 @@ function newestFirst(a,b){
   const d = (b.a || "").localeCompare(a.a || "");
   if(d) return d;
   return (b.i || "").localeCompare(a.i || "");
+}
+function sorter(){
+  if(st.sort === "short") return (a,b) => (a.d ? toSec(a.d) : 1e9) - (b.d ? toSec(b.d) : 1e9) || newestFirst(a,b);
+  if(st.sort === "long")  return (a,b) => toSec(b.d) - toSec(a.d) || newestFirst(a,b);
+  return newestFirst;
 }
 function isNew(v){
   const base = new Date(SYNCED_AT.slice(0,10) + "T00:00:00");
@@ -417,70 +501,177 @@ function esc(s){
   return String(s).replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 }
 function card(v){
-  const c = colorOf(v.c);
+  const c = catOf(v.c).color;
   const href = v.i ? 'https://app.notion.com/p/' + v.i : v.u;
   const dur = v.d ? '▶ ' + v.d : (v.n && v.n.includes('쇼츠') ? '쇼츠' : '');
+  // 분야 하나만 보고 있을 때는 세부 분야를, 여러 분야를 볼 때는 "분야 › 세부"를 꼬리표로 단다
+  const label = st.c ? (v.s || v.c) : (v.s ? v.c + ' › ' + v.s : v.c);
   return '<a class="card" href="' + esc(href) + '" target="_blank" rel="noopener">' +
     '<div class="t">' + esc(v.t) + (isNew(v) ? '<span class="new">NEW</span>' : '') + '</div>' +
     '<div class="meta">' +
       '<span class="tag" style="color:' + c + ';background:' + c + '14">' +
-        '<span class="dot" style="background:' + c + '"></span>' + esc(v.c) + (v.u ? ' · 유튜브' : '') + '</span>' +
+        '<span class="dot" style="background:' + c + '"></span><span class="x">' + esc(label) + (v.u ? ' · 유튜브' : '') + '</span></span>' +
       (dur ? '<span class="dur">' + esc(dur) + '</span>' : '') +
     '</div></a>';
 }
-function section(title, color, items, note){
-  return '<section>' +
-    '<div class="sechead"><span class="dot" style="background:' + color + '"></span>' +
-    '<h2>' + esc(title) + '</h2><span class="n">' + items.length + '편</span></div>' +
-    (note ? '<div class="note">' + esc(note) + '</div>' : '') +
-    '<div class="rule"></div>' +
-    '<div class="grid">' + items.map(card).join("") + '</div></section>';
+function grid(items){ return '<div class="grid">' + items.map(card).join("") + '</div>'; }
+
+// 조건(검색·길이)에 맞는 영상
+function pool(){
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const lf = LENS.find(l => l.k === st.len).f;
+  return VIDEOS.filter(v => lf(v) && (!q || (v.t + " " + v.c + " " + (v.s || "")).toLowerCase().includes(q)));
 }
 
-let active = "전체";
+// 분야 하나를 통째로: 세부 분야별 소제목으로 나눠 보여 준다
+function catFull(c, items){
+  let h = '<section><div class="sechead"><span class="dot" style="background:' + c.color + '"></span>' +
+    '<h3>' + esc(st.s || c.k) + '</h3><span class="n">' + items.length + '편</span></div><div class="rule"></div>';
+  if(st.s || !c.subs.length){
+    h += grid(items);
+  }else{
+    c.subs.forEach(s => {
+      const part = items.filter(v => v.s === s);
+      if(!part.length) return;
+      h += '<div class="subhead"><span class="bar" style="background:' + c.color + '"></span>' + esc(s) +
+           '<span class="n">' + part.length + '편</span></div>' + grid(part);
+    });
+    const rest = items.filter(v => !c.subs.includes(v.s));
+    if(rest.length) h += '<div class="subhead"><span class="bar" style="background:' + c.color + '"></span>기타<span class="n">' + rest.length + '편</span></div>' + grid(rest);
+  }
+  return h + '</section>';
+}
+// 여러 분야를 함께 볼 때: 세부 분야 바로가기 + 앞의 몇 편만
+function catPreview(c, items, searching){
+  const open = searching || st.open[c.k] || items.length <= PREVIEW;
+  let h = '<section><div class="sechead"><span class="dot" style="background:' + c.color + '"></span>' +
+    '<h3>' + esc(c.k) + '</h3><span class="n">' + items.length + '편</span>' +
+    '<button class="go" data-go-c="' + esc(c.k) + '">이 분야만 보기 ›</button></div><div class="rule"></div>';
+  const subs = c.subs.map(s => [s, items.filter(v => v.s === s).length]).filter(x => x[1]);
+  if(subs.length > 1){
+    h += '<div class="subline">' + subs.map(x =>
+      '<button style="color:' + c.color + ';background:' + c.color + '14" data-go-c="' + esc(c.k) + '" data-go-s="' + esc(x[0]) + '">' +
+      esc(x[0]) + ' ' + x[1] + '</button>').join("") + '</div>';
+  }
+  h += grid(open ? items : items.slice(0, PREVIEW));
+  if(!open) h += '<button class="more" data-open="' + esc(c.k) + '">나머지 ' + (items.length - PREVIEW) + '편 펼치기</button>';
+  return h + '</section>';
+}
 
 function render(){
-  const q = document.getElementById("q").value.trim().toLowerCase();
-  const pool = VIDEOS.filter(v =>
-    (active === "전체" || v.c === active) &&
-    (!q || v.t.toLowerCase().includes(q))
-  );
-  const out = [];
+  const q = document.getElementById("q").value.trim();
+  const p = pool(), sortFn = sorter(), out = [];
 
-  if(active === "전체" && !q){
-    const fresh = VIDEOS.filter(isNew).sort(newestFirst);
-    if(fresh.length) out.push(section("최근 추가", "#B08D57", fresh, "최근 " + NEW_DAYS + "일 안에 목록에 들어온 영상입니다."));
+  if(st.c){
+    const c = catOf(st.c);
+    const items = p.filter(v => v.c === st.c && (!st.s || v.s === st.s)).sort(sortFn);
+    if(items.length) out.push(catFull(c, items));
+  }else{
+    if(!st.g && !q && st.len === "all"){
+      const fresh = VIDEOS.filter(isNew).sort(newestFirst);
+      if(fresh.length) out.push('<section><div class="sechead"><span class="dot" style="background:#B08D57"></span>' +
+        '<h3>최근 추가</h3><span class="n">' + fresh.length + '편</span></div>' +
+        '<div class="rule"></div><div class="note">최근 ' + NEW_DAYS + '일 안에 목록에 들어온 영상입니다.</div>' + grid(st.open["__new"] ? fresh : fresh.slice(0, PREVIEW)) +
+        (st.open["__new"] || fresh.length <= PREVIEW ? '' : '<button class="more" data-open="__new">나머지 ' + (fresh.length - PREVIEW) + '편 펼치기</button>') + '</section>');
+    }
+    GROUPS.filter(g => !st.g || g === st.g).forEach(g => {
+      const secs = [];
+      let n = 0;
+      CATS.filter(c => c.g === g).forEach(c => {
+        const items = p.filter(v => v.c === c.k).sort(sortFn);
+        if(items.length){ n += items.length; secs.push(catPreview(c, items, !!q)); }
+      });
+      if(!secs.length) return;
+      if(!st.g) out.push('<div class="group"><h2>' + esc(g) + '</h2><span class="n">' + n + '편</span></div>');
+      out.push(secs.join(""));
+    });
   }
-  CATS.forEach(c => {
-    const items = pool.filter(v => v.c === c.k).sort(newestFirst);
-    if(items.length) out.push(section(c.label, c.color, items));
-  });
-
   document.getElementById("out").innerHTML =
     out.length ? out.join("") : '<div class="empty">조건에 맞는 영상이 없습니다.</div>';
+
+  // 현재 위치 표시
+  const shown = st.c ? p.filter(v => v.c === st.c && (!st.s || v.s === st.s)).length
+                     : p.filter(v => !st.g || catOf(v.c).g === st.g).length;
+  const path = [st.g, st.c && st.c !== st.g ? st.c : "", st.s].filter(Boolean);
+  document.getElementById("crumb").innerHTML =
+    '<b>' + esc(path.length ? path.join(" › ") : "전체") + '</b> ' + shown + '편' +
+    (path.length || q || st.len !== "all" ? '<button data-reset="1">처음으로</button>' : '');
 }
 
-function chips(){
-  const box = document.getElementById("chips");
-  const all = [{k:"전체", label:"전체", color:"#1B2A41"}].concat(CATS);
-  box.innerHTML = all.map(c => {
-    const n = c.k === "전체" ? VIDEOS.length : VIDEOS.filter(v => v.c === c.k).length;
-    return '<button class="chip' + (c.k === active ? " on" : "") + '" data-k="' + esc(c.k) + '">' +
-      '<span class="dot" style="background:' + c.color + '"></span>' + esc(c.label) +
-      '<span class="n">' + n + '</span></button>';
-  }).join("");
-  box.querySelectorAll(".chip").forEach(b => b.onclick = () => {
-    active = b.dataset.k;
-    chips();
-    render();
-  });
+function bars(){
+  const count = f => VIDEOS.filter(f).length;
+  // 1단계
+  document.getElementById("tabs").innerHTML =
+    [{k:"", label:"전체", n:VIDEOS.length}].concat(GROUPS.map(g => ({k:g, label:g, n:count(v => catOf(v.c).g === g)})))
+    .filter(t => t.n).map(t =>
+      '<button class="tab' + (t.k === st.g ? ' on' : '') + '" data-g="' + esc(t.k) + '">' + esc(t.label) +
+      '<span class="n">' + t.n + '</span></button>').join("");
+  // 2단계
+  const cats = st.g ? CATS.filter(c => c.g === st.g && count(v => v.c === c.k)) : [];
+  document.getElementById("chips").innerHTML = cats.length > 1 ? cats.map(c =>
+      '<button class="chip' + (c.k === st.c ? ' on' : '') + '" data-c="' + esc(c.k) + '"' +
+      (c.k === st.c ? ' style="background:' + c.color + ';border-color:' + c.color + '"' : '') + '>' +
+      '<span class="dot" style="background:' + c.color + '"></span>' + esc(c.k) +
+      '<span class="n">' + count(v => v.c === c.k) + '</span></button>').join("") : "";
+  // 3단계
+  const c = st.c ? catOf(st.c) : null;
+  const subs = c ? c.subs.filter(s => count(v => v.c === c.k && v.s === s)) : [];
+  document.getElementById("subs").innerHTML = subs.length > 1 ? subs.map(s =>
+      '<button class="chip sub' + (s === st.s ? ' on' : '') + '" data-s="' + esc(s) + '" style="border-color:' + c.color +
+      (s === st.s ? ';background:' + c.color : ';color:' + c.color) + '">' + esc(s) +
+      '<span class="n"' + (s === st.s ? '' : ' style="color:' + c.color + '"') + '>' + count(v => v.c === c.k && v.s === s) + '</span></button>').join("") : "";
+  document.getElementById("len").innerHTML = LENS.map(l =>
+      '<button class="' + (l.k === st.len ? 'on' : '') + '" data-len="' + l.k + '">' + l.label + '</button>').join("");
+  document.getElementById("sort").innerHTML = SORTS.map(s =>
+      '<button class="' + (s.k === st.sort ? 'on' : '') + '" data-sort="' + s.k + '">' + s.label + '</button>').join("");
 }
 
+function setGroup(g){
+  st.g = g; st.c = ""; st.s = "";
+  const cats = CATS.filter(c => c.g === g && VIDEOS.some(v => v.c === c.k));
+  if(g && cats.length === 1) st.c = cats[0].k;      // 분야가 하나뿐인 대분류는 바로 그 분야로
+}
+function update(scroll){
+  bars(); render(); saveHash();
+  if(scroll) window.scrollTo({top:0});
+}
+
+// 주소(#)에 현재 위치를 남겨 뒤로 가기·즐겨찾기·공유가 되게 한다
+function saveHash(){
+  const h = [st.g, st.c, st.s].map(encodeURIComponent).join("/").replace(/\/+$/, "");
+  const target = h ? "#" + h : location.pathname + location.search;
+  if((location.hash || "") !== (h ? "#" + h : "")) history.pushState(null, "", target);
+}
+function loadHash(){
+  const p = decodeURIComponent(location.hash.slice(1)).split("/");
+  st.g = GROUPS.includes(p[0]) ? p[0] : "";
+  st.c = CATS.some(c => c.k === p[1] && c.g === st.g) ? p[1] : "";
+  st.s = st.c && catOf(st.c).subs.includes(p[2]) ? p[2] : "";
+  if(st.g && !st.c) setGroup(st.g);
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if(!b) return;
+  const d = b.dataset;
+  if("g" in d){ setGroup(d.g); update(true); }
+  else if("c" in d){ st.c = st.c === d.c ? "" : d.c; st.s = ""; update(true); }
+  else if("s" in d){ st.s = st.s === d.s ? "" : d.s; update(true); }
+  else if(d.goC){ st.g = catOf(d.goC).g; st.c = d.goC; st.s = d.goS || ""; update(true); }
+  else if(d.open){ st.open[d.open] = true; render(); }
+  else if(d.len){ st.len = d.len; update(false); }
+  else if(d.sort){ st.sort = d.sort; update(false); }
+  else if(d.reset){ document.getElementById("q").value = ""; st.len = "all"; setGroup(""); update(true); }
+});
 document.getElementById("q").addEventListener("input", render);
+window.addEventListener("popstate", () => { loadHash(); bars(); render(); });
+window.addEventListener("scroll", () => {
+  document.getElementById("filters").classList.toggle("stuck", window.scrollY > 120);
+}, {passive:true});
+
 document.getElementById("synced").textContent = SYNCED_AT;
 document.getElementById("total").textContent = VIDEOS.length;
-chips();
-render();
+loadHash(); bars(); render();
 </script>
 </body>
 </html>

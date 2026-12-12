@@ -10,6 +10,9 @@
   python build_youtube.py render            # JSON → youtube.html 의 자동 갱신 영역만 교체
   python build_youtube.py check             # JSON과 youtube.html 스크립트 문법 점검
 
+분야 안의 "세부 분야"(s)는 노션이 아니라 이 스크립트가 제목 키워드로 붙인다(CATS 의 subs).
+자동 분류가 틀린 영상은 youtube_videos.json 의 s 값을 직접 고치면 다음 갱신에도 유지된다.
+
 merge 입력(notion.md)은 Notion MCP fetch 결과 <content> 중 '## ' 분야 제목부터
 마지막 분야의 목록까지를 그대로 저장한 파일이다. 아래 두 형식을 모두 읽는다.
   - [제목](https://app.notion.com/p/<id>) (13:44)
@@ -25,28 +28,91 @@ HTML_PATH = os.path.join(HERE, "youtube.html")
 START = "/* ===== 영상 데이터 (자동 갱신 영역 시작) ===== */"
 END = "/* ===== 영상 데이터 (자동 갱신 영역 끝) ===== */"
 
-# 분야 순서·색은 여기서만 관리한다. 노션 제목의 이모지는 무시하고 이름으로 매칭한다.
+# 대분류(g)·분야 순서·색·세부 분야(subs)는 여기서만 관리한다. 노션 제목의 이모지는 무시하고 이름으로 매칭한다.
+# subs = [(세부 분야 이름, [제목 키워드...]), ...] — 위에서부터 처음 맞는 것으로 정하고,
+# 키워드가 빈 마지막 항목이 "나머지"를 받는다. 자동 분류가 틀리면 youtube_videos.json 의 s 값을 직접 고치면 유지된다.
+GROUPS = ["AI", "영화", "로봇", "과학", "배움·성장", "사회·경제", "기타"]
 CATS = [
-    {"k": "AI 미래·전망",      "color": "#C25E4A"},
-    {"k": "AI 활용·도구",      "color": "#D07A4E"},
-    {"k": "AI 윤리·안전·정책", "color": "#A64B3C"},
-    {"k": "영화",              "color": "#9A5B8F"},
-    {"k": "휴머노이드 로봇",   "color": "#B08D57"},
-    {"k": "산업·서비스 로봇",  "color": "#8F7A4A"},
-    {"k": "인체·생명과학",     "color": "#3E7C59"},
-    {"k": "우주·천문",         "color": "#3B5B8C"},
-    {"k": "물리·화학·공학",    "color": "#2F8C7A"},
-    {"k": "고고학·역사 미스터리", "color": "#8C6A3E"},
-    {"k": "지구·환경",         "color": "#4E8A3F"},
-    {"k": "뇌과학·심리",       "color": "#C79A2E"},
-    {"k": "공부법",            "color": "#5B8C5A"},
-    {"k": "말하기·자기계발",   "color": "#B8793A"},
-    {"k": "강의·교육",         "color": "#3F6FA8"},
-    {"k": "일자리·미래 역량",  "color": "#B34A3F"},
-    {"k": "산업·경제",         "color": "#7A5C9E"},
-    {"k": "자동화",            "color": "#6E6A63"},
-    {"k": "제목 미확인",       "color": "#8A8175"},
+    {"k": "AI 미래·전망", "g": "AI", "color": "#C25E4A", "subs": [
+        ("AI 콘텐츠·창작", ["드라마", "할리우드", "다큐"]),
+        ("AGI·초지능", ["AGI", "초지능", "아이큐", "뛰어넘", "지배", "우월"]),
+        ("미래 예측 시나리오", ["예측", "년 후", "2027", "2029", "2030", "2031", "5년", "10년 뒤"]),
+        ("사회 변화·담론", [])]},
+    {"k": "AI 활용·도구", "g": "AI", "color": "#D07A4E", "subs": [
+        ("AI 안경", ["안경"]),
+        ("AI 원리·기술", ["논문", "어텐션", "작동 원리", "용어", "딥러닝", "컴퓨터비전", "2017년"]),
+        ("클로드·챗GPT·제미나이", ["클로드", "챗GPT", "ChatGPT", "제미나이", "GPT"]),
+        ("AI 비서·신제품", ["비서", "뮤즈", "초특급", "미친 AI"]),
+        ("활용법·사용 습관", [])]},
+    {"k": "AI 윤리·안전·정책", "g": "AI", "color": "#A64B3C", "subs": [
+        ("수능 AI 부정행위", ["수능", "커닝", "부정행위", "시험왕", "리트", "재수생"]),
+        ("AI 비서 부작용", ["비서", "독촉 전화"]),
+        ("정책·국제 정세", ["미국", "정부", "국적", "금융권", "윤리 원칙", "해킹"]),
+        ("데이터·이용자 피해", ["공짜", "재료", "숨졌다"]),
+        ("통제·멸종 위험", [])]},
+    {"k": "자동화", "g": "AI", "color": "#6E6A63"},
+    {"k": "영화", "g": "영화", "color": "#9A5B8F", "subs": [
+        ("AI 단편영화", ["단편", "Short Film", "ORDIN", "AI Took Over", "라파엘"]),
+        ("중세기사 시리즈", ["중세에 티타늄", "중세기사"]),
+        ("AI 드라마·시리즈", ["티타늄", "장군님", "이지스", "월드싱크", "마수", "은하철도", "천하극장",
+                         "타임슬립", "Mother", "Elara"]),
+        ("영화 리뷰·추천", ["결말포함", "영화리뷰", "영화추천", "넷플릭스", "매트릭스", "신작", "최신작",
+                       "무비트립", "무드킹", "실사화", "광속"]),
+        ("기타 영상", [])]},
+    {"k": "휴머노이드 로봇", "g": "로봇", "color": "#B08D57", "subs": [
+        ("아틀라스·보스턴 다이나믹스", ["아틀라스", "atlas", "Boston"]),
+        ("휴머노이드 일반", [])]},
+    {"k": "산업·서비스 로봇", "g": "로봇", "color": "#8F7A4A"},
+    {"k": "인체·생명과학", "g": "과학", "color": "#3E7C59", "subs": [
+        ("인체 구조·기능", ["Kidney", "Heart", "Gallbladder", "동맥", "Respiratory", "Anatomy"]),
+        ("유전·생명·의학", [])]},
+    {"k": "우주·천문", "g": "과학", "color": "#3B5B8C", "subs": [
+        ("망원경·심우주", ["망원경", "화소", "제임스웹"]),
+        ("태양계 탐사", ["화성", "명왕성", "Triton", "태양의", "골든레코드", "누리호"]),
+        ("우주 교양", [])]},
+    {"k": "물리·화학·공학", "g": "과학", "color": "#2F8C7A", "subs": [
+        ("화학", ["화학"]),
+        ("물리·양자", ["양자", "엔트로피"]),
+        ("공학·기술", [])]},
+    {"k": "지구·환경", "g": "과학", "color": "#4E8A3F"},
+    {"k": "고고학·역사 미스터리", "g": "과학", "color": "#8C6A3E"},
+    {"k": "뇌과학·심리", "g": "배움·성장", "color": "#C79A2E", "subs": [
+        ("뇌 구조·신기술", ["Nervous", "Brain", "뇌와 컴퓨터", "꿈"]),
+        ("AI와 뇌·사고력", ["AI", "스마트폰", "외주화"]),
+        ("심리·뇌 건강", [])]},
+    {"k": "공부법", "g": "배움·성장", "color": "#5B8C5A"},
+    {"k": "말하기·자기계발", "g": "배움·성장", "color": "#B8793A"},
+    {"k": "강의·교육", "g": "배움·성장", "color": "#3F6FA8"},
+    {"k": "일자리·미래 역량", "g": "사회·경제", "color": "#B34A3F", "subs": [
+        ("교육·진학·학벌", ["대학", "학벌", "수능", "서울대", "공부", "아이로 키우", "사립학교", "철학과"]),
+        ("일자리 변화·노동", ["일자리", "취직", "취업", "노동", "직업", "출근", "전문직", "소득", "사라집니다", "돈은"]),
+        ("살아남는 역량", [])]},
+    {"k": "산업·경제", "g": "사회·경제", "color": "#7A5C9E", "subs": [
+        ("AI 비서 경쟁", ["비서"]),
+        ("반도체·인프라", ["반도체", "데이터센터"]),
+        ("AI와 경제 체제", ["사회주의", "성장", "기본소득"]),
+        ("기업·시장 이슈", [])]},
+    {"k": "제목 미확인", "g": "기타", "color": "#8A8175"},
 ]
+
+
+def sub_of(v):
+    """제목 키워드로 세부 분야를 정한다. 세부 분야가 없는 분야는 ""."""
+    cat = next((c for c in CATS if c["k"] == v["c"]), None)
+    if not cat or not cat.get("subs"):
+        return ""
+    t = v["t"].lower()
+    for name, kws in cat["subs"]:
+        if not kws or any(k.lower() in t for k in kws):
+            return name
+    return ""
+
+
+def valid_sub(v):
+    cat = next((c for c in CATS if c["k"] == v["c"]), None)
+    names = [n for n, _ in (cat or {}).get("subs", [])]
+    return v.get("s") if v.get("s") in names else sub_of(v)
+
 CAT_KEYS = [c["k"] for c in CATS]
 
 KST = ZoneInfo("Asia/Seoul")
@@ -148,9 +214,14 @@ def cmd_merge(md_path):
                     nv[f] = v[f]
                 elif f in nv and f != "a":
                     del nv[f]
+            nv["s"] = valid_sub(nv)
+            if not nv["s"]:
+                del nv["s"]
             merged.append(nv)
         else:
             v["a"] = today
+            if sub_of(v):
+                v["s"] = sub_of(v)
             merged.append(v)
             added.append(v["t"])
     removed = [old[k]["t"] for k in old if k not in seen]
@@ -176,15 +247,17 @@ def cmd_render():
     cats = list(CATS)
     for v in videos:  # 노션에 새 분야가 있으면 뒤에 추가
         if v["c"] not in [c["k"] for c in cats]:
-            cats.append({"k": v["c"], "color": "#8A8175"})
+            cats.append({"k": v["c"], "g": "기타", "color": "#8A8175"})
 
     lines = [START,
              f'const SYNCED_AT = {js_str(data["synced_at"])};',
+             f"const GROUPS = {json.dumps(GROUPS, ensure_ascii=False)};",
              "const CATS = ["]
-    lines += [f'  {{k:{js_str(c["k"])}, label:{js_str(c["k"])}, color:{js_str(c["color"])}}},' for c in cats]
+    lines += [f'  {{k:{js_str(c["k"])}, g:{js_str(c.get("g", "기타"))}, color:{js_str(c["color"])}, '
+              f'subs:{json.dumps([n for n, _ in c.get("subs", [])], ensure_ascii=False)}}},' for c in cats]
     lines[-1] = lines[-1].rstrip(",")
     lines.append("];")
-    lines.append("// t=제목, i=노션 페이지 id(또는 u=외부 링크), c=분야, d=길이(모르면 \"\"), n=비고, a=목록에 들어온 날짜")
+    lines.append("// t=제목, i=노션 페이지 id(또는 u=외부 링크), c=분야, s=세부 분야, d=길이(모르면 \"\"), n=비고, a=목록에 들어온 날짜")
     lines.append("const VIDEOS = [")
     body = []
     for c in cats:
@@ -194,7 +267,10 @@ def cmd_render():
         for v in items:
             fields = [f"t:{js_str(v['t'])}"]
             fields.append(f"i:{js_str(v['i'])}" if v.get("i") else f"u:{js_str(v['u'])}")
-            fields += [f"c:{js_str(v['c'])}", f"d:{js_str(v.get('d', ''))}"]
+            fields += [f"c:{js_str(v['c'])}"]
+            if valid_sub(v):
+                fields.append(f"s:{js_str(valid_sub(v))}")
+            fields.append(f"d:{js_str(v.get('d', ''))}")
             if v.get("n"):
                 fields.append(f"n:{js_str(v['n'])}")
             fields.append(f"a:{js_str(v.get('a', ''))}")
