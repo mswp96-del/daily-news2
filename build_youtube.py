@@ -22,6 +22,9 @@ y 가 없는 영상은 예전처럼 노션 페이지로 연결된다.
 노션 목록에 아직 없는데 페이지에는 남겨 둘 영상은 youtube_videos.json 에 "keep": true 를 적는다.
 merge 가 지우지 않고 두며, 나중에 노션 목록에 들어오면 표시를 떼고 보통 영상처럼 다룬다.
 
+사용자가 페이지에서 빼 달라고 한 영상은 youtube_videos.json 의 "skip" 목록에 노션 페이지 id(i)와
+유튜브 id(y)를 적는다. 노션 목록에 있어도 merge 가 넣지 않는다. 다시 넣으려면 그 줄을 지운다.
+
 merge 입력(notion.md)은 Notion MCP fetch 결과 <content> 중 '## ' 분야 제목부터
 마지막 분야의 목록까지를 그대로 저장한 파일이다. 아래 형식을 모두 읽는다.
   - [제목](https://app.notion.com/p/<id>) (13:44)
@@ -208,12 +211,21 @@ def key_of(v):
     return v.get("i") or v.get("u")
 
 
+def is_skipped(v, skip):
+    """사용자가 빼 달라고 한 영상인지 — 노션 페이지 id 나 유튜브 id 가 skip 에 있으면 True"""
+    yt = YT_RE.search(v.get("u", ""))
+    return bool({v.get("i"), v.get("y"), yt and yt.group(1)} & skip)
+
+
 def cmd_merge(md_path):
     text = open(md_path, encoding="utf-8").read()
     fresh = parse_notion_md(text)
     if len(fresh) < 10:
         sys.exit(f"[merge] 노션 목록이 {len(fresh)}편뿐입니다. 입력 파일이 잘못된 것 같아 중단합니다.")
     data = load_json()
+    skip = {x for e in data.get("skip", []) for x in (e.get("i"), e.get("y")) if x}
+    skipped = [v for v in fresh if is_skipped(v, skip)]
+    fresh = [v for v in fresh if not is_skipped(v, skip)]
     old = {key_of(v): v for v in data["videos"]}
     today = now_kst().strftime("%Y-%m-%d")
     seen, merged, added, changed = set(), [], [], []
@@ -256,6 +268,8 @@ def cmd_merge(md_path):
     print(f"[merge] 총 {len(merged)}편 · 신규 {len(added)} · 제거 {len(removed)} · 수정 {len(changed)}")
     if kept:
         print(f"[merge] 노션 목록에 없지만 남겨 둔 영상 {len(kept)}편")
+    if skipped:
+        print(f"[merge] 사용자가 빼기로 해서 넣지 않은 영상 {len(skipped)}편")
     for t in added:
         print("  + " + t)
     for t in removed:
