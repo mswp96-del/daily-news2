@@ -22,6 +22,7 @@
     font-family:"Noto Serif KR",serif; font-size:26px; margin:0 0 6px;
     color:var(--navy); letter-spacing:-.4px;
   }
+  header .updated{color:var(--navy);font-size:14.5px;font-weight:600;margin:0 0 6px}
   header .sub{color:var(--muted);font-size:13.5px;margin:0 0 18px}
   header .sub a{color:var(--brass);text-decoration:none;border-bottom:1px solid #E3D4BC}
 
@@ -129,6 +130,7 @@
 <div class="wrap">
   <header>
     <h1>유튜브 영상 분야별 모음</h1>
+    <p class="updated">업데이트 <span id="updated"></span></p>
     <p class="sub">
       노션 <a href="https://app.notion.com/p/3849ad339e6181cc8253e0853868e5be" target="_blank" rel="noopener">‘유튜브 영상 분야별 모음’</a> 페이지에 저장된 영상을 분야별로 정리했습니다.
       카드를 누르면 유튜브 영상이 바로 열립니다. · 매주 월요일 아침 자동 갱신
@@ -740,6 +742,9 @@ window.addEventListener("scroll", () => {
 }, {passive:true});
 
 document.getElementById("synced").textContent = SYNCED_AT;
+// 제목 아래 업데이트 날짜 — 목록을 갱신할 때마다 SYNCED_AT 을 따라 바뀐다
+document.getElementById("updated").textContent =
+  SYNCED_AT.slice(0,10).split("-").map(Number).map((n,i) => n + "년월일"[i]).join(" ");
 document.getElementById("total").textContent = VIDEOS.length;
 loadHash(); bars(); render();
 </script>
