@@ -19,9 +19,13 @@
   python build_youtube.py sety <노션id> <유튜브 주소 또는 id>
 y 가 없는 영상은 예전처럼 노션 페이지로 연결된다.
 
+노션 목록에 아직 없는데 페이지에는 남겨 둘 영상은 youtube_videos.json 에 "keep": true 를 적는다.
+merge 가 지우지 않고 두며, 나중에 노션 목록에 들어오면 표시를 떼고 보통 영상처럼 다룬다.
+
 merge 입력(notion.md)은 Notion MCP fetch 결과 <content> 중 '## ' 분야 제목부터
-마지막 분야의 목록까지를 그대로 저장한 파일이다. 아래 두 형식을 모두 읽는다.
+마지막 분야의 목록까지를 그대로 저장한 파일이다. 아래 형식을 모두 읽는다.
   - [제목](https://app.notion.com/p/<id>) (13:44)
+  - [제목](https://app.notion.com/p/<id>) (쇼츠) · 유튜브: [주소](주소)   ← 유튜브 id 를 y 값으로 쓴다
   - \\[제목\\](<mention-page url="https://app.notion.com/p/<id>"/>) (48:02)
 노션 페이지가 아닌 외부 링크(유튜브 URL 등)는 u 필드로 보관한다.
 """
@@ -150,6 +154,8 @@ LINE_RE = re.compile(
     r"(?:<mention-page url=\"(?P<murl>[^\"]+)\"/>|(?P<url>[^)\s]+))\)"
     r"\s*(?:\((?P<meta>[^)]*)\))?\s*$"
 )
+# 줄 끝에 붙는 " · 유튜브: 주소" (매일 자동 분류가 덧붙인다)
+YT_TAIL_RE = re.compile(r"\s+·\s*유튜브:\s*(?P<yt>(?:\[|<)?https?://\S.*)$")
 DUR_RE = re.compile(r"^\d{1,2}:\d{2}(?::\d{2})?$")
 
 
@@ -167,6 +173,9 @@ def parse_notion_md(text):
                 cat = line[3:].strip()
                 cat = re.sub(r"^[^\w가-힣]+", "", cat).strip()
             continue
+        tail = YT_TAIL_RE.search(line)
+        if tail:
+            line = line[:tail.start()]
         m = LINE_RE.match(line)
         if not m or cat is None:
             continue
@@ -188,6 +197,9 @@ def parse_notion_md(text):
             item["u"] = url
         if note:
             item["n"] = note
+        yt = YT_RE.search(tail.group("yt")) if tail else None
+        if yt:
+            item["y"] = yt.group(1)
         out.append(item)
     return out
 
@@ -220,6 +232,9 @@ def cmd_merge(md_path):
                     nv[f] = v[f]
                 elif f in nv and f != "a":
                     del nv[f]
+            if v.get("y") and not nv.get("y"):
+                nv["y"] = v["y"]
+            nv.pop("keep", None)   # 노션 목록에 들어왔으니 표시를 뗀다
             nv["s"] = valid_sub(nv)
             if not nv["s"]:
                 del nv["s"]
@@ -232,11 +247,15 @@ def cmd_merge(md_path):
                 v["s"] = sub_of(v)
             merged.append(v)
             added.append(v["t"])
-    removed = [old[k]["t"] for k in old if k not in seen]
+    kept = [v for k, v in old.items() if k not in seen and v.get("keep")]
+    merged += kept
+    removed = [v["t"] for k, v in old.items() if k not in seen and not v.get("keep")]
     data["videos"] = merged
     data["synced_at"] = now_kst().strftime("%Y-%m-%d %H:%M")
     save_json(data)
     print(f"[merge] 총 {len(merged)}편 · 신규 {len(added)} · 제거 {len(removed)} · 수정 {len(changed)}")
+    if kept:
+        print(f"[merge] 노션 목록에 없지만 남겨 둔 영상 {len(kept)}편")
     for t in added:
         print("  + " + t)
     for t in removed:
