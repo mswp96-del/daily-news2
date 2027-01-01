@@ -57,7 +57,7 @@ footer { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 32px; 
 <div class="wrap">
   <header class="top">
     <h1>📰 오늘의 뉴스</h1>
-    <div class="date" id="date">2026년 12월 31일 (목)</div>
+    <div class="date" id="date">2027년 1월 1일 (금)</div>
     <div class="sub">청소년 · AI · 과학 · 경제 · 국제 · 교육 — 매일 오전 7시 자동 업데이트</div>
   </header>
 
@@ -71,45 +71,45 @@ footer { text-align: center; color: #9ca3af; font-size: 12px; margin-top: 32px; 
 const SECTORS = [
   { key:"youth", name:"청소년", en:"Youth", color:"#f59e0b",
     items:[
-      { h:"장동혁 '李정권, 삼권분립 지키겠다는 청소년들 불법 사찰'", b:"연합뉴스 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kRTBzTmV4MFJFUGZmZHFGTjNkZnJTbXBuTzVBOVA2RWRtcVljdkxRUzZvNk5yaTBoeGpSVVc3VDVfREJQM1A5dGJvd2NackdvRHhPVE5MbDVHUFnSAWBBVV95cUxPNFVfOTFtMDg1SEl5TVA0dDkyRlN2ZzNvQ3E5N1N5TkJfNzhLQTBRR1lLZGIzZU5pZDRuT21iQUw0a3oydnlhYzVMVVVmXzVHcU95UzZtMmxvRVNMRngxdV8?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%EC%9E%A5%EB%8F%99%ED%98%81%20%22%EF%A7%A1%EC%A0%95%EA%B6%8C%2C%20%EC%82%BC%EA%B6%8C%EB%B6%84%EB%A6%BD%20%EC%A7%80%ED%82%A4%EA%B2%A0%EB%8B%A4%EB%8A%94%20%EC%B2%AD%EC%86%8C%EB%85%84%EB%93%A4%20%EB%B6%88%EB%B2%95%20%EC%82%AC%EC%B0%B0%22" },
-      { h:"‘모두의카드’ 새벽 첫차도 추가 환급…청소년도 30% 돌려준다", b:"KBS 뉴스 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiZkFVX3lxTE5acG42Sk52dml3Zy1pallOT0RmN09uQlY5Ynh6ZnlDd3FkS0VLSFZISUVCdFQ2dmFxWExRX1VSVWtTZGhNRGgyeW1CQnUwU28wWGpRcG5nU2ozajZ4OWhoNDVfWlpydw?oc=5", srcName:"KBS 뉴스", yt:"https://www.youtube.com/results?search_query=%E2%80%98%EB%AA%A8%EB%91%90%EC%9D%98%EC%B9%B4%EB%93%9C%E2%80%99%20%EC%83%88%EB%B2%BD%20%EC%B2%AB%EC%B0%A8%EB%8F%84%20%EC%B6%94%EA%B0%80%20%ED%99%98%EA%B8%89%E2%80%A6%EC%B2%AD%EC%86%8C%EB%85%84%EB%8F%84%2030%25%20%EB%8F%8C%EB%A0%A4%EC%A4%80%EB%8B%A4" }
+      { h:"‘ 의정부 지역사회가 보듬은 생활고 청소년 이제 꿈 펼친다 '", b:"경기북부이슈 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiRkFVX3lxTFBWNVR0TVNmdm9jUnR3U2FBMWYwMVN3ZjZiQzM0b2JXOEZWYm1id1BpdS1vRlJ2cElISjRMWllnVVVVREM2bEE?oc=5", srcName:"경기북부이슈", yt:"https://www.youtube.com/results?search_query=%E2%80%98%20%EC%9D%98%EC%A0%95%EB%B6%80%20%EC%A7%80%EC%97%AD%EC%82%AC%ED%9A%8C%EA%B0%80%20%EB%B3%B4%EB%93%AC%EC%9D%80%20%EC%83%9D%ED%99%9C%EA%B3%A0%20%EC%B2%AD%EC%86%8C%EB%85%84%20%EC%9D%B4%EC%A0%9C%20%EA%BF%88%20%ED%8E%BC%EC%B9%9C%EB%8B%A4%20%27" },
+      { h:"구글·메타·틱톡, 美 청소년 SNS 규제 막으려다 제동", b:"IT조선 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMicEFVX3lxTE1XeXNTS2VQVWp4THlFSWwtMlNqSFdJMmgxd2E2cU9sdjBmanh2ZUJWOWFVTEdWWTJJZU55aElkZTlPUDA3bXhydEhBeWhKVjg0N2NmOUdRYk5FVW02TDJYdHJWazNaSjhuUmUzSlNMazPSAXRBVV95cUxPUFEtcEU0cG9mbUNZTF9ZWTBoelZlRFF2cXU5MWZLMldzNV8zTTVEX1I2MnR3c3FtS0xJbWV6TmZtVTNMeTIxcHFjQ2JIMUZnVWQ0ZEFONWRLMmFieHN2ZWxDVW9FT1VtY2hNNk05eVVScW50SQ?oc=5", srcName:"IT조선", yt:"https://www.youtube.com/results?search_query=%EA%B5%AC%EA%B8%80%C2%B7%EB%A9%94%ED%83%80%C2%B7%ED%8B%B1%ED%86%A1%2C%20%E7%BE%8E%20%EC%B2%AD%EC%86%8C%EB%85%84%20SNS%20%EA%B7%9C%EC%A0%9C%20%EB%A7%89%EC%9C%BC%EB%A0%A4%EB%8B%A4%20%EC%A0%9C%EB%8F%99" }
     ]},
   { key:"ai", name:"AI", en:"인공지능", color:"#8b5cf6",
     items:[
-      { h:"MS 인공지능 CEO 'AI 통제 상실 올 수도'", b:"연합뉴스TV · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1FRzhpWHczSjFnelVIdmlIRGJYY1BoYzN6N0J0ZkRuSWxOYUJqUHk2UDBSNWNfWmhYdmJqVVlRb3V6ZnZiSGRXY2ZlcnkwSzM3MkZ5Q1Z6UzRUWXZnSW9FSDdNc3IxQnc?oc=5", srcName:"연합뉴스TV", yt:"https://www.youtube.com/results?search_query=MS%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%20CEO%20%22AI%20%ED%86%B5%EC%A0%9C%20%EC%83%81%EC%8B%A4%20%EC%98%AC%20%EC%88%98%EB%8F%84%22" },
-      { h:"국가유산청, 경복궁에서 인공지능(AI) 해설 서비스 시범 운영", b:"매일일보 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1oNlZVLVZUREo1RERFOHVpV0hjWm43X0FzZzNWNEhTLVNlX2R3V1pOcWg2bDh0c1k1ZWJ1RTMxa2E0NnlmdVNycFhEc01IRTZuNFdYeFhCQk5TUkdnRWhHa3d0bGI?oc=5", srcName:"매일일보", yt:"https://www.youtube.com/results?search_query=%EA%B5%AD%EA%B0%80%EC%9C%A0%EC%82%B0%EC%B2%AD%2C%20%EA%B2%BD%EB%B3%B5%EA%B6%81%EC%97%90%EC%84%9C%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%28AI%29%20%ED%95%B4%EC%84%A4%20%EC%84%9C%EB%B9%84%EC%8A%A4%20%EC%8B%9C%EB%B2%94%20%EC%9A%B4%EC%98%81" }
+      { h:"2027년, 인공지능의 발전은 인류에게 무엇을 남길 것인가?", b:"인공지능신문 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8yZ3dTa2QwQU0xakdiQUNjRFdRa0R0V1NlMWd4SU9HS1ZxMzM1cW1uRzBKQ1NkTzBQb3JsOHl2M3l1Zk5XTHhRNWI0d0ZvdC13VnFVcFNVWmxkTDRBeTlLNjIxdnUyZGs?oc=5", srcName:"인공지능신문", yt:"https://www.youtube.com/results?search_query=2027%EB%85%84%2C%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%EC%9D%98%20%EB%B0%9C%EC%A0%84%EC%9D%80%20%EC%9D%B8%EB%A5%98%EC%97%90%EA%B2%8C%20%EB%AC%B4%EC%97%87%EC%9D%84%20%EB%82%A8%EA%B8%B8%20%EA%B2%83%EC%9D%B8%EA%B0%80%3F" },
+      { h:"李대통령 '모두의 AI 국민과 키워가며 인공지능 주권 확립'", b:"지디넷코리아 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiVkFVX3lxTFBuOFZfbVEzQ3lEMWtqMmlPTWJTSEc3cWY0TTJ1QmxfTXJVVVNNa056bUw5SUlvRldkWWszQWV6QVZSRGM5ZXdpV01WWkhMTksydVNSXy1n?oc=5", srcName:"지디넷코리아", yt:"https://www.youtube.com/results?search_query=%E6%9D%8E%EB%8C%80%ED%86%B5%EB%A0%B9%20%22%EB%AA%A8%EB%91%90%EC%9D%98%20AI%20%EA%B5%AD%EB%AF%BC%EA%B3%BC%20%ED%82%A4%EC%9B%8C%EA%B0%80%EB%A9%B0%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%20%EC%A3%BC%EA%B6%8C%20%ED%99%95%EB%A6%BD%22" }
     ]},
   { key:"science", name:"과학", en:"Science", color:"#0ea5e9",
     items:[
-      { h:"과학 연구 플랫폼 3곳 잇단 중단…스프링거 네이처 '연구 기록 영향 증거 없다'", b:"디지털데일리 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9OTTBHOUpYaUM1ZHlpNkwwb01ZMEtEZUZKNUxIRkpGdXVMU21GUGdyNlZfQmZ2STJGQU1VUWFPUExJd1FnOEpzaXpuSnpRa1BEMGpvV3lvd3V4ZmF6WVpOcE1sS0Y?oc=5", srcName:"디지털데일리", yt:"https://www.youtube.com/results?search_query=%EA%B3%BC%ED%95%99%20%EC%97%B0%EA%B5%AC%20%ED%94%8C%EB%9E%AB%ED%8F%BC%203%EA%B3%B3%20%EC%9E%87%EB%8B%A8%20%EC%A4%91%EB%8B%A8%E2%80%A6%EC%8A%A4%ED%94%84%EB%A7%81%EA%B1%B0%20%EB%84%A4%EC%9D%B4%EC%B2%98%20%22%EC%97%B0%EA%B5%AC%20%EA%B8%B0%EB%A1%9D%20%EC%98%81%ED%96%A5%20%EC%A6%9D%EA%B1%B0%20%EC%97%86%EB%8B%A4%22" },
-      { h:"[신년사] 백현동 한국식품연구원장 “AIㆍ데이터 기반 식품과학 혁신으로 산업의 미래를 열겠습니다”", b:"식품저널 foodnews · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMibEFVX3lxTE0tNzN0enk2V1lnSTlZUzhFbGZTcjN3dGtQMElfaW1WYm9nUkxUYTlBRXJMbHB2U2lnemIxcXpnVkRjWDZ1cTZhdlBmd3pOZ2ZCNDNESFczV2xmZXRIcHpadE1odlpvMU5PNnRPSQ?oc=5", srcName:"식품저널 foodnews", yt:"https://www.youtube.com/results?search_query=%5B%EC%8B%A0%EB%85%84%EC%82%AC%5D%20%EB%B0%B1%ED%98%84%EB%8F%99%20%ED%95%9C%EA%B5%AD%EC%8B%9D%ED%92%88%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%20%E2%80%9CAI%E3%86%8D%EB%8D%B0%EC%9D%B4%ED%84%B0%20%EA%B8%B0%EB%B0%98%20%EC%8B%9D%ED%92%88%EA%B3%BC%ED%95%99%20%ED%98%81%EC%8B%A0%EC%9C%BC%EB%A1%9C%20%EC%82%B0%EC%97%85%EC%9D%98%20%EB%AF%B8%EB%9E%98%EB%A5%BC%20%EC%97%B4%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4%E2%80%9D" }
+      { h:"논문 검색부터 신약·단백질 설계까지…문샷 AI, 과학연구 에이전트 공개", b:"인공지능신문 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5UWXZURkFuQWZBcWRGUWpUdWdwMHpYMkJhalNMSzNMdEI5cVY1RVlPNk9VMkpmcXdpZEpnbUFSbUJ1ZjhiYlRFNHJFRnkySG85cE1VeW95LW9CbXdsSnA1dV8ya2VLMEk?oc=5", srcName:"인공지능신문", yt:"https://www.youtube.com/results?search_query=%EB%85%BC%EB%AC%B8%20%EA%B2%80%EC%83%89%EB%B6%80%ED%84%B0%20%EC%8B%A0%EC%95%BD%C2%B7%EB%8B%A8%EB%B0%B1%EC%A7%88%20%EC%84%A4%EA%B3%84%EA%B9%8C%EC%A7%80%E2%80%A6%EB%AC%B8%EC%83%B7%20AI%2C%20%EA%B3%BC%ED%95%99%EC%97%B0%EA%B5%AC%20%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%20%EA%B3%B5%EA%B0%9C" },
+      { h:"조선행 박사, 33년 나노과학 연구 경험 담은 탈모 앰플 ‘마니숱 플러스’ 선봬", b:"유스연합 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiU0FVX3lxTE1QMTlCQWMxWHYtYkxhazdkUnZLRnJIUlNKWW1pMU1rMmluSmJ4UmQwTUFMQ2RYT2tQNjhGMWdKLXhkUVJkQ1RjYVZWLVE4S190R3Q4?oc=5", srcName:"유스연합", yt:"https://www.youtube.com/results?search_query=%EC%A1%B0%EC%84%A0%ED%96%89%20%EB%B0%95%EC%82%AC%2C%2033%EB%85%84%20%EB%82%98%EB%85%B8%EA%B3%BC%ED%95%99%20%EC%97%B0%EA%B5%AC%20%EA%B2%BD%ED%97%98%20%EB%8B%B4%EC%9D%80%20%ED%83%88%EB%AA%A8%20%EC%95%B0%ED%94%8C%20%E2%80%98%EB%A7%88%EB%8B%88%EC%88%B1%20%ED%94%8C%EB%9F%AC%EC%8A%A4%E2%80%99%20%EC%84%A0%EB%B4%AC" }
     ]},
   { key:"economy", name:"경제", en:"Economy", color:"#10b981",
     items:[
-      { h:"서울경제진흥원 신임 대표이사에 이수연 前서울시 경제실장", b:"연합뉴스 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1XSkU3eDJpcXhORFRqTkMyYlptLUdxMks2UEZWZXNZYjZnckJOQTZRYWI0UEFtOGlkTEZaak12Nmhld3RUOFdFV2xPMG1rNGFkd29wVXNTSlgtcHPSAWBBVV95cUxONFRZVnVNQUNEX1hOREV0cUVZLUxfSDJ6eXJSbHJFdWF2alVzSm9wVkxOWEFUdXh0OUlNZXU2V3hjajdzaGFabW1DN2tlYnRaOXNRQXltWjl0WTZZemRPZDY?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%EC%84%9C%EC%9A%B8%EA%B2%BD%EC%A0%9C%EC%A7%84%ED%9D%A5%EC%9B%90%20%EC%8B%A0%EC%9E%84%20%EB%8C%80%ED%91%9C%EC%9D%B4%EC%82%AC%EC%97%90%20%EC%9D%B4%EC%88%98%EC%97%B0%20%E5%89%8D%EC%84%9C%EC%9A%B8%EC%8B%9C%20%EA%B2%BD%EC%A0%9C%EC%8B%A4%EC%9E%A5" },
-      { h:"2027년 10대 농정 이슈", b:"KDI 경제교육정보센터 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMia0FVX3lxTFBTZEpGY25lLXJFSVhMSWpjeGJBUXlDWEliUjNDUjVmSXhDTGFOWmVFNzJqWkNKd0hGOGZBUWZXYmpiU2o3R0hvUmRjZlEtSThSZm01aHp3RDYwZEJOdkhlSEI2ODhWRV9JdDhn?oc=5", srcName:"KDI 경제교육정보센터", yt:"https://www.youtube.com/results?search_query=2027%EB%85%84%2010%EB%8C%80%20%EB%86%8D%EC%A0%95%20%EC%9D%B4%EC%8A%88" }
+      { h:"산업연구원장 '올해 경제 3.5% 성장 전망, AI 회의론은 부담'", b:"연합뉴스 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1BNld0UXBHSndHS2RjOTNqaUstbTNIOXJSSkstcVBicFpMODdPd3ZQOVNXcmlhVUU1NVlZM2NrRFNMUk9iQ0lLazd5YWVwSlgwY2ZMWXMtckdMN0HSAWBBVV95cUxPbFctcjZvMTZoZE80VS1mYnR0WHhHc2tDNGJGV0pRLS1wR2J0SXVld1IyV0JOWHBRZExLUkYyRzJWdzBBa1NMcXB0MzNfTzJXTWk4STNWSWt2ODBpSWpORlk?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%EC%82%B0%EC%97%85%EC%97%B0%EA%B5%AC%EC%9B%90%EC%9E%A5%20%22%EC%98%AC%ED%95%B4%20%EA%B2%BD%EC%A0%9C%203.5%25%20%EC%84%B1%EC%9E%A5%20%EC%A0%84%EB%A7%9D%2C%20AI%20%ED%9A%8C%EC%9D%98%EB%A1%A0%EC%9D%80%20%EB%B6%80%EB%8B%B4%22" },
+      { h:"'성장의 과실' 분배 나선 李대통령…집권 3년 차 경제개혁 골든타임", b:"연합인포맥스 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMicEFVX3lxTFBWMk5EeE5JanBKZm9MX0hKZzBxT0NNQlJBeGx2VHA3QVJPTXZWdkdaN09BVGs5bFlkdV9YZElZcjNYUnRoQWZraExiQTVTalE5Q1VNN1hLTU1YdXBmVWhwbkE2Mk5fbGd4M0lac2FiOVE?oc=5", srcName:"연합인포맥스", yt:"https://www.youtube.com/results?search_query=%27%EC%84%B1%EC%9E%A5%EC%9D%98%20%EA%B3%BC%EC%8B%A4%27%20%EB%B6%84%EB%B0%B0%20%EB%82%98%EC%84%A0%20%E6%9D%8E%EB%8C%80%ED%86%B5%EB%A0%B9%E2%80%A6%EC%A7%91%EA%B6%8C%203%EB%85%84%20%EC%B0%A8%20%EA%B2%BD%EC%A0%9C%EA%B0%9C%ED%98%81%20%EA%B3%A8%EB%93%A0%ED%83%80%EC%9E%84" }
     ]},
   { key:"world", name:"국제", en:"World", color:"#ef4444",
     items:[
-      { h:"강원도, 국제교류사업 협의회 첫 회의…부서 간 협업 강화", b:"연합뉴스 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiW0FVX3lxTFA5cWRjS09pZnZxNXJJUml6bGVBUEV5MEdpLUxsMmNiUExPQmZJMi1hYXZyUHpQdHNTZzhEU1V5czgxMEZxelJINDJUZ0tuVzBQV2hhdDhJSXlGRmPSAWBBVV95cUxQTHlneDVrMHY4M2NoWElPUzM3OUg3SzVRTkFEeHp2bUtWSVk1ODFhSkY5R2JxREZ2QlRrMGtseHEzbUpjNjVzZDRtUTNZczZFelVCcllvb19fLWJDNG1RZmk?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%EA%B0%95%EC%9B%90%EB%8F%84%2C%20%EA%B5%AD%EC%A0%9C%EA%B5%90%EB%A5%98%EC%82%AC%EC%97%85%20%ED%98%91%EC%9D%98%ED%9A%8C%20%EC%B2%AB%20%ED%9A%8C%EC%9D%98%E2%80%A6%EB%B6%80%EC%84%9C%20%EA%B0%84%20%ED%98%91%EC%97%85%20%EA%B0%95%ED%99%94" },
-      { h:"국제유가, 중동긴장에도 미 재고 급증에 3% 안팎 급락", b:"MBC 뉴스 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMidkFVX3lxTE9YdFJnUFg1ZWJEUG5tNXlYaFdlMjNaRk83aElsMHg3Ty10NjZqYm55QXZaTkdpbGVQOE5fWjNaVVhCLUEwb0tjYldldG82dU8wenBycUlkdTJ3YmR6WkRaMUhicVpnVkZpUWNOOEE2SUs3cjBmZ2fSAXZBVV95cUxQNWIxMXQ5QzFoWjlmUXVWRkR5a1VoMWRSUEtsaTNUbGFObllXa1l2OXY1Mm9vWG9lTkh5dnhHS0djNGFHcXBiU2lwWUdnalU0ZjNLX19mWkdCU1VOSEc1M1JMYks0cVBZYndKa2lyb2w1ZlVOQzZB?oc=5", srcName:"MBC 뉴스", yt:"https://www.youtube.com/results?search_query=%EA%B5%AD%EC%A0%9C%EC%9C%A0%EA%B0%80%2C%20%EC%A4%91%EB%8F%99%EA%B8%B4%EC%9E%A5%EC%97%90%EB%8F%84%20%EB%AF%B8%20%EC%9E%AC%EA%B3%A0%20%EA%B8%89%EC%A6%9D%EC%97%90%203%25%20%EC%95%88%ED%8C%8E%20%EA%B8%89%EB%9D%BD" }
+      { h:"트럼프 이란 공습 재개 검토설에 국제유가 급등…WTI 5.9%↑", b:"연합뉴스 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1xRC1haU9nVjBqUzJFRllFdUpKMmRuc2lFS0JmLW9sMzBWOGtMdXhCOGdwZ1BCLXc5OWsyNTFQaXdkMEsxd09ISHFWcTA1R3BiUldGaWtHOThEVGfSAWBBVV95cUxORUVBanNQT2QyTTdpRG0ycEt4RUdnZ2ZIWUV4emFyMm14OVRSN1d0RmVkX1BsUUtxTUpibDJxZ1k4aFJJM25ZVXp5UFZQbE5hM2ZuSmJfY05kYXZMdHdHTzM?oc=5", srcName:"연합뉴스", yt:"https://www.youtube.com/results?search_query=%ED%8A%B8%EB%9F%BC%ED%94%84%20%EC%9D%B4%EB%9E%80%20%EA%B3%B5%EC%8A%B5%20%EC%9E%AC%EA%B0%9C%20%EA%B2%80%ED%86%A0%EC%84%A4%EC%97%90%20%EA%B5%AD%EC%A0%9C%EC%9C%A0%EA%B0%80%20%EA%B8%89%EB%93%B1%E2%80%A6WTI%205.9%25%E2%86%91" },
+      { h:"공급과잉에 올해 국제유가 하락 전망…브렌트유 82달러 예상", b:"서울경제TV · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiZEFVX3lxTE9yV2JMbDBnV1RkUmU4NHFIZ1RLV1FNaWRaT2JNY3N2WUdBcXBqWEpfZkJaTlhyTVA0dHRGVzhtTlk1eVdYdGZiaVhLLXFpRlFSVFZzMFNaNXQxOWFnN05IT1pYNjc?oc=5", srcName:"서울경제TV", yt:"https://www.youtube.com/results?search_query=%EA%B3%B5%EA%B8%89%EA%B3%BC%EC%9E%89%EC%97%90%20%EC%98%AC%ED%95%B4%20%EA%B5%AD%EC%A0%9C%EC%9C%A0%EA%B0%80%20%ED%95%98%EB%9D%BD%20%EC%A0%84%EB%A7%9D%E2%80%A6%EB%B8%8C%EB%A0%8C%ED%8A%B8%EC%9C%A0%2082%EB%8B%AC%EB%9F%AC%20%EC%98%88%EC%83%81" }
     ]},
   { key:"education", name:"교육", en:"Education", color:"#ec4899",
     items:[
-      { h:"[미래교육] 학교 공통 AI 기준 없다 55%…교육부 윤리원칙, 4년 만에 손본다", b:"전북미래교육신문 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiYEFVX3lxTE1QMC1LU0xmdWVteEZDcHlXenVtM2NjOXQzQ1lZbGI5c1gxaVV5dGVuVVhtQlp2MEh3TmR5ZjIzQ1BzVTM3cDFLRE5xMWd3V1FES0ZOYmY2LWVBOU9GYUo4Yw?oc=5", srcName:"전북미래교육신문", yt:"https://www.youtube.com/results?search_query=%5B%EB%AF%B8%EB%9E%98%EA%B5%90%EC%9C%A1%5D%20%ED%95%99%EA%B5%90%20%EA%B3%B5%ED%86%B5%20AI%20%EA%B8%B0%EC%A4%80%20%EC%97%86%EB%8B%A4%2055%25%E2%80%A6%EA%B5%90%EC%9C%A1%EB%B6%80%20%EC%9C%A4%EB%A6%AC%EC%9B%90%EC%B9%99%2C%204%EB%85%84%20%EB%A7%8C%EC%97%90%20%EC%86%90%EB%B3%B8%EB%8B%A4" },
-      { h:"[기고] 학교폭력, 교육은 사라지고 상업화만 남는가?", b:"교육플러스 · 12월 31일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
-        src:"https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ucVN5akp5aEVLeHNVWTZmMUpIdS1JeF9VVTh3OWNFNVhFeUNpUXNpWURPb18wUFZ5NFhQLTNVMnJWMDZ4Vm8yT0tIbFF6bWoxcWNVNGUzSk9XczJJT01LQy03bkhVdk0?oc=5", srcName:"교육플러스", yt:"https://www.youtube.com/results?search_query=%5B%EA%B8%B0%EA%B3%A0%5D%20%ED%95%99%EA%B5%90%ED%8F%AD%EB%A0%A5%2C%20%EA%B5%90%EC%9C%A1%EC%9D%80%20%EC%82%AC%EB%9D%BC%EC%A7%80%EA%B3%A0%20%EC%83%81%EC%97%85%ED%99%94%EB%A7%8C%20%EB%82%A8%EB%8A%94%EA%B0%80%3F" }
+      { h:"대구, 이주배경학생 한국어교육·학교 적응 지원", b:"한국교육신문 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMiX0FVX3lxTFBNbDRlcnZsTUw1OHBpbXpTNlVaTjRJczlOVDRFVTRfVXpwUFpWanlLb0ZOT3Z0OFRtT1pKaWRaR240SG03Y29XVkZ1ek1VcFNnWkw3QlZtbVJOWkdLS3pF?oc=5", srcName:"한국교육신문", yt:"https://www.youtube.com/results?search_query=%EB%8C%80%EA%B5%AC%2C%20%EC%9D%B4%EC%A3%BC%EB%B0%B0%EA%B2%BD%ED%95%99%EC%83%9D%20%ED%95%9C%EA%B5%AD%EC%96%B4%EA%B5%90%EC%9C%A1%C2%B7%ED%95%99%EA%B5%90%20%EC%A0%81%EC%9D%91%20%EC%A7%80%EC%9B%90" },
+      { h:"고삼초·광선초·대덕초, 지속가능발전교육 실천학교’인증", b:"시사안성 · 1월 1일 보도. 자세한 내용은 출처 링크에서 확인하세요.",
+        src:"https://news.google.com/rss/articles/CBMibEFVX3lxTE5kZTJiSFhzeXJYejM2N0huNnR0WTMxaDBLaEdOc0lqZTNsVlRUQThydkJTM0hzNUNNRnRTVldYcV9rR3V6c0JiY1pCQ0l0SW5vVENVT0tNUWcwUlFHaHg2ZW1vMkhydGgwRDhXTg?oc=5", srcName:"시사안성", yt:"https://www.youtube.com/results?search_query=%EA%B3%A0%EC%82%BC%EC%B4%88%C2%B7%EA%B4%91%EC%84%A0%EC%B4%88%C2%B7%EB%8C%80%EB%8D%95%EC%B4%88%2C%20%EC%A7%80%EC%86%8D%EA%B0%80%EB%8A%A5%EB%B0%9C%EC%A0%84%EA%B5%90%EC%9C%A1%20%EC%8B%A4%EC%B2%9C%ED%95%99%EA%B5%90%E2%80%99%EC%9D%B8%EC%A6%9D" }
     ]}
 ];
 
@@ -166,6 +166,6 @@ function setFilter(key){
 
 render();
 </script>
-<!-- news-build: {"date": "2026-12-31", "at": "11:10", "ok": 6, "stale": []} -->
+<!-- news-build: {"date": "2027-01-01", "at": "11:27", "ok": 6, "stale": []} -->
 </body>
 </html>
